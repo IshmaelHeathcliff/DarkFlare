@@ -76,6 +76,7 @@
 
 ## 计划与验收
 
+- [背包问号图标修复与进度保留验收](plan/archive/0.7.2/acceptance/item-icon-preload/README.md)
 - [Alpha 0.7 活动总计划](./plan/alpha-0.7-plan.md)
 - [0.7.2-alpha 体验优化总计划（已完成并归档）](plan/archive/0.7.2/plans/alpha-0.7.2-optimization-plan.md)
 - [0.7.2-alpha.5 双地图缩小、300名额与综合收尾（已完成）](plan/archive/0.7.2/plans/phase-5-execution.md)
@@ -104,7 +105,9 @@
 
 ## 计划状态
 
-2026-10-27：**0.7.2-alpha.5与五阶段整体完成，尚未提交**。城镇32×32 / r3、野外64×64 / r11，新实例50+10×25=300普通名额，Boss独立；旧100及LegacyPreserved进度保留。EditMode993/993、PlayMode119/119，无失败 / 跳过。core15 / Save12 / Settings1 / 地图V4；[计划与验收](plan/archive/0.7.2/README.md)整体归档，0.7总计划继续活动。已实测300普通怪物同时存活，Editor仍有偶发尖峰，未构建Player。
+2026-10-27：**背包问号图标修复完成，2026-10-28按用户要求提交**。新建 / 继续统一预热正式物品目录；当前背包19条图标完整，全部物品、Profile和Run数据与修复前一致。EditMode993/993、PlayMode119/120，既有手柄动作菜单用例原样单项重跑1/1；见[计划与验收](plan/archive/0.7.2/acceptance/item-icon-preload/README.md)。当前运行及数据版本保持，未构建Player。
+
+2026-10-27：**0.7.2-alpha.5与五阶段整体完成，已提交e7444b3**。城镇32×32 / r3、野外64×64 / r11，新实例50+10×25=300普通名额，Boss独立；旧100及LegacyPreserved进度保留。EditMode993/993、PlayMode119/119，无失败 / 跳过。core15 / Save12 / Settings1 / 地图V4；[计划与验收](plan/archive/0.7.2/README.md)整体归档，0.7总计划继续活动。已实测300普通怪物同时存活，Editor仍有偶发尖峰，未构建Player。
 
 2026-10-27：**阶段三已提交 `998893d`，阶段四待实施**。[HUD 新实施计划](plan/archive/0.7.2/plans/phase-4-execution.md)已明确布局、图标资源、真实冷却 / 绑定、鼠标悬停与手柄查看、面积和回归标准。当前运行 `0.7.2-alpha.3` 与各数据版本保持；本次只提交和规划，未执行 HUD 实现或重跑 Unity 测试。
 

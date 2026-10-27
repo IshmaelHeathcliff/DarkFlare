@@ -56,7 +56,7 @@ namespace DarkFlare
                 .Where(monster => monster != null)
                 .Distinct()
                 .ToArray();
-            List<AssetReferenceSprite> itemIcons = CollectItemIcons();
+            List<AssetReferenceSprite> itemIcons = _configuration.CollectItemIcons(context.ContentCatalog);
             await UniTask.WhenAll(
                 architecture.GetSystem<SpawnSystem>().PreloadSkillsAsync(context.ContentCatalog, token),
                 architecture.GetSystem<SpawnSystem>().PreloadAsync(
@@ -241,27 +241,6 @@ namespace DarkFlare
             {
                 throw new InvalidOperationException("准备恢复的内容目录版本已经失效");
             }
-        }
-
-        List<AssetReferenceSprite> CollectItemIcons()
-        {
-            List<AssetReferenceSprite> result = new List<AssetReferenceSprite>();
-            HashSet<string> guids = new HashSet<string>(StringComparer.Ordinal);
-
-            foreach (ItemInstance item in _prepared.RuntimeState.Items.Values)
-            {
-                AssetReferenceSprite icon = item.BaseDefinition != null
-                    ? item.BaseDefinition.Icon
-                    : null;
-                string guid = icon?.AssetGUID;
-
-                if (!string.IsNullOrWhiteSpace(guid) && guids.Add(guid))
-                {
-                    result.Add(icon);
-                }
-            }
-
-            return result;
         }
 
         void ValidatePreloadedAssets(

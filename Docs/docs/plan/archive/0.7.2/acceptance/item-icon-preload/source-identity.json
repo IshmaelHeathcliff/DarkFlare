@@ -1,0 +1,20 @@
+{
+  "baseCommit": "e7444b37c97d738042cd60cea4e455ac860390ec",
+  "runtimeVersion": "0.7.2-alpha.5",
+  "coreVersion": 15,
+  "saveSchema": 12,
+  "settingsSchema": 1,
+  "mapDocumentVersion": 4,
+  "sources": {
+    "Assets/Scripts/Runtime/Gameplay/Bootstrap/GameplaySceneConfiguration.cs": "c20fb8358f760b09448f752dbdb1c0a9735ba462a8091b0e447cacc9c288c4e3",
+    "Assets/Scripts/Runtime/Gameplay/Bootstrap/NewGameSessionInitializer.cs": "7d008fe82ca52dbceae43597b3c5ec0e23b92daa124c55ed8c02623d89825a35",
+    "Assets/Scripts/Runtime/Infrastructure/Persistence/RestoreGameSessionInitializer.cs": "9c3a7496ac861941811f446ec8b3f11066d3d7d0cd56ba8fffd26ceedabbfcfa",
+    "Assets/Scripts/Tests/PlayMode/SaveCaptureRestorePlayModeTests.cs": "b1bc46f7c15abfee11a8e828c0b6d878e7392f013ace0ac16ba22561cc23514e"
+  },
+  "fontRestoredToTaskStart": true,
+  "temporaryTestBridgeRemoved": true,
+  "reloadSceneOnlyRestored": true,
+  "autoTickDisabled": true,
+  "playerBuildPerformed": false,
+  "gitCommitCreated": false
+}

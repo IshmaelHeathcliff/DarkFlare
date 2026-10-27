@@ -183,10 +183,17 @@ namespace DarkFlare
             return errors;
         }
 
-        public List<AssetReferenceSprite> CollectItemIcons()
+        public List<AssetReferenceSprite> CollectItemIcons(ContentCatalog catalog = null)
         {
             List<AssetReferenceSprite> icons = new List<AssetReferenceSprite>();
             HashSet<string> iconGuids = new HashSet<string>();
+            if (catalog != null)
+            {
+                foreach (ItemBaseDefinition item in catalog.GetAll<ItemBaseDefinition>())
+                {
+                    AddItemIcon(item, icons, iconGuids);
+                }
+            }
             AddItemIcon(StartingWeapon, icons, iconGuids);
 
             if (Trader != null)

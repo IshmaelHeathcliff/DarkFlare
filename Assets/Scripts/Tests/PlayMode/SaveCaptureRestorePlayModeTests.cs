@@ -72,6 +72,46 @@ namespace DarkFlare.Tests
         }
 
         [UnityTest]
+        public IEnumerator ItemIcons_NewAndContinuedSessionsIncludeFutureLoot()
+        {
+            yield return _fixture.EnterMain();
+            ApplicationHost host = ApplicationHost.Current;
+            ItemBaseDefinition[] definitions = host.ContentCatalog.GetAll<ItemBaseDefinition>()
+                .Where(item => item.Icon != null && !string.IsNullOrEmpty(item.Icon.AssetGUID)).ToArray();
+            SpriteAssetLoader initialLoader = host.CurrentSession.Architecture.GetUtility<SpriteAssetLoader>();
+            foreach (ItemBaseDefinition definition in definitions)
+            {
+                Assert.IsNotNull(initialLoader.GetSprite(definition.Icon.AssetGUID), definition.Id);
+            }
+            yield return host.SessionSaveFacade.SaveAutoAsync().ToCoroutine();
+            WorldMapRuntime maps = host.CurrentSession.Architecture.GetUtility<WorldMapRuntime>();
+            SessionSnapshotResult captured = new SessionSnapshotSource(host.CurrentSession, host.ContentCatalog, maps.Active.Spawner).Capture();
+            Assert.IsTrue(captured.Succeeded);
+            HashSet<string> savedDefinitions = captured.Payload.Items.Select(item => ContentId.Parse(item.BaseContentId).LocalId)
+                .ToHashSet(StringComparer.Ordinal);
+            ItemBaseDefinition future = definitions.Where(item => !savedDefinitions.Contains(item.Id))
+                .OrderBy(item => item.ItemType == ItemType.Ember ? 0 : 1).First();
+            yield return new SceneFlowPlayModeFixture().EnterFrontEnd();
+            yield return _fixture.EnterMain(GameStartIntent.Continue);
+            IArchitecture architecture = host.CurrentSession.Architecture;
+            SpriteAssetLoader restoredLoader = architecture.GetUtility<SpriteAssetLoader>();
+            Assert.AreNotSame(initialLoader, restoredLoader, "新Session不能借用已释放的图标缓存");
+            foreach (ItemBaseDefinition definition in definitions)
+            {
+                Assert.IsNotNull(restoredLoader.GetSprite(definition.Icon.AssetGUID), definition.Id);
+            }
+            ItemInstance item = future.CreateInstance(architecture.GetUtility<IItemInstanceIdGenerator>().Next(), 1, 52, ItemRarity.Normal);
+            Assert.IsTrue(architecture.GetModel<InventoryModel>().TryAddItem(item));
+            GameMenuController menu = UnityEngine.Object.FindAnyObjectByType<GameMenuController>();
+            menu.OpenPage(GameMenuPage.Inventory);
+            yield return null; yield return null;
+            VisualElement root = menu.GetComponent<RuntimePanelView>().Root;
+            VisualElement icon = root.Q<Button>("inventory-item-" + item.InstanceId).Q(className: "inventory-item-icon");
+            Assert.IsFalse(icon.ClassListContains("item-icon--missing"), "读档后新获得的道具应直接显示图标");
+            Assert.AreSame(restoredLoader.GetSprite(future.Icon.AssetGUID), icon.style.backgroundImage.value.sprite);
+        }
+
+        [UnityTest]
         public IEnumerator MainSession_CapturePrepareRestorePreservesStateWithoutNewGameGrant()
         {
             yield return _fixture.EnterMain();

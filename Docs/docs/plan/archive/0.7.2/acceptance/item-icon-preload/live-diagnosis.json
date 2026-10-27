@@ -1,0 +1,14 @@
+{
+  "origin": "Live inventory diagnostics before repair; no player save contents included",
+  "inventoryEntries": 19,
+  "missingDefinitions": [
+    "iron_gauntlets",
+    "silver_pendant",
+    "leather_belt",
+    "iron_ring",
+    "ember_power"
+  ],
+  "spriteReferencesExist": true,
+  "reason": "Not present in the current Session SpriteAssetLoader cache",
+  "currentSessionRepairMissingCount": 0
+}

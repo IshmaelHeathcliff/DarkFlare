@@ -33,6 +33,10 @@ Alpha 0.5.5 已联验 Schema 5 导航意图、城镇 / 野外跨进程继续与�
 
 `ApplicationHost` 拥有 PathProvider、Serializer、Storage 和 Profile 级 Coordinator；每个 Running Session 只绑定一个 generation-bound Snapshot Source 与 Facade。Session 停止时先解绑这些入口，再释放场景与架构。
 
+## 恢复后的物品图标
+
+资源预热包含当前正式目录的物品图标，与新建Session共用收集入口。存档未包含的道具在继续后掉落或购买时，也能直接在现有物品UI显示；原有资源校验和Session owner释放合同保持。修复不修改Save / Settings Schema或core内容版本，见[物品UI图标合同](../item-ui-workbench.md)。
+
 ## 双地图保存与兼容
 
 Schema 4 起保存当前 `ActiveMapId / MapRevision / MapRandom` 和非活动 `FrozenMaps`；当前图使用原怪物、掉落、刷怪与状态字段。物品保持唯一总表，冻结图参与全局身份、分配器、归属和容量校验。core 5→6 追加正式地图；Schema 3→4 将历史 Main 映射到野外，Schema 4→5 补充导航意图，保留原地图随机流和商人库存。恢复预检拒绝未知地图、修订冲突和无通行净空的位置，不改写源文件。

@@ -8,6 +8,12 @@
 
 `ItemWorkspace` 由菜单宿主持有，协调唯一物品高亮、普通 / 对比详情和拖放会话，并保存背包选择与打造槽的表现占用。它不复制领域 Model；宿主持有的 `ItemInteractionSession` 负责单一拖放 / 动作菜单，`ItemActionRouter` 用 Query 预检并通过 Command 提交领域意图。商店与打造在背包关闭时通过 `ItemSourceListView` 呈现自己的玩家物品来源，不依赖隐藏的 `InventoryPanelController` 转接选择、浮窗或焦点。
 
+## 物品图标与Session预热
+
+新游戏和继续游戏统一调用`GameplaySceneConfiguration.CollectItemIcons(ContentCatalog)`，合并当前正式目录内全部物品图标与场景初始武器 / 商人 / 掉落来源，按GUID去重。恢复预热覆盖继续后可能新获得的物品，范围不受存档已有Items限制。
+
+图标仍由Session的SpriteAssetLoader通过Addressables预热、校验和释放。背包、装备、商店、打造及来源列表共用ItemVisualPresenter同步读取缓存；真正缺失时仍显示问号供诊断，窗口不自行启动独立加载任务。本修复不改变图标资产、布局或持久化字段。
+
 ## 窗口、来源与生命周期
 
 公共皮肤位于 `Components.uss`：装备槽、跨格物品、来源行和打造目标共享内凹底板，详情与操作菜单复用轻量面板。金色只表示共享会话的当前物品；有效 / 无效投放区域在悬停和焦点状态下仍保持语义色及动作文字。背景不产生新的输入节点，窗口尺寸与网格保持原合同。见[组件规范与验收](./ui-component-style.md)。

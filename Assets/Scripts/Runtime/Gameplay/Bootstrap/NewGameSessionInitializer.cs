@@ -51,7 +51,7 @@ namespace DarkFlare
                 _configuration.UseFixedRandomSeed,
                 _configuration.FixedRandomSeed);
             ApplicationLog.Info(LogEventIds.GameplayBootstrap, "[NewGameSessionInitializer] 开始预热资源");
-            List<AssetReferenceSprite> itemIcons = _configuration.CollectItemIcons();
+            List<AssetReferenceSprite> itemIcons = _configuration.CollectItemIcons(context.ContentCatalog);
             await UniTask.WhenAll(
                 architecture.GetSystem<SpawnSystem>().PreloadSkillsAsync(context.ContentCatalog, token),
                 architecture.GetSystem<SpawnSystem>().PreloadAsync(

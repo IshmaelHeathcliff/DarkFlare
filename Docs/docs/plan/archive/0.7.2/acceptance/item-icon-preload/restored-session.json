@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "officialItemDefinitions": 34,
+  "missingCatalogIcons": [],
+  "invalidSpriteOrAddressable": [],
+  "cacheSize": 43,
+  "inventoryEntries": 19,
+  "inventoryBound": 19,
+  "inventoryMissing": 0,
+  "map": "map:town",
+  "flow": "InGame",
+  "page": "Inventory",
+  "menuReady": true,
+  "menuOpen": true,
+  "width": 3840,
+  "height": 2160,
+  "persistentSavePath": "PersistentSavePathProvider",
+  "gameTimePaused": true,
+  "consoleErrorsAfterNormalContinue": 0,
+  "consoleWarningsAfterNormalContinue": 0
+}

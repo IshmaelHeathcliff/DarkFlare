@@ -1,0 +1,9 @@
+{
+  "allItemDataUnchanged": true,
+  "profileInventoryEquipmentAndGrowthUnchanged": true,
+  "allRunDataUnchanged": true,
+  "inventoryEntries": 19,
+  "formalSaveFilesUnchangedThroughFullAndRetryTests": true,
+  "formalSaveFilesCompared": 2,
+  "comparisonMethod": "Private before/after payload and file-byte comparison; private payload and backup are not archived"
+}
