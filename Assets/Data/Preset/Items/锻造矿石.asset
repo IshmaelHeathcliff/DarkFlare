@@ -19,13 +19,13 @@ MonoBehaviour:
     _entryKey: item.forging_ore.name
   _itemType: 3
   _stackable: 1
-  _maxStackSize: 50
+  _maxStackSize: 100
   _consumable: 1
   _icon:
     m_AssetGUID: de10016a657a2274087916e5c348b164
-    m_SubObjectName:
-    m_SubObjectType:
-    m_SubObjectGUID:
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
     m_EditorAssetChanged: 0
   _allowedEquipmentSlots: 0
   _defaultRarity: 0
@@ -34,4 +34,14 @@ MonoBehaviour:
   _weight: 0
   _tags: []
   _baseDamages: []
+  _normalSkill: {fileID: 0}
   _implicitModifiers: []
+  _providedStatus: {fileID: 0}
+  _useDefinition: {fileID: 0}
+  _skillBoard:
+    _firewood: {fileID: 0}
+    _talentModifiers: []
+    _talentRadius: 0
+    _flameSkill: {fileID: 0}
+    _emberRadius: 3
+    _energyCapacity: 1000
