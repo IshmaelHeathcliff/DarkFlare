@@ -25,6 +25,7 @@ namespace DarkFlare
         readonly VisualElement _actionMenu;
         VisualElement _actionMenuFocus;
         readonly VisualElement _bar;
+        readonly IVisualElementScheduledItem _barResize;
         readonly Label _status;
         readonly Button _actions;
         readonly Button _discard;
@@ -85,6 +86,7 @@ namespace DarkFlare
             _dragLayer = _root.Q("item-drag-layer");
             _actionMenu = _root.Q("item-action-menu");
             _bar = _root.Q("item-operation-bar");
+            _barResize = _bar.schedule.Execute(SyncBarWidth);
             _status = _root.Q<Label>("item-operation-status");
             _actions = _root.Q<Button>("item-operation-actions");
             _discard = _root.Q<Button>("item-discard-zone");
@@ -149,7 +151,8 @@ namespace DarkFlare
 
         void OnWindowGeometryChanged(GeometryChangedEvent evt)
         {
-            SyncBarWidth();
+            // 等窗口布局完成再合并更新，避免操作栏反过来触发父容器重新布局。
+            if (evt.oldRect.width != evt.newRect.width) { _barResize.ExecuteLater(0); }
         }
 
         void SyncBarWidth()
@@ -161,7 +164,7 @@ namespace DarkFlare
                 IResolvedStyle style = pair.Value.resolvedStyle;
                 if (style.width > 0f) { width += style.width + style.marginLeft + style.marginRight; }
             }
-            if (width <= 0f) { return; }
+            if (width <= 0f || _bar.style.width == new StyleLength(width)) { return; }
             _bar.style.width = width;
             _bar.style.maxWidth = width;
         }
@@ -814,6 +817,7 @@ namespace DarkFlare
         {
             if (_disposed) { return; }
             _disposed = true;
+            _barResize.Pause();
             OnSuspending();
             _overlay.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             _overlay.UnregisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);

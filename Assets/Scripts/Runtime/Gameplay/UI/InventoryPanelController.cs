@@ -242,7 +242,7 @@ namespace DarkFlare
             }
 
             _workspace = GetComponent<GameMenuController>().Workspace;
-            _workspace.CraftingItemChanged += OnCraftingItemChanged;
+            _workspace.CraftingItemChanged += RefreshIfVisible;
             if (!BindVisualTree())
             {
                 return SceneSessionBindResult.Failed;
@@ -262,7 +262,7 @@ namespace DarkFlare
         {
             CancelDrag(false);
             UnbindButtons();
-            if (_workspace != null) { _workspace.CraftingItemChanged -= OnCraftingItemChanged; }
+            if (_workspace != null) { _workspace.CraftingItemChanged -= RefreshIfVisible; }
 
             if (_localizationService != null)
             {
@@ -390,7 +390,7 @@ namespace DarkFlare
             return true;
         }
 
-        void OnCraftingItemChanged()
+        void RefreshIfVisible()
         {
             if (IsVisible) { RefreshInventory(); }
         }
@@ -441,11 +441,11 @@ namespace DarkFlare
                 return;
             }
 
-            _eventRegistrations.Add(this.RegisterEvent<ActorRegisteredEvent>(_ => RefreshInventory()));
-            _eventRegistrations.Add(this.RegisterEvent<ActorUnregisteredEvent>(_ => RefreshInventory()));
-            _eventRegistrations.Add(this.RegisterEvent<InventoryChangedEvent>(_ => RefreshInventory()));
-            _eventRegistrations.Add(this.RegisterEvent<EquipmentChangedEvent>(_ => RefreshInventory()));
-            _eventRegistrations.Add(this.RegisterEvent<ItemCraftedEvent>(_ => RefreshInventory()));
+            _eventRegistrations.Add(this.RegisterEvent<ActorRegisteredEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<ActorUnregisteredEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<InventoryChangedEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<EquipmentChangedEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<ItemCraftedEvent>(_ => RefreshIfVisible()));
             _eventRegistrations.Add(this.RegisterEvent<SkillBoardChangedEvent>(_ => RefreshSelection()));
             _eventRegistrations.Add(this.RegisterEvent<EnergyCollectedEvent>(_ => RefreshSelection()));
         }

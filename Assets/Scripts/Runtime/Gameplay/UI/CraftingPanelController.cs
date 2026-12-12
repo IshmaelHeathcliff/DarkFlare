@@ -360,6 +360,11 @@ namespace DarkFlare
             _rerollValuesButton.clicked -= OnRerollValuesClicked;
         }
 
+        void RefreshIfVisible()
+        {
+            if (IsVisible) { RefreshCrafting(); }
+        }
+
         void RegisterEvents()
         {
             if (_eventRegistrations.Count > 0)
@@ -367,9 +372,9 @@ namespace DarkFlare
                 return;
             }
 
-            _eventRegistrations.Add(this.RegisterEvent<InventoryChangedEvent>(_ => RefreshCrafting()));
-            _eventRegistrations.Add(this.RegisterEvent<GoldChangedEvent>(_ => RefreshCrafting()));
-            _eventRegistrations.Add(this.RegisterEvent<ItemCraftedEvent>(_ => RefreshCrafting()));
+            _eventRegistrations.Add(this.RegisterEvent<InventoryChangedEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<GoldChangedEvent>(_ => RefreshIfVisible()));
+            _eventRegistrations.Add(this.RegisterEvent<ItemCraftedEvent>(_ => RefreshIfVisible()));
         }
 
         public void CloseWindow()

@@ -770,6 +770,16 @@ namespace DarkFlare.Tests
             Assert.IsNotNull(drop);
             Assert.IsFalse(architecture.SendCommand(new DiscardItemCommand(weapon, player)), "重复丢弃必须失败");
             Assert.LessOrEqual(CountItemSelectionHighlights(root), 1);
+            menu.ClosePage(GameMenuPage.Inventory);
+            var bag = menu.GetComponent<InventoryPanelController>();
+            var crafting = menu.GetComponent<CraftingPanelController>();
+            InventorySnapshot previousBag = bag.LastSnapshot;
+            CraftingSnapshot previousCrafting = crafting.LastSnapshot;
+            Assert.IsTrue(architecture.SendCommand(new PickupLootCommand(drop, player)));
+            Assert.AreSame(previousBag.Items, bag.LastSnapshot.Items, "拾取不应重建隐藏背包");
+            Assert.AreSame(previousCrafting.Items, crafting.LastSnapshot.Items, "拾取不应重建隐藏打造列表");
+            menu.OpenPage(GameMenuPage.Inventory);
+            Assert.IsTrue(bag.LastSnapshot.Items.Any(entry => entry.Item == weapon), "重新打开背包应显示拾取物");
             InputSystem.RemoveDevice(mouse);
         }
 

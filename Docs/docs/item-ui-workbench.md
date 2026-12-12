@@ -8,6 +8,10 @@
 
 `ItemWorkspace` 由菜单宿主持有，协调唯一物品高亮、普通 / 对比详情和拖放会话，并保存背包选择与打造槽的表现占用。它不复制领域 Model；宿主持有的 `ItemInteractionSession` 负责单一拖放 / 动作菜单，`ItemActionRouter` 用 Query 预检并通过 Command 提交领域意图。商店与打造在背包关闭时通过 `ItemSourceListView` 呈现自己的玩家物品来源，不依赖隐藏的 `InventoryPanelController` 转接选择、浮窗或焦点。
 
+背包和打造窗口只在可见时响应物品变化并刷新列表。隐藏期间拾取仍立即入包，窗口再次显示时读取最新数据，避免每次拾取都重建隐藏列表、计算装备详情和打造选项。
+
+多个窗口同时改变宽度时，`ItemInteractionSession` 等布局完成后统一调整物品操作栏宽度，避免在布局回调中反复改变父容器尺寸。
+
 ## 物品图标与Session预热
 
 新游戏和继续游戏统一调用`GameplaySceneConfiguration.CollectItemIcons(ContentCatalog)`，合并当前正式目录内全部物品图标与场景初始武器 / 商人 / 掉落来源，按GUID去重。恢复预热覆盖继续后可能新获得的物品，范围不受存档已有Items限制。
