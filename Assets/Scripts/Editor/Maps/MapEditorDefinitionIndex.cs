@@ -14,7 +14,6 @@ namespace DarkFlare.Editor
         public const string DependencyName = "DarkFlare/MapDefinitionIndex";
 
         static Hash128 s_registeredHash;
-        static bool s_registered;
 
         static readonly Type[] DefinitionTypes =
         {
@@ -25,6 +24,16 @@ namespace DarkFlare.Editor
 
         static MapEditorDefinitionIndex()
         {
+            if (AssetDatabase.IsAssetImportWorkerProcess()) { return; }
+
+            // 首轮导入前只恢复上次的依赖值，不在 InitializeOnLoad 中加载定义资产。
+            // 随后仍核对当前索引，覆盖编辑器关闭期间的新增、移动和删除。
+            Hash128 cached = MapDefinitionIndexCache.instance.Hash;
+            if (cached.isValid)
+            {
+                AssetDatabase.RegisterCustomDependency(DependencyName, cached);
+                s_registeredHash = cached;
+            }
             ScheduleUpdate();
         }
 
@@ -73,10 +82,10 @@ namespace DarkFlare.Editor
                     .Append('|').Append(guid).Append('|').Append(localId).Append('|').Append(AssetDatabase.GetAssetPath(asset)).Append('\n');
             }
             Hash128 hash = Hash128.Compute(text.ToString());
-            if (s_registered && hash == s_registeredHash) { return; }
+            if (hash == s_registeredHash) { return; }
             AssetDatabase.RegisterCustomDependency(DependencyName, hash);
             s_registeredHash = hash;
-            s_registered = true;
+            MapDefinitionIndexCache.instance.Store(hash);
             // 注册只标记依赖失效；受控刷新让新增/删除定义立即驱动恢复。
             // 本方法在 delayCall 或显式编辑入口运行，绝不从 OnImportAsset 调用。
             AssetDatabase.Refresh();
