@@ -64,18 +64,28 @@ Alpha 0.5 的 A–I 全部完成；当前交付版本为 `0.7.2-alpha.4`，本�
 
 ## 当前技术栈
 
-- Unity `6000.6.7f1`，URP `17.6.0`；[6.6 系列首次升级记录](./infrastructure/unity-6.6-upgrade.md)，当前 Editor 补丁提交为 `5cb3022`。各阶段历史测试结果保持原有环境含义，2026-10-26 阶段一已完成当前补丁回归，详见阶段验收。
+- Unity `6000.7.0f1`，URP `17.7.0`。历史验收按当时的编辑器版本解读，参见 [6.6 系列首次升级记录](./infrastructure/unity-6.6-upgrade.md)。
 - QFramework 分层与项目内 `QFramework.cs`
 - UniTask 异步
 - Addressables 资源加载
 - Input System 键鼠 / 手柄输入
-- Unity Localization `1.5.13`，已接入 `zh-Hans`、`en`、测试用 `qps-ploc`、六张职责表和运行时切换服务
+- Unity Localization `2.0.0`，已接入 `zh-Hans`、`en`、测试用 `qps-ploc`、六张职责表和运行时切换服务
 - UI Toolkit 运行时界面
 - Odin Inspector 配置与 Editor 工具
 - PrimeTween 动画补间
-- unity-mcp 编辑器自动化与验证
+- Unity 官方 MCP 与 `com.unity.pipeline`，用于编辑器自动化与验证
 
 当前构建场景为 `Assets/Scenes/Bootstrap.unity`（index 0）和 `Assets/Scenes/Main.unity`（index 1）。
+
+## Unity 官方 MCP
+
+项目仅使用 Unity 官方 MCP 操作编辑器。Codex 的 Unity 插件通过 Unity CLI 提供的 `unity mcp` 连接项目内的 Pipeline 包。已有官方插件时无需重复注册服务。历史验收中的工具名称仅记录当时环境。
+
+1. 在 Unity 中打开 DarkFlare，等包加载和脚本编译完成。在 Codex 中检查官方 Unity MCP 状态，确认工具可用。
+2. 如未连接，在项目根目录运行 `unity status --project-path . --format json`。核对 `projectPath` 指向当前项目，且 `state` 为 `ready`。多开编辑器时尤其要核对路径。
+3. 找不到实例或状态异常时，检查编辑器是否进入安全模式、是否有编译错误，以及 Package Manager 中的 `com.unity.pipeline` 是否加载成功。恢复后重新连接官方 MCP 并刷新工具列表。仍失败时记录状态和报错，暂停依赖编辑器的操作。
+
+2026-12-12 已验证 Unity CLI `1.3.0` 与项目 Pipeline `1.0.1` 可连接。用 `unity --version` 查看本机版本，`unity self-update --check` 检查更新。升级 CLI 后可在项目根目录运行 `unity skill install codex --local --skill unity-cli --yes` 同步官方技能说明，该命令会覆盖项目内的 CLI 技能副本。
 
 ## 核心入口
 

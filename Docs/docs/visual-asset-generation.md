@@ -106,12 +106,12 @@ python .agents/skills/unity-2d-sprite-workflow/scripts/audit_sprite_assets.py pa
 ## Unity 导入规范
 
 - 每个 PNG 使用 `Texture Type: Sprite (2D and UI)`、`Sprite Mode: Single`。
-- Point、无压缩、关闭 Mipmap、Alpha、Mesh、色彩空间、PPU 和 Pivot 通过 Preset、Editor 工具或 Unity MCP 自动设置。
+- Point、无压缩、关闭 Mipmap、Alpha、Mesh、色彩空间、PPU 和 Pivot 通过 Preset、Editor 工具或 Unity 官方 MCP 自动设置。
 - 角色与站立物件使用合同约定的统一 Pivot；图标默认 Center。例外必须在合同中声明并由导入自动化处理。
 - 运行时 Transform 默认 `(1, 1, 1)`。如果旧系统存在固定等比 Scale，必须在迁移计划中统一消除或明确保留，不能按资产临时调整。
 - Animation Clip 通过文件名中的状态与序号绑定独立 Sprite，例如 `actor_player_idle_down_00.png`。
 - Prefab、ScriptableObject、Addressables、USS/UXML 和场景只引用独立 Sprite GUID，不新增 sub-sprite fileID 依赖。
-- 打开的场景与 Prefab 必须通过 Unity MCP 或 Editor API 修改，不直接编辑场景 YAML。
+- 通过 Unity 官方 MCP 修改打开的场景与 Prefab，必要时由它调用 Editor API。禁止直接编辑已打开场景的 YAML。
 
 ## UI 与 Game UI Kit
 

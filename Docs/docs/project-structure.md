@@ -459,13 +459,12 @@ Agent 管理的项目文档目录，包含结构说明、开发约定、模块�
 
 Unity 包管理目录。当前关键依赖包括：
 
-- `com.coplaydev.unity-mcp`
 - `com.cysharp.unitask`
 - `com.kyrylokuzyk.primetween`
 - `com.unity.addressables`
 - `com.unity.inputsystem`
 - `com.unity.localization`
-- `com.unity.pipeline`
+- `com.unity.pipeline`（Unity 官方 MCP 的编辑器连接包，见[连接与排查](project.md#unity-官方-mcp)）
 - `com.unity.ugui`
 - `com.unity.render-pipelines.universal`
 

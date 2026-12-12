@@ -205,5 +205,5 @@
 
 - Inspector 使用 `EquipmentConfigurationValidator` 与 `RandomizationConfigurationValidator` 输出上下文 Warning。
 - 配置中心内容校验会检查 23 份正式属性、25 个物品词条、10 个怪物词条、角色、技能、装备和怪物资产，并拒绝不可消费修改器、非法词条池、负法力、负恢复或负技能耗蓝；`GameplayPhysicsConfigurationValidator` 还会检查正式 Layer、碰撞矩阵、Actor Prefab 完整层级和 `WorldBounds`。
-- 新增字段或改变伤害来源时，应通过 Editor API / Unity MCP 精准迁移并保留 GUID。
+- 新增字段或改变伤害来源时，应通过 Unity 官方 MCP 调用 Editor API 精准迁移并保留 GUID。
 - 正式提交前至少运行 `Alpha012DamageResolutionTests`、`Alpha013CollisionSafetyTests`、`Alpha014ResourceSystemTests`、`Alpha015MonsterAffixTests`、`Alpha015MonsterAffixContentTests`、`RandomizationPhase3Tests`、`Phase4ContentTests` 和 Main PlayMode 集成测试。

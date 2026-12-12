@@ -62,7 +62,7 @@ Alpha 0.3.0 的独立物品窗口已接入正式暗石 / 旧铁底板，精确�
 
 - alpha 阶段的新资产以一个 PNG 对应一个 `Sprite Mode: Single` 资产；角色每个动画帧、UI 每个状态、世界每个物件均独立保存。
 - 禁止新增 SpriteSheet、`Sprite Mode: Multiple`、人工 Sprite Editor Rect、人工 Pivot 微调和 sub-sprite fileID 依赖。
-- Filter Mode 为 Point，Compression 为 None，关闭 Mipmap，透明边缘不得带色键残边；PPU 与 Pivot 按家族合同通过 Preset、Editor 工具或 Unity MCP 自动设置。
+- Filter Mode 为 Point，Compression 为 None，关闭 Mipmap，透明边缘不得带色键残边。PPU 与 Pivot 按家族合同通过 Preset、Editor 工具或 Unity 官方 MCP 自动设置。
 - 角色中心、共享脚底线、图标光学中心和世界物件接地点必须在生成前进入合同，并由单图审计验证，不能在导入后人工修正。
 - 新家族 Prefab 默认使用 `(1, 1, 1)`；禁止非等比 Transform、逐资产 scale-to-fit 或运行时缩放动画掩盖资源尺寸问题。玩家、三类怪物、商人和投射物的既有根 Scale 因同时承载 Collider / 子节点，本轮明确保留为历史运行时例外。
 - 如果生成工具不能直接输出交付画布，只允许使用生成前声明的家族共用全画布等比导出；不得按每张图的主体包围盒单独缩放。

@@ -74,12 +74,14 @@
 - UI脚本所需组件应设为 `SerializeField`，并在 `OnValidate` 中检查并尝试创建
 - 优先使用 UIToolkit 创建UI，当涉及复杂的动画等逻辑时使用 UGUI
 
-### MCP
+### Unity 官方 MCP
 
-- 需要使用unity mcp时，如果mcp没有开启，需要先尝试开启mcp，否则停下来并提示
-- 使用 unityMCP 进行 UI 创建与布局
-- 需要美术资源时，调用image gen、 mcp 或 skill 生成
-- 不能在 Unity Editor 已打开场景时直接修改场景文件，可通过 unityMCP 或脚本修改
+- 操作 Unity 编辑器只使用 Unity 官方 MCP（`unity mcp`，通过 `com.unity.pipeline` 连接）。不安装、启动或回退到第三方 Unity MCP。
+- 本项目约定优先于通用技能中“优先使用 CLI”的建议。可用 Unity CLI 维护工具、检查版本和诊断连接，不用 `unity command` 绕过官方 MCP 操作编辑器。
+- 需要连接时先检查官方 MCP 状态。未连接时先尝试启动或重连，仍不可用则暂停依赖编辑器的操作并说明原因。排查步骤见[项目说明](Docs/docs/project.md#unity-官方-mcp)。
+- 使用 Unity 官方 MCP 创建和布局 UI。
+- 需要美术资源时，使用 image gen、Unity 官方 MCP 或相关技能生成。
+- 禁止直接修改 Unity Editor 已打开的场景文件。通过 Unity 官方 MCP 操作，或由它执行 Editor 脚本修改。
 
 ## 编码规范
 
