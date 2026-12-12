@@ -169,7 +169,7 @@ namespace DarkFlare.Tests
                 Assert.AreEqual((int)SpriteAlignment.Custom, settings.spriteAlignment, path);
                 Assert.AreEqual(new Vector2(0.5f, 0.5f), settings.spritePivot, path);
                 Assert.AreEqual(Vector4.zero, settings.spriteBorder, path);
-                Assert.IsFalse(settings.spriteGenerateFallbackPhysicsShape, path);
+                Assert.IsFalse(settings.spriteGenerateFallbackPhysicsOutline, path);
                 Assert.IsNotNull(AssetDatabase.LoadAssetAtPath<Sprite>(path), path);
             }
         }

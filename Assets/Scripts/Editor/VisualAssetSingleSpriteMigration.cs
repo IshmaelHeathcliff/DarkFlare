@@ -654,7 +654,7 @@ namespace DarkFlare.Editor
                 settings.spriteBorder = contract.Border;
                 settings.spritePixelsPerUnit = contract.PixelsPerUnit;
                 settings.spriteExtrude = 1;
-                settings.spriteGenerateFallbackPhysicsShape = false;
+                settings.spriteGenerateFallbackPhysicsOutline = false;
                 importer.SetTextureSettings(settings);
 
                 AssetDatabase.WriteImportSettingsIfDirty(contract.Path);
@@ -765,7 +765,7 @@ namespace DarkFlare.Editor
                 return false;
             }
 
-            if (settings.spriteGenerateFallbackPhysicsShape)
+            if (settings.spriteGenerateFallbackPhysicsOutline)
             {
                 mismatch = "仍会生成 Fallback Physics Shape";
                 return false;

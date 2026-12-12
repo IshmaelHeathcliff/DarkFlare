@@ -84,7 +84,7 @@ namespace DarkFlare.Editor
             settings.spriteBorder = Vector4.zero;
             settings.spritePixelsPerUnit = PixelsPerUnit;
             settings.spriteExtrude = 1;
-            settings.spriteGenerateFallbackPhysicsShape = false;
+            settings.spriteGenerateFallbackPhysicsOutline = false;
             importer.SetTextureSettings(settings);
         }
 
