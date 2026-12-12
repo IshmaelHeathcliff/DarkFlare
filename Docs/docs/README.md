@@ -64,6 +64,7 @@
 - [正式地表纹理编译](./maps/terrain-texture-compilation.md)
 - [四材质与运行时地表资源](./maps/terrain-materials.md)
 - [地图静态几何与通行查询](./maps/map-geometry.md)
+- [地图编辑器使用指南](./maps/editor-guide.md)
 - [地图编辑器与 AI 事务](./maps/map-editor.md)
 - [地图对象表现与分段遮挡](./maps/object-presentation.md)
 - [城镇、野外与地图生命周期](./maps/world-map-lifecycle.md)

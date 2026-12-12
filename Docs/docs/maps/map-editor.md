@@ -1,6 +1,8 @@
 # 地图编辑器与 AI 编辑
 
-当前 `0.5.5-alpha` 已通过从空白图开始的实际 SceneView 手绘、AI 原子编辑、导入导出与正式预览联验，保留[样图与操作证据](../plan/archive/0.5.5/acceptance/maps/i/workflow.md)。
+日常操作见[地图编辑器使用指南](editor-guide.md)，入口 / 刷怪和保存排错另有配套页。
+
+历史 `0.5.5-alpha` 已通过从空白图开始的实际 SceneView 手绘、AI 原子编辑、导入导出与正式预览联验，保留[样图与操作证据](../plan/archive/0.5.5/acceptance/maps/i/workflow.md)。
 
 地图编辑器模块。入口：`DarkFlare/地图/地图编辑器`，或配置中心“地图文档”→“打开地图绘制工作台”。阶段 G 扩展入口及跨图出口；0.6.2 增加 Boss 点位，0.6.3 增加[V4 刷怪批次](./README.md)，运行时装配见[双地图生命周期](./world-map-lifecycle.md)。
 
@@ -75,7 +77,7 @@ Patch ≤1 MiB、≤256 操作、≤262144 次格子 / 候选访问。洪水填�
 }
 ```
 
-支持 PaintCells、FillRect、PaintLine、FillRegion、SetVariant、UpsertObject / RemoveObject、UpsertRegion / RemoveRegion、UpsertEntry / RemoveEntry、UpsertBossSpawn / RemoveBossSpawn、SetMapMetadata。Upsert 使用完整 `record`；对象和 Boss position 为局部世界单位，rotation 是角度，区域顶点为逻辑格单位。未知字段 / 类型 / 版本拒绝，不执行任意脚本或按名称近似匹配内容。
+支持 PaintCells、FillRect、PaintLine、FillRegion、SetVariant、UpsertObject / RemoveObject、UpsertRegion / RemoveRegion、UpsertEntry / RemoveEntry、UpsertBossSpawn / RemoveBossSpawn、UpsertSpawnBatch / RemoveSpawnBatch、SetMapMetadata。Upsert 使用完整 `record`；对象和 Boss position 为局部世界单位，rotation 是角度，区域顶点为逻辑格单位。未知字段 / 类型 / 版本拒绝，不执行任意脚本或按名称近似匹配内容。
 
 同一会话保留最近 256 份 operationId + 规范 payload 回执；相同请求返回原回执及当前版本，不再次执行，Undo 不清除回执。ID 对应不同 payload 报 Conflict；淘汰 / 重启后依靠 revision + hash 拒绝旧请求，不承诺永久去重。分页结果带版本，跨页期间变化应重新读取。
 
