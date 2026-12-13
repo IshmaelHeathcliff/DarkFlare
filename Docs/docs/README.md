@@ -77,6 +77,8 @@
 
 ## 计划与验收
 
+- [0.7.3-alpha 等距世界与整体美术重制（规划中）](./plan/alpha-0.7.3-visual-plan.md)
+
 - [背包问号图标修复与进度保留验收](plan/archive/0.7.2/acceptance/item-icon-preload/README.md)
 - [Alpha 0.7 活动总计划](./plan/alpha-0.7-plan.md)
 - [0.7.2-alpha 体验优化总计划（已完成并归档）](plan/archive/0.7.2/plans/alpha-0.7.2-optimization-plan.md)
