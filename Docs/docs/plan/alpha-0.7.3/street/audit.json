@@ -1,0 +1,46 @@
+{
+  "manifest": "Docs/docs/plan/alpha-0.7.3/street/pilot.json",
+  "family": "street-preview",
+  "canvas": [
+    1254,
+    1254
+  ],
+  "errors": [],
+  "assets": [
+    {
+      "name": "hero",
+      "image": "Assets/Art/Editor/StreetCorner/hero.png",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "visible_bbox": [
+        393,
+        79,
+        1000,
+        1176
+      ],
+      "visible_width": 607,
+      "visible_height": 1097,
+      "margins": {
+        "left": 393,
+        "top": 79,
+        "right": 254,
+        "bottom": 78
+      },
+      "alpha_coverage": 0.2172473920774097,
+      "visual_center": [
+        638.0427044687929,
+        616.2449038214302
+      ],
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "summary": {
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  }
+}

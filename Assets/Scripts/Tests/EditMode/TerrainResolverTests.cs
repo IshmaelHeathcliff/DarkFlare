@@ -42,6 +42,36 @@ namespace DarkFlare.Tests
             }
         }
 
+        [Test]
+        public void Projection_PreservesPickingAcrossNegativeAndPositiveCellEdges()
+        {
+            var projection = new IsometricProjection(128f, 64f);
+            Assert.AreEqual(new Vector2(64f, 32f), projection.Project(Vector2.right));
+            Assert.AreEqual(new Vector2(-64f, 32f), projection.Project(Vector2.up));
+            for (int x = -2; x <= 2; x++)
+            {
+                foreach (float offset in new[] { -0.001f, 0f, 0.001f, 0.5f })
+                {
+                    var point = new Vector2(x + offset, -x - offset);
+                    Vector2 picked = projection.Unproject(projection.Project(point));
+                    Assert.AreEqual(Vector2Int.FloorToInt(point), Vector2Int.FloorToInt(picked));
+                }
+            }
+        }
+
+        [Test]
+        public void Projection_NormalizedMovementFollowsAllEightScreenDirections()
+        {
+            var projection = new IsometricProjection(2f, 1f);
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = i * Mathf.PI / 4f;
+                var input = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Vector2 movement = projection.Unproject(input).normalized;
+                Assert.Less(Vector2.Distance(input, projection.Project(movement).normalized), 0.00001f);
+            }
+        }
+
         [TestCase(-33, -2)]
         [TestCase(-32, -1)]
         [TestCase(-1, -1)]

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "family": "street-preview",
+  "alpha_threshold": 8,
+  "canvas": { "width": 1254, "height": 1254 },
+  "alpha_required": true,
+  "assets": [
+    {
+      "name": "hero",
+      "image": "../../../../../Assets/Art/Editor/StreetCorner/hero.png",
+      "visible_width": [500, 800],
+      "visible_height": [1000, 1130],
+      "alpha_coverage": [0.18, 0.38],
+      "visual_center_x": [550, 730],
+      "visual_center_y": [530, 705],
+      "bottom_margin": [60, 130],
+      "edge_clearance": 45
+    }
+  ]
+}
