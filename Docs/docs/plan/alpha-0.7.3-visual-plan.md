@@ -1,6 +1,6 @@
 # 0.7.3-alpha 等距世界与整体美术重制
 
-2026-12-13 阶段一进行中，已完成[投影换算与街角白模对照](alpha-0.7.3/projection/README.md)。见[里程碑](alpha-0.7-plan.md)与[版本规则](../version-management.md)。起点为 `bff9a10`，Unity 6000.7.0f1，运行版本 0.7.2-alpha.5。以下阶段号为目标，完成实现和验证后再推进。
+2026-12-15 阶段一进行中，下一步执行[城镇投影、操作与街角验收计划](alpha-0.7.3/phase-1-town.md)。已完成[投影换算与街角白模对照](alpha-0.7.3/projection/README.md)。见[里程碑](alpha-0.7-plan.md)与[版本规则](../version-management.md)。起点为 `bff9a10`，Unity 6000.7.0f1，运行版本 0.7.2-alpha.5。以下阶段号为目标，完成实现和验证后再推进。
 
 ## 第一项交付
 
