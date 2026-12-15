@@ -100,7 +100,7 @@ namespace DarkFlare
             }
             _architecture.GetUtility<SessionObjectRegistry>().MapOwner = Active;
             Active.Activate(_architecture.GetUtility<WorldSortingSystem>());
-            configuration.CameraFollowTarget.SetMapBounds(Active.Geometry.Bounds);
+            configuration.CameraFollowTarget.SetMapBounds(Active.Geometry.Bounds, Active.Street);
             _snapshots = new SessionSnapshotSource(_host.CurrentSession, context.ContentCatalog, Active.Spawner);
         }
 
@@ -263,7 +263,7 @@ namespace DarkFlare
                         FaultInjection?.Invoke("target-restored");
                         player.transform.position = position;
                         if (player.TryGetComponent(out Rigidbody2D body)) { body.position = position; body.linearVelocity = Vector2.zero; }
-                        _configuration.CameraFollowTarget.SetMapBounds(candidate.Geometry.Bounds);
+                        _configuration.CameraFollowTarget.SetMapBounds(candidate.Geometry.Bounds, candidate.Street);
                         FaultInjection?.Invoke("before-commit");
                         _frozen.Remove(mapId); _frozen[source.Map.MapId] = sourceState;
                         stagedFrozen = true;
@@ -329,7 +329,7 @@ namespace DarkFlare
                             player.transform.position = oldPosition;
                             if (player.TryGetComponent(out Rigidbody2D oldBody)) { oldBody.position = oldPosition; oldBody.linearVelocity = Vector2.zero; }
                             player.Actor.RestoreResources(playerResources, player.Actor.IsAlive);
-                            _configuration.CameraFollowTarget.SetMapBounds(source.Geometry.Bounds);
+                            _configuration.CameraFollowTarget.SetMapBounds(source.Geometry.Bounds, source.Street);
                             _architecture.GetSystem<GameplayRandomSystem>().RestoreMapState(SaveRestorePreparer.RestoreRandomState(sourceState.Random, new List<DtoMapIssue>()));
                             if (sourceState.Spawner.IsRunning) { source.Spawner.BeginSpawning(sourceState.Spawner.NextSpawnRemainingSeconds); }
                         }

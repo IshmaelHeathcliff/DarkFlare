@@ -25,6 +25,7 @@ namespace DarkFlare
         public MapGeometrySnapshot Geometry { get; private set; }
         public MonsterSpawner Spawner { get; private set; }
         public NavigationMap Navigation { get; private set; }
+        public StoneStreetPresentation Street { get; private set; }
         public MonsterBehaviorMap Behavior { get; private set; }
         public CancellationToken Token => _lifetime.Token;
 
@@ -65,10 +66,12 @@ namespace DarkFlare
                 await scope.Navigation.PrepareAsync(token);
                 scope.Behavior = new MonsterBehaviorMap(scope.Navigation, scope._lifetime, GameArchitectureProvider.RequireCurrent());
                 await scope.PopulateTerrainAsync(resolution, presentation.Tiles, token);
+                scope.Street = presentation.StreetFor(map.MapId);
+                scope.Street?.Populate(input, scope.Root.transform, scope._material);
                 scope._projection = new MapGeometryProjection(scope.Geometry, scene);
                 scope._projection.Root.transform.SetParent(scope.Root.transform, true);
                 await scope._projection.PopulateAsync(token, false);
-                scope._objects = await MapObjectPresentationBatch.PrepareAsync(map, configuration.Objects, resources, scope.Token);
+                scope._objects = await MapObjectPresentationBatch.PrepareAsync(map, configuration.Objects, resources, scope.Token, scope.Street);
                 token.ThrowIfCancellationRequested();
                 scope._objects.MoveToScene(scene);
                 scope._objects.Root.transform.SetParent(scope.Root.transform, true);

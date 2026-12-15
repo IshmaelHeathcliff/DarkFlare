@@ -38,7 +38,7 @@ namespace DarkFlare
         }
 
         public static async UniTask<MapObjectPresentationBatch> PrepareAsync(CompiledMapDocument map, MapObjectPresentationCatalog catalog,
-            AddressableAssetService resources, CancellationToken token)
+            AddressableAssetService resources, CancellationToken token, StoneStreetPresentation street = null)
         {
             AssetOwnerScope owner = resources.CreateOwner("map-visual:" + map.MapId);
             return await PrepareCoreAsync(map, catalog, async (reference, cancellation) =>
@@ -46,7 +46,7 @@ namespace DarkFlare
                 ResourceLoadResult<GameObject> loaded = await resources.AcquireAsync<GameObject>(owner, reference.RuntimeKey, "map-visual:" + reference.AssetGUID, cancellation);
                 if (!loaded.Succeeded) { throw new InvalidOperationException("地图表现加载失败：" + loaded.Code, loaded.Exception); }
                 return new MapPresentationPrefabLease(loaded.Lease.Asset, loaded.Lease);
-            }, owner, token);
+            }, owner, token, street);
         }
 
         public static UniTask<MapObjectPresentationBatch> PrepareAsync(CompiledMapDocument map, MapObjectPresentationCatalog catalog,
@@ -54,7 +54,8 @@ namespace DarkFlare
         { return PrepareCoreAsync(map, catalog, loader, null, token); }
 
         static async UniTask<MapObjectPresentationBatch> PrepareCoreAsync(CompiledMapDocument map, MapObjectPresentationCatalog catalog,
-            Func<AssetReferenceGameObject, CancellationToken, UniTask<MapPresentationPrefabLease>> loader, AssetOwnerScope owner, CancellationToken token)
+            Func<AssetReferenceGameObject, CancellationToken, UniTask<MapPresentationPrefabLease>> loader, AssetOwnerScope owner, CancellationToken token,
+            StoneStreetPresentation street = null)
         {
             var batch = new MapObjectPresentationBatch(owner, token);
             try
@@ -67,7 +68,13 @@ namespace DarkFlare
                 {
                     token.ThrowIfCancellationRequested();
                     AssetReferenceGameObject reference = catalog.Resolve(record.DefinitionId, record.AppearanceVariant);
-                    if (!prefabs.TryGetValue(reference.AssetGUID, out GameObject prefab))
+                    StoneStreetPresentation.Landmark landmark = street?.FindLandmark(record.ObjectId);
+                    GameObject prefab = landmark?.Prefab;
+                    if (prefab != null)
+                    {
+                        MapObjectVisualPart.ValidatePrefab(prefab);
+                    }
+                    else if (!prefabs.TryGetValue(reference.AssetGUID, out prefab))
                     {
                         MapPresentationPrefabLease lease = await loader(reference, token);
                         if (lease == null) { throw new InvalidOperationException("地图表现加载器返回空租约"); }
@@ -75,6 +82,7 @@ namespace DarkFlare
                         prefab = lease.Prefab; MapObjectVisualPart.ValidatePrefab(prefab); prefabs.Add(reference.AssetGUID, prefab);
                     }
                     GameObject instance = UnityEngine.Object.Instantiate(prefab, batch.Root.transform, false);
+                    landmark?.Decorate(instance.transform);
                     instance.name = record.ObjectId;
                     instance.transform.SetPositionAndRotation(new Vector3((float)(map.OriginX + record.Position.X), (float)(map.OriginY + record.Position.Y), 0), Quaternion.Euler(0, 0, record.Rotation));
                     instance.SetActive(true); batch._objects.Add(record.ObjectId, instance.transform);

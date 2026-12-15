@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "family": "arch",
+  "canvas": {
+    "width": 160,
+    "height": 256
+  },
+  "assets": [
+    {
+      "name": "arch_x",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/arch_x.png",
+      "visible_width": [
+        155,
+        160
+      ],
+      "visible_height": [
+        130,
+        200
+      ],
+      "alpha_coverage": [
+        0.12,
+        0.4
+      ]
+    },
+    {
+      "name": "arch_y",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/arch_y.png",
+      "visible_width": [
+        155,
+        160
+      ],
+      "visible_height": [
+        130,
+        200
+      ],
+      "alpha_coverage": [
+        0.12,
+        0.4
+      ]
+    }
+  ]
+}

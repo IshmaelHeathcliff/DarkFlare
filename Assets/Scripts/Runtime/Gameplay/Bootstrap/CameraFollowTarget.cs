@@ -26,9 +26,15 @@ namespace DarkFlare
         Vector3 _velocity;
         Camera _camera;
         Bounds? _mapBounds;
+        float? _baseSize;
+        float _mapLift;
 
-        public void SetMapBounds(MapGeometryRect bounds)
+        public void SetMapBounds(MapGeometryRect bounds, StoneStreetPresentation street = null)
         {
+            EnsureComponents();
+            _baseSize ??= _camera.orthographicSize;
+            _camera.orthographicSize = street != null && street.CameraSize > 0 ? street.CameraSize : _baseSize.Value;
+            _mapLift = street?.CameraLift ?? 0f;
             _mapBounds = new Bounds(new Vector3((float)((bounds.MinX + bounds.MaxX) / 2), (float)((bounds.MinY + bounds.MaxY) / 2), 0),
                 new Vector3((float)(bounds.MaxX - bounds.MinX), (float)(bounds.MaxY - bounds.MinY), 0));
             _velocity = Vector3.zero;
@@ -97,7 +103,7 @@ namespace DarkFlare
                 return;
             }
 
-            Vector3 targetPosition = ClampToWorldBounds(_target.position + _offset);
+            Vector3 targetPosition = ClampToWorldBounds(_target.position + _offset + Vector3.up * _mapLift);
             Vector3 nextPosition = _smoothTime > 0f
                 ? Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, _smoothTime)
                 : targetPosition;

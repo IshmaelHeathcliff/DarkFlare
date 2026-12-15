@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "family": "road",
+  "canvas": {
+    "width": 128,
+    "height": 64
+  },
+  "alpha_required": true,
+  "assets": [
+    {
+      "name": "paving_0",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/paving_0.png",
+      "visible_width": [
+        126,
+        128
+      ],
+      "visible_height": [
+        64,
+        64
+      ],
+      "alpha_coverage": [
+        0.5,
+        0.5
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "paving_1",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/paving_1.png",
+      "visible_width": [
+        126,
+        128
+      ],
+      "visible_height": [
+        64,
+        64
+      ],
+      "alpha_coverage": [
+        0.5,
+        0.5
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "paving_2",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/paving_2.png",
+      "visible_width": [
+        126,
+        128
+      ],
+      "visible_height": [
+        64,
+        64
+      ],
+      "alpha_coverage": [
+        0.5,
+        0.5
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "paving_3",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/paving_3.png",
+      "visible_width": [
+        126,
+        128
+      ],
+      "visible_height": [
+        64,
+        64
+      ],
+      "alpha_coverage": [
+        0.5,
+        0.5
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    }
+  ]
+}

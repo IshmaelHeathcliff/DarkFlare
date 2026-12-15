@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "family": "stone",
+  "canvas": {
+    "width": 160,
+    "height": 256
+  },
+  "alpha_required": true,
+  "assets": [
+    {
+      "name": "wall_x",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/wall_x.png",
+      "visible_width": [
+        160,
+        160
+      ],
+      "visible_height": [
+        240,
+        240
+      ],
+      "alpha_coverage": [
+        0.54,
+        0.8
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "wall_y",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/wall_y.png",
+      "visible_width": [
+        160,
+        160
+      ],
+      "visible_height": [
+        240,
+        240
+      ],
+      "alpha_coverage": [
+        0.54,
+        0.8
+      ],
+      "bottom_margin": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pier",
+      "image": "../../../../../Assets/Art/Sprites/Environment/Isometric/pier.png",
+      "visible_width": [
+        112,
+        112
+      ],
+      "visible_height": [
+        244,
+        244
+      ],
+      "alpha_coverage": [
+        0.54,
+        0.8
+      ],
+      "bottom_margin": [
+        12,
+        12
+      ]
+    }
+  ]
+}

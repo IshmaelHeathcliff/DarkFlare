@@ -7,6 +7,7 @@ using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.Tilemaps;
 using UnityEngine.UIElements;
 
 namespace DarkFlare.Tests
@@ -71,6 +72,15 @@ namespace DarkFlare.Tests
             PlayerController player = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
             Assert.AreEqual("map:town", maps.Active.Map.MapId);
             Assert.IsNull(maps.Active.Spawner.SpawnDefinition);
+            Tilemap Street()
+            {
+                return maps.Active.Root.GetComponentsInChildren<Tilemap>()
+                    .SingleOrDefault(layer => layer.layoutGrid.cellLayout == GridLayout.CellLayout.Isometric);
+            }
+            Tilemap paving = Street();
+            Assert.IsNotNull(paving);
+            Assert.IsTrue(paving.HasTile(paving.WorldToCell(player.transform.position)));
+            float townSize = Camera.main.orthographicSize;
             CompositeCollider2D geometry = maps.Active.Root.GetComponentInChildren<CompositeCollider2D>();
             Assert.Greater(geometry.pathCount, 0);
             Assert.IsTrue(geometry.OverlapPoint(new Vector2((float)maps.Active.Geometry.Bounds.MinX + .5f, 0)), "正式地表水区必须存在物理阻挡");
@@ -85,6 +95,8 @@ namespace DarkFlare.Tests
                 Assert.IsFalse(failed.Succeeded, boundary);
                 Assert.AreEqual(failed.FromState, failed.TargetState, boundary);
                 Assert.AreSame(source, maps.Active, boundary);
+                Assert.AreSame(paving, Street(), boundary);
+                Assert.AreEqual(townSize, Camera.main.orthographicSize, boundary);
                 Assert.IsTrue(source.Root.activeInHierarchy, boundary);
                 Assert.AreSame(session, host.CurrentSession);
                 Assert.AreSame(player, UnityEngine.Object.FindAnyObjectByType<PlayerController>());
@@ -95,7 +107,10 @@ namespace DarkFlare.Tests
             maps.FaultInjection = null;
             yield return Change(host, "map:wilderness", "arrival");
             Assert.IsNotNull(maps.Active.Spawner.SpawnDefinition);
+            Assert.IsNull(Street(), "野外不应带入城镇铺装");
             yield return Change(host, "map:town", "return");
+            Assert.IsNotNull(Street());
+            Assert.AreEqual(townSize, Camera.main.orthographicSize);
             Assert.AreSame(session, host.CurrentSession);
             Assert.AreSame(player, UnityEngine.Object.FindAnyObjectByType<PlayerController>());
         }

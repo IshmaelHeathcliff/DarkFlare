@@ -10,6 +10,12 @@ namespace DarkFlare
     {
         [SerializeField, LabelText("地表集")] TerrainSetDefinition _terrainSet;
         [SerializeField, ReadOnly, LabelText("已发布显示目录")] TerrainTileCatalog _tiles;
+        [SerializeField, LabelText("等距街区")] StoneStreetPresentation _street;
+
+        public StoneStreetPresentation StreetFor(string mapId)
+        {
+            return _street != null && _street.MapId == mapId ? _street : null;
+        }
 
         public TerrainSetDefinition TerrainSet => _terrainSet;
         public TerrainTileCatalog Tiles => _tiles;
