@@ -1,0 +1,6 @@
+{
+  "family":"town_arch",
+  "schema_version":1,
+  "canvas":{"width":212,"height":288},
+  "assets":[{"name":"town_arch","image":"../../../../../../../Assets/Art/Sprites/Environment/Isometric/town_arch.png","visible_width":[210,212],"visible_height":[170,210],"alpha_coverage":[0.16,0.36]}]
+}

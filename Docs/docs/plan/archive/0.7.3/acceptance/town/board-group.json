@@ -1,0 +1,19 @@
+{
+  "id": "baeb7f4ab1e948608cd6e71d65818405",
+  "status": "completed",
+  "duration": 23.49,
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "groups": [
+    {
+      "suite": "DarkFlare.Tests.Phase1UxPlayModeTests",
+      "count": 6
+    }
+  ],
+  "failures": []
+}

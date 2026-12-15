@@ -34,5 +34,16 @@ namespace DarkFlare
             float sum = display.y / _halfHeight;
             return new Vector2((sum + difference) * 0.5f, (sum - difference) * 0.5f);
         }
+
+        public Vector2 LogicalDirection(Vector2 input)
+        {
+            return Unproject(input).normalized * input.magnitude;
+        }
+
+        public Vector2Int Pick(CompiledMapDocument map, Vector2 display)
+        {
+            Vector2 world = Unproject(display);
+            return DualGridCoordinates.WorldToLogical(map, world.x, world.y);
+        }
     }
 }

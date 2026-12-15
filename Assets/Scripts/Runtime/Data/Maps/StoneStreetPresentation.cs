@@ -39,6 +39,7 @@ namespace DarkFlare
         public string MapId => _mapId;
         public float CameraSize => _cameraSize;
         public float CameraLift => _cameraLift;
+        public IsometricProjection Projection { get; } = new IsometricProjection(2f, 1f);
 
         public Landmark FindLandmark(string id)
         {
@@ -64,7 +65,7 @@ namespace DarkFlare
             grid.cellLayout = GridLayout.CellLayout.Isometric;
             grid.cellSize = new Vector3(2, 1, 1);
             grid.transform.localScale = Vector3.one * (float)map.CellSize;
-            grid.transform.localPosition = new Vector3((float)map.OriginX, (float)map.OriginY, 0);
+            grid.transform.localPosition = Projection.Project(new Vector2((float)map.OriginX, (float)map.OriginY));
             var tiles = new GameObject("Paving", typeof(Tilemap), typeof(TilemapRenderer));
             tiles.transform.SetParent(grid.transform, false);
             Tilemap layer = tiles.GetComponent<Tilemap>();
@@ -72,25 +73,27 @@ namespace DarkFlare
             renderer.sharedMaterial = material;
             renderer.sortingLayerName = "Ground";
             renderer.sortingOrder = 1;
-            // 同一行的菱形中心相隔两格，相邻行错开一格。只覆盖可走地面。
-            for (int row = 1; row < map.Height * 2; row++)
+            // Grid 已把每个逻辑格的中心投影成菱形，不能再次换算格号。
+            for (int y = 0; y < map.Height; y++)
             {
-                for (int x = 1 + (row & 1); x < map.Width; x += 2)
+                for (int x = 0; x < map.Width; x++)
                 {
-                    int y = row / 2;
-                    int south = (row - 1) / 2;
-                    if (!input.Terrains[map.GetTerrainId(x, y)].Walkable || !input.Terrains[map.GetTerrainId(x - 1, y)].Walkable
-                        || !input.Terrains[map.GetTerrainId(x, south)].Walkable || !input.Terrains[map.GetTerrainId(x - 1, south)].Walkable)
+                    if (!input.Terrains[map.GetTerrainId(x, y)].Walkable) { continue; }
+                    var point = new Vector2(x + 0.5f, y + 0.5f);
+                    uint hash = unchecked((uint)(x * 73856093 ^ y * 19349663 ^ map.Seed));
+                    hash ^= hash >> 16;
+                    float edge = _radius - Vector2.Distance(point, center) + (hash % 31) / 40f;
+                    if (edge < 0 && map.GetTerrain(x, y) != "terrain:road")
                     {
                         continue;
                     }
-                    var point = new Vector2(x, row * 0.5f);
-                    if ((point - center).sqrMagnitude > _radius * _radius && map.GetTerrain(x, y) != "terrain:road")
+                    var cell = new Vector3Int(x, y, 0);
+                    layer.SetTile(cell, _paving[hash % _paving.Length]);
+                    if (edge < 1f && map.GetTerrain(x, y) != "terrain:road")
                     {
-                        continue;
+                        layer.SetTileFlags(cell, TileFlags.None);
+                        layer.SetColor(cell, new Color(1f, 1f, 1f, Mathf.Lerp(0.35f, 1f, edge)));
                     }
-                    int variant = (int)(unchecked((uint)(x * 73856093 ^ row * 19349663 ^ map.Seed)) % _paving.Length);
-                    layer.SetTile(new Vector3Int((row - 1 + x) / 2, (row - 1 - x) / 2, 0), _paving[variant]);
                 }
             }
             layer.CompressBounds();

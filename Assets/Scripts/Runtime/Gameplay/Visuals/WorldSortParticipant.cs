@@ -30,6 +30,13 @@ namespace DarkFlare
         bool _runtimeIdentityConfigured;
         int _appliedOrder = int.MinValue;
         int _appliedLayer = int.MinValue;
+        Transform _display;
+        SpriteRenderer _source;
+        SpriteRenderer _projected;
+        bool _projectile;
+        SpriteRenderer[] _occluders;
+        float _opacity = 1f;
+        internal Transform DisplayRoot => _display != null ? _display : transform;
 
         public WorldSortCategory Category => _category;
 
@@ -111,6 +118,7 @@ namespace DarkFlare
             }
 
             ReleaseRegistration();
+            if (_display != null) { UpdateDisplay(null); }
             _sortingSystem = null;
         }
 
@@ -125,11 +133,15 @@ namespace DarkFlare
             return changed;
         }
 
-        internal bool TryRefreshSortKey(out bool changed)
+        internal bool TryRefreshSortKey(out bool changed, IsometricProjection projection = null)
         {
             changed = false;
             Transform anchor = _sortAnchor != null ? _sortAnchor : transform;
             Vector3 position = anchor.position;
+            if (projection != null || _display != null)
+            {
+                position += UpdateDisplay(projection);
+            }
             if (_sortingGroup == null || !float.IsFinite(position.x) || !float.IsFinite(position.y) || !float.IsFinite(position.z)
                 || System.Math.Abs((double)position.y * WorldSortingSystem.QuantizationUnitsPerWorldUnit) >= int.MaxValue - 1d) { return false; }
             var nextKey = new WorldSortKey(Mathf.RoundToInt(position.y * WorldSortingSystem.QuantizationUnitsPerWorldUnit), _category, _stableSortId);
@@ -138,6 +150,82 @@ namespace DarkFlare
                 || !string.Equals(nextKey.StableSortId, _sortKey.StableSortId, System.StringComparison.Ordinal);
             _sortKey = nextKey;
             return true;
+        }
+
+        internal void EnableOcclusionFade()
+        {
+            _occluders = GetComponentsInChildren<SpriteRenderer>();
+        }
+
+        internal void FadeOverPlayer(WorldSortParticipant player)
+        {
+            if (_occluders == null || player._projected == null) { return; }
+            Bounds bounds = player._projected.bounds;
+            bounds.Expand(new Vector3(0.25f, 0.25f, 1f));
+            float target = 1f;
+            if (_sortKey.CompareTo(player.SortKey) > 0)
+            {
+                foreach (SpriteRenderer sprite in _occluders)
+                {
+                    if (sprite.bounds.Intersects(bounds)) { target = 0.28f; break; }
+                }
+            }
+            if (_opacity == target) { return; }
+            float next = Mathf.MoveTowards(_opacity, target, Time.deltaTime * 6f);
+            foreach (SpriteRenderer sprite in _occluders)
+            {
+                Color color = sprite.color;
+                color.a *= next / _opacity;
+                sprite.color = color;
+            }
+            _opacity = next;
+        }
+
+        // 物理根留在逻辑平面。静态物件在装配时已投影，独立特效在播放时投影。
+        Vector3 UpdateDisplay(IsometricProjection projection)
+        {
+            if (_display == null)
+            {
+                _projectile = _category == WorldSortCategory.Effect && TryGetComponent<ProjectileController>(out _);
+                if (!_projectile && _category != WorldSortCategory.Player && _category != WorldSortCategory.Loot)
+                {
+                    return Vector3.zero;
+                }
+                _display = new GameObject("Projected visual").transform;
+                _display.SetParent(transform, false);
+                Transform visual = transform.Find("Visual");
+                if (visual != null) { visual.SetParent(_display, false); }
+                if (_category == WorldSortCategory.Loot)
+                {
+                    Transform shadow = transform.Find("Shadow");
+                    if (shadow != null) { shadow.SetParent(_display, false); }
+                }
+                // 玩家动画直接写在刚体根的 SpriteRenderer 上，显示层跟随当前帧。
+                if (TryGetComponent(out _source))
+                {
+                    _projected = _display.gameObject.AddComponent<SpriteRenderer>();
+                    _projected.sharedMaterial = _source.sharedMaterial;
+                    _projected.sortingLayerID = _source.sortingLayerID;
+                    _projected.sortingOrder = _source.sortingOrder;
+                }
+            }
+            Vector3 origin = transform.position;
+            Vector3 target = projection == null ? origin : (Vector3)projection.Project(origin);
+            _display.position = target;
+            if (_projectile)
+            {
+                _display.right = projection == null ? transform.right : (Vector3)projection.Project(transform.right);
+            }
+            if (_source != null)
+            {
+                _source.forceRenderingOff = projection != null;
+                _projected.enabled = projection != null && _source.enabled;
+                _projected.sprite = _source.sprite;
+                _projected.color = _source.color;
+                _projected.flipX = _source.flipX;
+                _projected.flipY = _source.flipY;
+            }
+            return target - origin;
         }
 
         internal bool ApplySortingOrder(int sortingOrder, int layer)

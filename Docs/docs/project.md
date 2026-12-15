@@ -2,7 +2,9 @@
 
 ## 项目状态
 
-2026-10-27：**0.7.2-alpha.5与五阶段整体完成，尚未提交**。城镇32×32 / r3、野外64×64 / r11，新实例50+10×25=300普通名额，Boss独立；旧100及LegacyPreserved进度保留。EditMode993/993、PlayMode119/119，无失败 / 跳过。core15 / Save12 / Settings1 / 地图V4；[计划与验收](plan/archive/0.7.2/README.md)整体归档，0.7总计划继续活动。已实测300普通怪物同时存活，Editor仍有偶发尖峰，未构建Player。
+2026-12-15，**0.7.3-alpha.1 城镇街角完成**。城镇地表、建筑、角色显示和输入使用同一等距视角，新增商摊、遮挡淡出和红蓝资源球样件。EditMode 996/996、项目 PlayMode 120/121，余下的棋盘焦点用例单独与分组复测均通过。core 15、存档 12、设置 1、地图 V4 保持，未构建 Player。见[实景和回归](plan/archive/0.7.3/acceptance/town/README.md)。
+
+2026-10-27：**0.7.2-alpha.5与五阶段整体完成**。城镇32×32 / r3、野外64×64 / r11，新实例50+10×25=300普通名额，Boss独立；旧100及LegacyPreserved进度保留。EditMode993/993、PlayMode119/119，无失败 / 跳过。core15 / Save12 / Settings1 / 地图V4；[计划与验收](plan/archive/0.7.2/README.md)整体归档，0.7总计划继续活动。已实测300普通怪物同时存活，Editor仍有偶发尖峰，未构建Player。
 
 2026-10-27：**阶段四已提交`8c15fbe`，阶段五计划已细化**。[地图与300名额计划](plan/archive/0.7.2/plans/phase-5-execution.md)及[旧档兼容方案](plan/archive/0.7.2/plans/map-save-compatibility.md)明确先迁移再改图、城镇32×32 / 野外64×64候选、新实例50+10×25及旧实例进度保留。当前仍为`0.7.2-alpha.4` / core14 / Schema12 / 1 / 地图V4；本次只提交与规划，未修改地图或运行代码、未重跑Unity测试。
 
@@ -40,13 +42,13 @@ Alpha 0.6.3 有限刷怪为地图 V4、core v10、Schema 8，野外固定 100 �
 
 0.6.1 普通怪物已交付并[归档](plan/archive/0.6.1/plans/alpha-0.6.1-monster-behavior-plan.md)：该阶段完整 EditMode 808/808、PlayMode 92/92，Windows Player、跨进程恢复及 500 / 1000 普通怪物性能矩阵通过，见[历史验收](plan/archive/0.6.1/acceptance/behavior/README.md)。
 
-Alpha 0.5 的 A–I 全部完成；当前交付版本为 `0.7.2-alpha.4`，本阶段 Windows Player 验收未执行。四地表地图、手绘 / AI 编辑、Y 排序、城镇交易打造、野外刷怪和 Flow Field / A* 批量寻路已形成完整链路，详见 [I 综合验收](plan/archive/0.5.5/acceptance/maps/i/README.md)。
+Alpha 0.5 的 A–I 全部完成；当时交付版本为 `0.7.2-alpha.4`，本阶段 Windows Player 验收未执行。四地表地图、手绘 / AI 编辑、Y 排序、城镇交易打造、野外刷怪和 Flow Field / A* 批量寻路已形成完整链路，详见 [I 综合验收](plan/archive/0.5.5/acceptance/maps/i/README.md)。
 
 2026-09-22：[Alpha 0.6 总计划](plan/archive/0.6/plans/alpha-0.6-plan.md)的 **0.6.0 已完成**：HFSM 与行为树独立置于现有 Core，交付组合样例、Animator 桥接、Editor 实时图与开发 Player 面板。完整 EditMode 788/788、PlayMode 87/87，独立 Windows Player 及核心规模验证通过，见[行为模块及验收](./behavior/README.md)。后续怪物、Boss、有限刷怪、手动重置及综合交付也已按各阶段门槛完成。
 
 `DarkFlare` 已完成首版最小循环、初步体验优化、`alpha 0.1` 封板和 `alpha 0.2.0–0.2.7` 基础设施封板。当前可从常驻 `Bootstrap.unity` 的 FrontEnd 新建或继续游戏，additive 进入 `Main.unity` 完成战斗、掉落、十槽装备、交易和打造，暂停后保存并安全返回前台；FrontEnd 可二次确认删除自动档，共享设置页可恢复完整默认设置，中英语言、音量、按键、设备 Glyph 和降低动态效果即时收敛。
 
-从 0.7 起按[SemVer 版本管理](./version-management.md)推进：小版本为 `0.7.0-alpha`、`0.7.1-alpha`，小版本内阶段为 `0.7.0-alpha.1`、`0.7.0-alpha.2`，阶段序号随小版本重置。0.7 系列预计持续处于 alpha；下一里程碑或明确进入 beta 时进入 0.8。0.1–0.6 的三段式历史阶段名称和归档保留原意。当前源码版本为 `0.7.2-alpha.4`，当前版本未完成 Player 验收；完成记录见[alpha 0.2 综合验收记录](plan/archive/0.2.7/acceptance/alpha-0.2-acceptance.md)与[计划归档](./plan/archive/README.md)。
+从 0.7 起按[SemVer 版本管理](./version-management.md)推进：小版本为 `0.7.0-alpha`、`0.7.1-alpha`，小版本内阶段为 `0.7.0-alpha.1`、`0.7.0-alpha.2`，阶段序号随小版本重置。0.7 系列预计持续处于 alpha；下一里程碑或明确进入 beta 时进入 0.8。0.1–0.6 的三段式历史阶段名称和归档保留原意。当前源码版本为 `0.7.3-alpha.1`，当前版本未完成 Player 验收；完成记录见[alpha 0.2 综合验收记录](plan/archive/0.2.7/acceptance/alpha-0.2-acceptance.md)与[计划归档](./plan/archive/README.md)。
 
 2026-09-18：[Alpha 0.5 总计划](plan/archive/0.5/plans/alpha-0.5-plan.md)已完成 [0.5.0 地图基础 A–D](plan/archive/0.5.0/plans/alpha-0.5.0-map-foundation-plan.md)，包含数据 / 导入、Wang 解析与预览、正式四材质发布，以及[同源碰撞和静态通行](./maps/map-geometry.md)。D 已提交 `e396485`。[0.5.1 手工 / AI 地图编辑器](./maps/map-editor.md)的 E1–E5 也已完成并[归档](plan/archive/0.5.1/plans/alpha-0.5.1-map-editor-plan.md)，E 验证为 EditMode 697/697、PlayMode 77/77，见 [E 验收](plan/archive/0.5.1/acceptance/maps/e/README.md)。[0.5.2 世界层级 F1–F5](plan/archive/0.5.2/plans/alpha-0.5.2-world-sorting-plan.md)已完成，EditMode 707/707、PlayMode 78/78；城镇 / 野外与生命周期 G 已完成；Flow Field / A* / Job / Burst 已由 H 完成。目标为 500 活动怪物、1000 压力测试，地图离场暂停并保留状态。Main 已成为通用双地图玩法容器。
 
@@ -56,7 +58,7 @@ Alpha 0.5 的 A–I 全部完成；当前交付版本为 `0.7.2-alpha.4`，本�
 - Alpha 0.4.2：[统一使用](./item-use-system.md)与[消耗品](./consumables.md)完成回血、回蓝、临时状态和驱散；core v5、Schema 3。2026-09-15 EditMode 563/563、PlayMode 74/74 及独立 Windows Player 验收通过，见[交付证据](plan/archive/0.4.2/acceptance/item-use-acceptance/README.md)。
 - 后续[随机商店](./trading-system.md)已完成每批 16 件、随机品质 / 词条、购买减单件、免费刷新与库存恢复，运行版本仍为 `0.4.2-alpha`。2026-09-16 EditMode 568/568、PlayMode 75/75 通过；该轮未重建 Windows Player，见[验收记录](plan/archive/0.4.2/acceptance/random-shop/README.md)。
 
-上述 A–I 数字为历史验收记录；I 的大规模切图 / 保存数据见 [I 验收](plan/archive/0.5.5/acceptance/maps/i/README.md)。当前交付 `0.7.2-alpha.3`、core v14、Schema 12 / 1、地图 V4；EditMode 985/985、PlayMode 117/117，均无失败 / 跳过，范围与未执行项见[天赋界面验收](plan/archive/0.7.2/acceptance/board-simplification/README.md)。玩法综合回归保留 [0.6.5 记录](plan/archive/0.6.5/acceptance/behavior/README.md)，上一正式 Player 数据见 [0.6.1 验收](plan/archive/0.6.1/acceptance/behavior/README.md)。大规模切图 / 保存的耗时与内存边界单独记录，不能用行为或导航稳态预算代替。
+上述 A–I 数字为历史验收记录；I 的大规模切图 / 保存数据见 [I 验收](plan/archive/0.5.5/acceptance/maps/i/README.md)。当时交付 `0.7.2-alpha.3`、core v14、Schema 12 / 1、地图 V4；EditMode 985/985、PlayMode 117/117，均无失败 / 跳过，范围与未执行项见[天赋界面验收](plan/archive/0.7.2/acceptance/board-simplification/README.md)。玩法综合回归保留 [0.6.5 记录](plan/archive/0.6.5/acceptance/behavior/README.md)，上一正式 Player 数据见 [0.6.1 验收](plan/archive/0.6.1/acceptance/behavior/README.md)。大规模切图 / 保存的耗时与内存边界单独记录，不能用行为或导航稳态预算代替。
 
 ## 游戏定位
 

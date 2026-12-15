@@ -89,7 +89,8 @@ namespace DarkFlare
             if (context.IsAttached)
             {
                 if (context.Host == null || !context.Host.isActiveAndEnabled) { return false; }
-                transform.SetParent(context.Host.transform, true);
+                position += context.Host.DisplayRoot.position - context.Host.transform.position;
+                transform.SetParent(context.Host.DisplayRoot, true);
             }
             else
             {
@@ -100,7 +101,14 @@ namespace DarkFlare
                     root.transform.SetParent(_poolRoot, false);
                     _worldSort = root.AddComponent<WorldSortParticipant>();
                 }
-                _worldSort.transform.position = context.GroundPosition;
+                Vector3 ground = context.GroundPosition;
+                if (context.Sorting.Projection != null)
+                {
+                    Vector3 projected = context.Sorting.Projection.Project(ground);
+                    position += projected - ground;
+                    ground = projected;
+                }
+                _worldSort.transform.position = ground;
                 _worldSort.ConfigureExplicit(WorldSortCategory.Effect, context.Identity, _worldSort.transform);
                 if (!context.Sorting.Register(_worldSort)) { return false; }
                 _worldSort.gameObject.SetActive(true); transform.SetParent(_worldSort.transform, true);

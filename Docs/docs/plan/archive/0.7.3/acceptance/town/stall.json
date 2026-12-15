@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "family": "merchant-stall",
+  "alpha_required": true,
+  "canvas": {
+    "width": 1254,
+    "height": 1254
+  },
+  "assets": [
+    {
+      "name": "stall",
+      "image": "../../../../../../../Assets/Art/Sprites/Environment/Isometric/stall.png",
+      "visible_width": [
+        840,
+        1150
+      ],
+      "visible_height": [
+        1010,
+        1140
+      ],
+      "edge_clearance": 45,
+      "bottom_margin": [
+        50,
+        125
+      ],
+      "visual_center_x": [
+        530,
+        730
+      ],
+      "visual_center_y": [
+        530,
+        765
+      ]
+    }
+  ]
+}

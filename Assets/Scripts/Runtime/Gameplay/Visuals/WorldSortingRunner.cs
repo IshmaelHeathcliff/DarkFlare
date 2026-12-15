@@ -81,7 +81,7 @@ namespace DarkFlare
             {
                 sortingSystem.Tick();
 
-                await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate, token);
+                await UniTask.Yield(PlayerLoopTiming.LastPreLateUpdate, token);
             }
         }
     }

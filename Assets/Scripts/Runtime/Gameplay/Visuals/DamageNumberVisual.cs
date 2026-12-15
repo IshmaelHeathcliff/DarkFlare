@@ -48,6 +48,8 @@ namespace DarkFlare
 
             if (GameArchitectureProvider.TryGetCurrent(out IArchitecture architecture))
             {
+                IsometricProjection projection = architecture.GetUtility<WorldSortingSystem>()?.Projection;
+                if (projection != null) { instance.transform.position = (Vector3)projection.Project(worldPosition) + Vector3.up * 0.5f; }
                 visual._sessionObjects = architecture.GetUtility<SessionObjectRegistry>();
                 visual._sessionObjects.Register(instance);
             }

@@ -198,7 +198,8 @@ namespace DarkFlare
 
         Vector2 ReadMovementInput()
         {
-            return _gameInput != null ? _gameInput.Move : Vector2.zero;
+            Vector2 input = _gameInput != null ? _gameInput.Move : Vector2.zero;
+            return this.GetUtility<WorldSortingSystem>().Projection?.LogicalDirection(input) ?? input;
         }
 
         float GetMoveSpeed()
@@ -298,13 +299,14 @@ namespace DarkFlare
 
         Vector2 ReadAim(PlayerSkillInput request)
         {
-            Vector2 direction = request.Look;
+            IsometricProjection projection = this.GetUtility<WorldSortingSystem>().Projection;
+            Vector2 direction = projection?.LogicalDirection(request.Look) ?? request.Look;
             Camera camera = Camera.main;
             if (request.Family == InputDeviceFamily.KeyboardMouse && camera != null)
             {
                 Vector3 point = camera.ScreenToWorldPoint(new Vector3(request.Pointer.x, request.Pointer.y,
                     transform.position.z - camera.transform.position.z));
-                direction = point - transform.position;
+                direction = (projection?.Unproject(point) ?? (Vector2)point) - (Vector2)transform.position;
             }
             if (direction.sqrMagnitude > 0.01f) { _lastAimDirection = direction.normalized; }
             return _lastAimDirection;

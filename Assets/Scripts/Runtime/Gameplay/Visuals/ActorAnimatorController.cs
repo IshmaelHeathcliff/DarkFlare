@@ -90,9 +90,10 @@ namespace DarkFlare
             bool isMoving = velocity.sqrMagnitude > _movementThreshold * _movementThreshold;
             if (!_behaviorDrivenAttack) { _animator.SetBool(MovingHash, isMoving); }
 
-            if (_renderer != null && Mathf.Abs(velocity.x) > _movementThreshold)
+            float horizontal = this.GetUtility<WorldSortingSystem>().Projection?.Project(velocity).x ?? velocity.x;
+            if (_renderer != null && Mathf.Abs(horizontal) > _movementThreshold)
             {
-                _renderer.flipX = ResolveFlipX(_sourceFacesRight, velocity.x);
+                _renderer.flipX = ResolveFlipX(_sourceFacesRight, horizontal);
             }
         }
 

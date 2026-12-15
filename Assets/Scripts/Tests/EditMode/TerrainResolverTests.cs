@@ -22,6 +22,7 @@ namespace DarkFlare.Tests
         {
             MapDocument source = _definitions.Document();
             source.Origin = new MapPoint { X = -13.25, Y = -9.5 };
+            var projection = new IsometricProjection(2f, 1f);
             source.CellSize = 0.5;
             CompiledMapDocument map = Compile(source);
             Assert.AreEqual((-13.0, -9.25), DualGridCoordinates.GetLogicalCenter(map, 0, 0));
@@ -37,6 +38,8 @@ namespace DarkFlare.Tests
                 for (int x = 0; x < 4; x++)
                 {
                     (double worldX, double worldY) = DualGridCoordinates.GetLogicalCenter(map, x, y);
+                    var point = new Vector2((float)worldX, (float)worldY);
+                    Assert.AreEqual(Editor.MapEditorWindow.LogicalCell(map, point), projection.Pick(map, projection.Project(point)));
                     Assert.AreEqual(new Vector2Int(x, y), DualGridCoordinates.WorldToLogical(map, worldX, worldY));
                 }
             }
@@ -67,7 +70,8 @@ namespace DarkFlare.Tests
             {
                 float angle = i * Mathf.PI / 4f;
                 var input = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-                Vector2 movement = projection.Unproject(input).normalized;
+                Vector2 movement = projection.LogicalDirection(input * 0.4f);
+                Assert.AreEqual(0.4f, movement.magnitude, 0.00001f);
                 Assert.Less(Vector2.Distance(input, projection.Project(movement).normalized), 0.00001f);
             }
         }

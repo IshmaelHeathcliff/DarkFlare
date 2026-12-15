@@ -41,7 +41,7 @@
 
 ## 当前状态与版本来源
 
-2026-10-27，当前运行`0.7.2-alpha.5`，五阶段实现及验证完成，见[地图验收](plan/archive/0.7.2/acceptance/compact-maps/README.md)。core15、Save12 / Settings1 / 地图V4；城镇r3、野外r11。EditMode993/993、PlayMode119/119，无失败 / 跳过；验证后推进运行版本。0.7.2计划已归档，0.7总计划继续活动，未构建Player。
+2026-12-15，**0.7.3-alpha.1 城镇街角完成**。城镇地表、建筑、角色显示和输入使用同一等距视角，新增商摊、遮挡淡出和红蓝资源球样件。EditMode 996/996、项目 PlayMode 120/121，余下的棋盘焦点用例单独与分组复测均通过。core 15、存档 12、设置 1、地图 V4 保持，未构建 Player。见[实景和回归](plan/archive/0.7.3/acceptance/town/README.md)。城镇 r3、野外 r11 保持。
 
 2026-09-29 的 `0.7.0-alpha.2` 历史验收为核心定向 52/52、版本域及存档定向 32/32、完整 EditMode 882/882、PlayMode 102/102，均为 0 失败 / 跳过。见[0.7.0 执行与验收](plan/archive/0.7.0/plans/alpha-0.7.0-semver-plan.md)；该版 Player、真实设备、跨进程及性能矩阵未执行。
 
@@ -88,7 +88,7 @@ bool currentParsed = GameVersion.Current.TryGetSemanticVersion(out SemanticVersi
 
 | 版本域 | 当前基线 | 更新条件 |
 | --- | --- | --- |
-| GameVersion | `0.7.2-alpha.4` | 已验证的应用基线、小版本或阶段交付 |
+| GameVersion | `0.7.3-alpha.1` | 已验证的应用基线、小版本或阶段交付 |
 | ContentVersion | core v14 | 正式内容目录的语义变化；评估内容迁移 |
 | SaveSchemaVersion | 12 | 存档 DTO 结构与迁移合同变化 |
 | SettingsSchemaVersion | 1 | 用户设置结构与迁移合同变化 |

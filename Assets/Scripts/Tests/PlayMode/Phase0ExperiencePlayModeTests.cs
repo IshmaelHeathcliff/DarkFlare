@@ -116,6 +116,9 @@ namespace DarkFlare.Tests
                 Assert.AreEqual(resolution.x, Screen.width, $"Game View 宽度未切换为 {resolution.x}");
                 Assert.AreEqual(resolution.y, Screen.height, $"Game View 高度未切换为 {resolution.y}");
                 AssertMenuOpen(menu, document, "1920×1080");
+                // 等待首次排版后的滚动视口更新，避免读到窗口打开前的高度。
+                yield return null;
+                yield return null;
                 AssertLayoutInsideRoot(document.Root);
                 menu.GetArchitecture().GetUtility<GameInput>().SwitchToGameplay();
                 yield return null;

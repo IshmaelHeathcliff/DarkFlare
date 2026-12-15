@@ -21,20 +21,24 @@ namespace DarkFlare.Tests
             PlayerController player = Object.FindAnyObjectByType<PlayerController>();
             Mouse mouse = InputSystem.AddDevice<Mouse>();
             Gamepad pad = InputSystem.AddDevice<Gamepad>();
+            var projection = architecture.GetUtility<WorldMapRuntime>().Active.Street.Projection;
+            yield return null; // 等切图后的首次 LateUpdate 落定镜头。
             var headings = new List<Vector2>();
             IUnRegister registration = architecture.RegisterEvent<PlayerSkillCastEvent>(e =>
             {
                 if (e.Actor != player.Actor) { return; }
-                ProjectileController shot = architecture.GetUtility<SessionObjectRegistry>().CaptureObjects()
-                    .Select(go => go.GetComponent<ProjectileController>()).First(p => p != null && p.Attack == e.Attack);
-                headings.Add(shot.GetComponent<Rigidbody2D>().linearVelocity.normalized);
+                // 用整组弹道的中轴核对准星，侧弹散射角在等距投影后会变化。
+                Vector2 heading = architecture.GetUtility<SessionObjectRegistry>().CaptureObjects()
+                    .Select(go => go.GetComponent<ProjectileController>()).Where(p => p != null && e.Attacks.Contains(p.Attack))
+                    .Aggregate(Vector2.zero, (sum, shot) => sum + shot.GetComponent<Rigidbody2D>().linearVelocity.normalized);
+                headings.Add(projection.Project(heading).normalized);
             });
             try
             {
                 SetSkillPointer(mouse, player, Vector2.right);
                 _inputFixture.Press(mouse.leftButton);
                 yield return WaitForSkillCasts(() => headings.Count, 1);
-                SetSkillPointer(mouse, player, Vector2.up);
+                SetSkillPointer(mouse, player, Vector2.up * 0.2f);
                 yield return WaitForSkillCasts(() => headings.Count, 2);
                 Assert.Greater(Vector2.Dot(headings[0], Vector2.right), .99f);
                 Assert.Greater(Vector2.Dot(headings[1], Vector2.up), .99f);
@@ -176,7 +180,8 @@ namespace DarkFlare.Tests
 
         void SetSkillPointer(Mouse mouse, PlayerController player, Vector2 direction)
         {
-            _inputFixture.Set(mouse.position, (Vector2)Camera.main.WorldToScreenPoint(player.transform.position + (Vector3)direction * 5));
+            var projection = ApplicationHost.Current.CurrentSession.Architecture.GetUtility<WorldMapRuntime>().Active.Street.Projection;
+            _inputFixture.Set(mouse.position, (Vector2)Camera.main.WorldToScreenPoint(projection.Project(player.transform.position) + direction * 5));
         }
 
         static IEnumerator WaitForSkillCasts(Func<int> count, int expected)

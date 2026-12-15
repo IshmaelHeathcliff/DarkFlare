@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "total": 902,
+    "passed": 867,
+    "failed": 35,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "failures": [
+    {
+      "count": 1,
+      "example": {
+        "fullName": "DarkFlare.Tests.Phase5VisualIntegrationTests.ProductionArt_UsesOneSingleSpritePerPng",
+        "status": "Failed",
+        "duration": 0.0221873,
+        "message": "  Assets/Art/Sprites/Environment/Isometric/stall.png\r\n  Expected: Point\r\n  But was:  Trilinear\r\n",
+        "stackTrace": "at DarkFlare.Tests.Phase5VisualIntegrationTests.AssertSingleSpriteContract (System.String assetPath) [0x00061] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\EditMode\\Phase5VisualIntegrationTests.cs:662\r\nat DarkFlare.Tests.Phase5VisualIntegrationTests.ProductionArt_UsesOneSingleSpritePerPng () [0x0001e] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\EditMode\\Phase5VisualIntegrationTests.cs:144\r\n"
+      }
+    },
+    {
+      "count": 34,
+      "example": {
+        "fullName": "DarkFlare.Tests.ApplicationInputServiceTests.AcquireSuspension_RejectsNoneAndCombinedReasons",
+        "status": "Failed",
+        "duration": 0.0161051,
+        "message": "SetUp : Unhandled log message: '[Exception] ArgumentNullException: Value cannot be null.\r\nParameter name: asset'. Use UnityEngine.TestTools.LogAssert.Expect",
+        "stackTrace": "UnityEngine.InputSystem.Editor.ProjectWideActionsAsset+Verifier.Verify (UnityEngine.InputSystem.InputActionAsset asset) (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Editor/ProjectWideActions/ProjectWideActionsAsset.cs:304)\r\nUnityEngine.InputSystem.Editor.ProjectWideActionsAsset+Verifier.Verify (UnityEngine.InputSystem.InputActionAsset asset, UnityEngine.InputSystem.Editor.ProjectWideActionsAsset+IReportInputActionAssetVerificationErrors reporter) (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Editor/ProjectWideActions/ProjectWideActionsAsset.cs:316)\r\nUnityEngine.InputSystem.Editor.ProjectWideActionsAsset.Verify (UnityEngine.InputSystem.InputActionAsset asset, UnityEngine.InputSystem.Editor.ProjectWideActionsAsset+IReportInputActionAssetVerificationErrors reporter) (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Editor/ProjectWideActions/ProjectWideActionsAsset.cs:322)\r\nUnityEngine.InputSystem.Plugins.InputForUI.InputActionAssetVerifier+<>c.<.cctor>b__2_1 (UnityEngine.InputSystem.InputActionAsset asset) (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Editor/Plugins/InputForUI/InputActionAssetVerifier.cs:27)\r\nUnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider.RegisterActions () (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Runtime/Plugins/InputForUI/InputSystemProvider.cs:751)\r\nUnityEngine.InputSystem.Plugins.InputForUI.InputSystemProvider.OnActionsChange () (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Runtime/Plugins/InputForUI/InputSystemProvider.cs:135)\r\nUnityEngine.InputSystem.Utilities.DelegateHelpers.InvokeCallbacksSafe (UnityEngine.InputSystem.Utilities.CallbackArray`1[System.Action]& callbacks, Unity.Profiling.ProfilerMarker marker, System.String callbackName, System.Object context) (at ./Library/PackageCache/com.unity.inputsystem@c9ac0c56aede/InputSystem/Runtime/Utilities/DelegateHelpers.cs:22)\r\nUnityEngine.InputSystem.InputTestFixture:Setup()\r\nDarkFlare.Tests.ApplicationInputServiceTests:Setup() (at Assets/Scripts/Tests/EditMode/ApplicationInputServiceTests.cs:21)\r\nSystem.Reflection.MethodBase:Invoke(Object, Object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod(MethodInfo, Object, Object[])\r\nNUnit.Framework.Internal.Reflect:InvokeMethod(MethodInfo, Object)\r\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions()\r\n\r\n"
+      }
+    }
+  ]
+}

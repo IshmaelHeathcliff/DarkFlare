@@ -1,5 +1,16 @@
 # 视觉资产清单
 
+## 0.7.3-alpha.1 城镇试样
+
+`Assets/Art/Sprites/Environment/Isometric/` 的四向石板、柱和通用墙拱见[拼装记录](plan/alpha-0.7.3/modules/README.md)。[实景与导入检查](plan/archive/0.7.3/acceptance/town/README.md)记录新图的尺寸、轴心及可见范围。两图均以 Sprite Single、Point、Clamp、无压缩、关闭 Mipmap 导入。
+
+| 地图对象 | 资源与用途 |
+| --- | --- |
+| exit | TownGate 的两段通用拱换成 town_arch，保留出口旗帜。通用拱仍供独立模块使用 |
+| tent、stock_rock | 沿用火盆石柱，移除横向偏移 |
+| merchant | TownMerchant 复用商人与轮廓，后方新增 stall。原商人资源保留 |
+| 玩家、掉落、界面 | 角色动画和物品图标复用，红蓝资源球由 HudController 实时绘制 |
+
 ## 0.7.2-alpha.4 HUD 图标
 
 新增 `ui_icon_talent.png` 与 `ui_icon_pause.png`，用于天赋与暂停入口；背包 / 属性复用已有图标。两张均为透明96×96、Sprite Single / Full Rect、PPU64、Center、Point、无压缩 / Mipmap，固定 USS 引用。由1254原图按同一全画布LANCZOS规则导出，不按主体修剪；可见主体分别64×68与49×68px，中心偏差低于3px、四边至少12px，逐张审计无错误。见[生成记录](plan/archive/0.7.2/acceptance/compact-hud/art/generation-record.md)与[运行验收](plan/archive/0.7.2/acceptance/compact-hud/README.md)。

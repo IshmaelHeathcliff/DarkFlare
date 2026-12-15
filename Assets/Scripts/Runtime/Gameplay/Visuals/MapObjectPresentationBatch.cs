@@ -84,12 +84,14 @@ namespace DarkFlare
                     GameObject instance = UnityEngine.Object.Instantiate(prefab, batch.Root.transform, false);
                     landmark?.Decorate(instance.transform);
                     instance.name = record.ObjectId;
-                    instance.transform.SetPositionAndRotation(new Vector3((float)(map.OriginX + record.Position.X), (float)(map.OriginY + record.Position.Y), 0), Quaternion.Euler(0, 0, record.Rotation));
+                    var position = new Vector2((float)(map.OriginX + record.Position.X), (float)(map.OriginY + record.Position.Y));
+                    instance.transform.SetPositionAndRotation(street?.Projection.Project(position) ?? position, Quaternion.Euler(0, 0, record.Rotation));
                     instance.SetActive(true); batch._objects.Add(record.ObjectId, instance.transform);
                     foreach (MapObjectVisualPart part in instance.GetComponentsInChildren<MapObjectVisualPart>(true))
                     {
                         WorldSortParticipant participant = part.GetComponent<WorldSortParticipant>();
                         participant.ConfigureExplicit(participant.Category, WorldSortingSystem.ComposeIdentity(map.MapId, record.ObjectId, part.PartId), participant.SortAnchor);
+                        if (landmark != null) { participant.EnableOcclusionFade(); }
                         batch._participants.Add(participant);
                     }
                 }

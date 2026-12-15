@@ -1,0 +1,703 @@
+{
+  "id": "810e31293f734f6aa0f70fa147ea23ce",
+  "status": "completed",
+  "duration": 246.22,
+  "summary": {
+    "total": 996,
+    "passed": 996,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "groups": [
+    {
+      "suite": "AddressableAssets.DocExampleCode.TestStub",
+      "count": 1
+    },
+    {
+      "suite": "Alpha015PrimaryAttributeTests",
+      "count": 7
+    },
+    {
+      "suite": "CraftingOperationsTests",
+      "count": 12
+    },
+    {
+      "suite": "DamageCalculatorTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.AbandonedGenerationIsolationTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.AccessibilityAndPlatformLifecycleTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationStateTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationStateTests.AnimatorController_ContainsReachableCombatStates(\"Assets/Art/Animations/Controllers/Monster_Basic",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationStateTests.AnimatorController_ContainsReachableCombatStates(\"Assets/Art/Animations/Controllers/Player",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha012DamageResolutionTests",
+      "count": 9
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha013CollisionSafetyTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha014ResourceSystemTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015AffixCoverageTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015MonsterAffixContentTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015MonsterAffixTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017BaselineTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimeTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimeTests.OneShotEffectPrefabs_AreInactiveUnitScaleAndPoolReady(\"Assets/Prefabs/Effects/Actor_Hit_Critical.prefab\",\"effect_hit_critical_00\",\"Actor_Hit_Critical",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimeTests.OneShotEffectPrefabs_AreInactiveUnitScaleAndPoolReady(\"Assets/Prefabs/Effects/Actor_Hit_Default.prefab\",\"effect_hit_default_00\",\"Actor_Hit_Default",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimeTests.OneShotEffectPrefabs_AreInactiveUnitScaleAndPoolReady(\"Assets/Prefabs/Effects/Projectile_Arcane_Impact.prefab\",\"effect_projectile_arcane_impact_00\",\"Projectile_Arcane_Impact",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017WorldSortingTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha01TagMigrationCharacterizationTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha024GameFlowContractTests",
+      "count": 9
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha024SceneFlowFoundationTests",
+      "count": 12
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha025FoundationContractTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha025ProductionAssetTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha026AddressablesGovernanceTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha026DiagnosticsTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationDataPathProviderFactoryTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationInputServiceTests",
+      "count": 26
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationLifecycleTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.ArchitectureExceptionSafetyTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.AudioServiceTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.BehaviorRuntimeTests",
+      "count": 7
+    },
+    {
+      "suite": "DarkFlare.Tests.BehaviorTreeTests",
+      "count": 25
+    },
+    {
+      "suite": "DarkFlare.Tests.ConfigurationDocumentationCoverageTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.ContentIdentityTests",
+      "count": 16
+    },
+    {
+      "suite": "DarkFlare.Tests.EnergyBottleTests",
+      "count": 7
+    },
+    {
+      "suite": "DarkFlare.Tests.GameInputTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.GroundTilemapTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.HfsmTests",
+      "count": 35
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests",
+      "count": 25
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"business-file-io\",\"System.IO.File.WriteAllText(path, value);\",\"File",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"business-scene-loading\",\"SceneManager.LoadScene(sceneName);\",\"SceneManager",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"business-scene-loading\",\"SceneManager.SetActiveScene(scene);\",\"SceneManager",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"game-architecture-interface\",\"return GameArchitecture . Interface;\",\"GameArchitecture",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"input-binding-override-owner\",\"action",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"input-device-singleton-owner\",\"return Gamepad.current;\",\"Gamepad",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"naked-forget\",\"RunAsync().Forget();\",\"",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"persistent-data-path\",\"return Application.persistentDataPath;\",\"Application",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"player-prefs\",\"PlayerPrefs.SetInt(key, 1);\",\"PlayerPrefs",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"runtime-addressables-static-api\",\"Addressables.LoadAssetAsync<GameObject>(key);\",\"Addressables",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"runtime-audio-owner\",\"return gameObject",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"runtime-direct-debug-log\",\"Debug.LogError(\\\"failure\\\");\",\"Debug",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"runtime-guid-generation-owner\",\"var id = Guid.NewGuid();\",\"Guid",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InfrastructurePolicyTests.PolicyRule_DetectsExecutableProbeAndIgnoresText(\"runtime-time-scale-owner\",\"Time.timeScale = 0f;\",\"Time",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.InstanceIdentityAndDtoTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.ItemUseTests",
+      "count": 20
+    },
+    {
+      "suite": "DarkFlare.Tests.ItemUseTests.StatusAndHealingFollowConfiguredOrder(False,100",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.ItemUseTests.StatusAndHealingFollowConfiguredOrder(True,70",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.LocalizationAssetContractTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.LocalizationPolicyTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.LocalizationServiceTests",
+      "count": 9
+    },
+    {
+      "suite": "DarkFlare.Tests.LocalSaveStorageTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.LocalSettingsStorageTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentImporterTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests",
+      "count": 19
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"binding\",\"$.objects[0]",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"chunk\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"coordinate\",\"$.origin",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"default\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"index\",\"$.chunks[0]",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"missing\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"namespace\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"object\",\"$.objects[1]",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"palette\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"revision\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"rotation\",\"$.objects[0]",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapDocumentTests.SemanticErrors_ReportActionablePath(\"version\",\"$",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapEditTests",
+      "count": 23
+    },
+    {
+      "suite": "DarkFlare.Tests.MapGeometryTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.MapGeometryTests.StraightChannel_OneUnitSupportsRealRadiiAndNarrowChannelRejects(0",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.MapObjectPresentationTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.MapTerrainPreviewTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.MigrationFixtureContractTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MigrationPipelineTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests",
+      "count": 17
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_activationDistance\",float",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_deactivationDistance\",10",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_perceptionInterval\",0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_sightDistance\",30",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_waitMaximum\",0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorTests.Configuration_RejectsInvalidRelationshipsAndNumbers(\"_windupSeconds\",0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.NavigationTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.NavigationTests.BurstGrid_MatchesGeometryEdgesAndFootprints(0",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase4ContentTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase5VisualIntegrationTests",
+      "count": 16
+    },
+    {
+      "suite": "DarkFlare.Tests.PlayerGrowthTests",
+      "count": 17
+    },
+    {
+      "suite": "DarkFlare.Tests.PlayerSkillsTests",
+      "count": 14
+    },
+    {
+      "suite": "DarkFlare.Tests.PrefabAssetLoaderTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.RandomizationPhase3Tests",
+      "count": 7
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveCoordinatorTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveDataContractTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveRestorePreparerTests",
+      "count": 19
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveSerializerTests",
+      "count": 15
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveSerializerTests.GameVersion_RoundTripsOriginalHeaderWithoutControllingDataCompatibility(\"1.2.3-alpha.10+build",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveSerializerTests.GameVersion_RoundTripsOriginalHeaderWithoutControllingDataCompatibility(\"999.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests",
+      "count": 9
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-9\",\"1.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-A\",\"1.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-alpha.1\",\"1.0.0-alpha",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-alpha.2\",\"1.0.0-alpha",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-alpha\",\"1.0.0-alpha",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.0.0-rc.1\",\"1.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.2.3\",\"1.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.2.999\",\"1.3",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Comparison_UsesNumericCoreAndSemVerIdentifierPrecedence(\"1.999.999\",\"2.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\" 1.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"-1.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"01.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.02",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3-",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3-alpha",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3-alpha.",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3+build",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"1.2.3+build.",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"１.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"a.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_InvalidVersionFailsWithoutReturningPartialValue(\"v1.2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"0.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2.3-01a.01-",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2.3-alpha.0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2.3-alpha.2+001.sha",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2.3-RC",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SemanticVersionTests.Parse_ValidVersionRoundTripsWithoutNormalization(\"1.2.3+001.sha",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.SettingsDataContractTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SettingsSerializerTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.SettingsServiceTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SkillBoardGeometryTests",
+      "count": 27
+    },
+    {
+      "suite": "DarkFlare.Tests.SkillBoardTransactionsTests",
+      "count": 16
+    },
+    {
+      "suite": "DarkFlare.Tests.SpatialNavigationTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.StatConfigurationTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests",
+      "count": 35
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests.AilmentResistance_ClampsAtApplicationBoundary(-20.0f,0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests.AilmentResistance_ClampsAtApplicationBoundary(0.0f,0",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests.AilmentResistance_ClampsAtApplicationBoundary(150.0f,100",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests.EffectiveLayers_PreserveDistinctMoreSemantics(Independent,133",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatIntegrationTests.EffectiveLayers_PreserveDistinctMoreSemantics(Uniform,130",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusSystemTests",
+      "count": 53
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusSystemTests.Clock_ResolvesLastFullTickBeforeExpiryWithoutTailTick(2",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusSystemTests.InvalidNumbers_FailWithoutChangingTimeOrLayers(double",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainResolverTests",
+      "count": 41
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainResolverTests.DisplayChunk_UsesFloorDivision(int",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainTextureBuildTests",
+      "count": 8
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainTextureCompilerTests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.VisualExperiencePhase05Tests",
+      "count": 4
+    },
+    {
+      "suite": "DarkFlare.Tests.WorldMapStateTests",
+      "count": 18
+    },
+    {
+      "suite": "EquipmentPhase2Tests",
+      "count": 11
+    },
+    {
+      "suite": "GameplayUiFoundationTests",
+      "count": 27
+    },
+    {
+      "suite": "InventoryDragTransactionTests",
+      "count": 5
+    },
+    {
+      "suite": "InventoryGridTests",
+      "count": 9
+    },
+    {
+      "suite": "ItemDetailSnapshotTests",
+      "count": 3
+    },
+    {
+      "suite": "ItemValueCalculatorTests",
+      "count": 4
+    },
+    {
+      "suite": "LootTableDefinitionTests",
+      "count": 3
+    },
+    {
+      "suite": "MerchantGridLayoutTests",
+      "count": 2
+    },
+    {
+      "suite": "MonsterSpawnDefinitionTests",
+      "count": 3
+    },
+    {
+      "suite": "ShopViewStateTests",
+      "count": 5
+    }
+  ],
+  "failures": []
+}

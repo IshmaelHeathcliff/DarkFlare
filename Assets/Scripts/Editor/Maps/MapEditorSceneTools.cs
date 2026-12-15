@@ -12,7 +12,7 @@ namespace DarkFlare.Editor
     {
         public static Vector2Int LogicalCell(CompiledMapDocument map, Vector2 world)
         {
-            return new Vector2Int((int)Math.Floor((world.x - map.OriginX) / map.CellSize), (int)Math.Floor((world.y - map.OriginY) / map.CellSize));
+            return DualGridCoordinates.WorldToLogical(map, world.x, world.y);
         }
 
         void DrawScene(SceneView view)

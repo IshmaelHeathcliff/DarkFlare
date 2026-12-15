@@ -1,0 +1,165 @@
+{
+  "id": "410a9ad875ab467282365db03b90aff0",
+  "status": "completed",
+  "duration": 438.62,
+  "summary": {
+    "total": 125,
+    "passed": 122,
+    "failed": 1,
+    "skipped": 2,
+    "inconclusive": 0
+  },
+  "groups": [
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha012DamageResolutionPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha013CollisionSafetyPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha014ResourceSystemPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015MonsterAffixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017BaselinePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017WorldSortingPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha024SceneFlowPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha025InputOwnershipPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ApplicationDataIsolationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027IntegratedAcceptancePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ShellUiMatrixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationHostSceneTransitionPlayModeTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationLifecyclePlayModeTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.BehaviorPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.EquipmentPhase2PlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapGeometryPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorPlayModeTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.NavigationPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase0ExperiencePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase1UxPlayModeTests",
+      "count": 29
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase4ContentPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.RandomizationPhase3PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveCaptureRestorePlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SceneSessionComponentBindingPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SessionObjectRegistryOwnershipPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainPresentationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.VisualExperiencePhase05PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.WorldMapPlayModeTests",
+      "count": 13
+    },
+    {
+      "suite": "IntegrationTests",
+      "count": 4
+    }
+  ],
+  "failures": [
+    {
+      "fullName": "DarkFlare.Tests.Phase0ExperiencePlayModeTests.MainScene_InventorySupportsKeyboardGamepadAndStandardResolution",
+      "status": "Failed",
+      "duration": 1.8908693,
+      "message": "  背包格超出下边界\r\n  Expected: less than or equal to 656.0f\r\n  But was:  770.0f\r\n",
+      "stackTrace": "at DarkFlare.Tests.Phase0ExperiencePlayModeTests.AssertInventoryGridInsideFrame (UnityEngine.UIElements.VisualElement root) [0x0008d] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase0ExperiencePlayModeTests.cs:515\r\nat DarkFlare.Tests.Phase0ExperiencePlayModeTests.AssertLayoutInsideRoot (UnityEngine.UIElements.VisualElement root) [0x00179] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase0ExperiencePlayModeTests.cs:489\r\nat DarkFlare.Tests.Phase0ExperiencePlayModeTests+<MainScene_InventorySupportsKeyboardGamepadAndStandardResolution>d__5.MoveNext () [0x005a7] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase0ExperiencePlayModeTests.cs:119\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@952f6b43970a\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    },
+    {
+      "fullName": "IntegrationTests.WindowsInput_MouseMovements_AreDetected",
+      "status": "Skipped",
+      "duration": 0.0003795,
+      "message": "Unstable due to 1252825",
+      "stackTrace": null
+    },
+    {
+      "fullName": "IntegrationTests.WindowsInput_RemoteDesktopMouseMovements_AreDetected",
+      "status": "Skipped",
+      "duration": 1.8E-06,
+      "message": "Unstable due to 1252825",
+      "stackTrace": null
+    }
+  ]
+}

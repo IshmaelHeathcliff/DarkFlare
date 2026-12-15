@@ -78,6 +78,7 @@ namespace DarkFlare
         bool _orderDirty;
 
         public int ParticipantCount => _participants.Count;
+        public IsometricProjection Projection { get; internal set; }
         public long RejectedCount { get; private set; }
         public long SortCount { get; private set; }
         public int LastRefreshedKeys { get; private set; }
@@ -190,12 +191,13 @@ namespace DarkFlare
             using var measurement = TickMarker.Auto();
             LastRefreshedKeys = 0; LastOrderWrites = 0;
             bool removedDestroyedParticipant = false;
+            WorldSortParticipant player = null;
 
             for (int i = _participants.Count - 1; i >= 0; i--)
             {
                 WorldSortParticipant participant = _participants[i];
 
-                if (participant == null || !participant.TryRefreshSortKey(out bool changed))
+                if (participant == null || !participant.TryRefreshSortKey(out bool changed, Projection))
                 {
                     if (participant != null) { participant.SortingGroup.enabled = false; RejectedCount++; }
                     Unregister(participant);
@@ -204,6 +206,7 @@ namespace DarkFlare
                     continue;
                 }
 
+                if (participant.Category == WorldSortCategory.Player) { player = participant; }
                 if (changed)
                 {
                     LastRefreshedKeys++;
@@ -216,6 +219,10 @@ namespace DarkFlare
                 RebuildStableIds();
             }
 
+            if (Projection != null && player != null)
+            {
+                foreach (WorldSortParticipant participant in _participants) { participant.FadeOverPlayer(player); }
+            }
             if (!_orderDirty)
             {
                 return;
@@ -250,6 +257,7 @@ namespace DarkFlare
 
         public void ReleaseAll()
         {
+            Projection = null;
             foreach (WorldSortRegistration registration in _registrations.Values) { registration.IsActive = false; }
             _registrations.Clear();
             _participants.Clear();

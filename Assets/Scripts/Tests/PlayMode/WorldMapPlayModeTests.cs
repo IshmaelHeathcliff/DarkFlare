@@ -78,6 +78,21 @@ namespace DarkFlare.Tests
                     .SingleOrDefault(layer => layer.layoutGrid.cellLayout == GridLayout.CellLayout.Isometric);
             }
             Tilemap paving = Street();
+            var sorting = session.Architecture.GetUtility<WorldSortingSystem>();
+            var projection = maps.Active.Street.Projection;
+            Tilemap ground = maps.Active.Root.GetComponentsInChildren<Tilemap>()
+                .Single(layer => layer.layoutGrid.cellLayout == GridLayout.CellLayout.Rectangle);
+            foreach (float x in new[] { (float)maps.Active.Geometry.Bounds.MinX, (float)maps.Active.Geometry.Bounds.MaxX })
+            foreach (float y in new[] { (float)maps.Active.Geometry.Bounds.MinY, (float)maps.Active.Geometry.Bounds.MaxY })
+            {
+                Vector2 center = projection.Project(new Vector2(x, y)) + Vector2.up * maps.Active.Street.CameraLift;
+                foreach (float dx in new[] { -1f, 1f })
+                foreach (float dy in new[] { -1f, 1f })
+                {
+                    Vector2 corner = center + new Vector2(dx * Camera.main.aspect, dy) * Camera.main.orthographicSize;
+                    Assert.IsTrue(ground.HasTile(ground.WorldToCell(corner)), $"城镇镜头露底 {corner}");
+                }
+            }
             Assert.IsNotNull(paving);
             Assert.IsTrue(paving.HasTile(paving.WorldToCell(player.transform.position)));
             float townSize = Camera.main.orthographicSize;
@@ -96,6 +111,7 @@ namespace DarkFlare.Tests
                 Assert.AreEqual(failed.FromState, failed.TargetState, boundary);
                 Assert.AreSame(source, maps.Active, boundary);
                 Assert.AreSame(paving, Street(), boundary);
+                Assert.AreSame(projection, sorting.Projection, boundary);
                 Assert.AreEqual(townSize, Camera.main.orthographicSize, boundary);
                 Assert.IsTrue(source.Root.activeInHierarchy, boundary);
                 Assert.AreSame(session, host.CurrentSession);
@@ -108,8 +124,10 @@ namespace DarkFlare.Tests
             yield return Change(host, "map:wilderness", "arrival");
             Assert.IsNotNull(maps.Active.Spawner.SpawnDefinition);
             Assert.IsNull(Street(), "野外不应带入城镇铺装");
+            Assert.IsNull(sorting.Projection);
             yield return Change(host, "map:town", "return");
             Assert.IsNotNull(Street());
+            Assert.AreSame(maps.Active.Street.Projection, sorting.Projection);
             Assert.AreEqual(townSize, Camera.main.orthographicSize);
             Assert.AreSame(session, host.CurrentSession);
             Assert.AreSame(player, UnityEngine.Object.FindAnyObjectByType<PlayerController>());

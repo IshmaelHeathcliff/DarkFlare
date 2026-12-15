@@ -52,14 +52,46 @@ namespace DarkFlare
             RefreshDynamic();
         }
 
+        static void DrawOrb(MeshGenerationContext context)
+        {
+            var bar = (ProgressBar)context.visualElement;
+            Painter2D pen = context.painter2D;
+            Vector2 center = bar.contentRect.center;
+            float radius = Mathf.Min(bar.contentRect.width, bar.contentRect.height) * 0.5f - 5f;
+            if (radius <= 0f) { return; }
+            void Disc(Vector2 point, float size, Color color)
+            {
+                pen.BeginPath();
+                pen.fillColor = color;
+                pen.Arc(point, size, Angle.Degrees(0), Angle.Degrees(360));
+                pen.Fill();
+            }
+            Disc(center, radius + 4f, new Color32(128, 107, 76, 255));
+            Disc(center, radius + 3f, new Color32(40, 38, 40, 255));
+            Disc(center, radius, new Color32(9, 8, 12, 255));
+            if (bar.value > 0f)
+            {
+                float angle = Mathf.Asin(1f - 2f * bar.value) * Mathf.Rad2Deg;
+                pen.BeginPath();
+                pen.fillColor = bar.name == "health-bar" ? new Color32(157, 18, 27, 255) : new Color32(16, 72, 169, 255);
+                pen.Arc(center, radius - 1f, Angle.Degrees(angle), Angle.Degrees(180f - angle));
+                pen.ClosePath();
+                pen.Fill();
+            }
+            Disc(center + new Vector2(-0.34f, -0.57f) * radius, radius * 0.14f, new Color(1, 1, 1, 0.48f));
+        }
+
         void RefreshDynamic()
         {
             if (_healthBar == null) { return; }
             RuntimeSnapshot = this.SendQuery(new GetAttributeRuntimeQuery());
             AttributeRuntimeSnapshot state = RuntimeSnapshot;
             float health = state.MaxHealth > 0f ? Mathf.Clamp01(state.Health / state.MaxHealth) : 0f;
+            float mana = state.MaxMana > 0f ? Mathf.Clamp01(state.Mana / state.MaxMana) : 0f;
+            if (_healthBar.value != health) { _healthBar.MarkDirtyRepaint(); }
+            if (_manaBar.value != mana) { _manaBar.MarkDirtyRepaint(); }
             _healthBar.value = health;
-            _manaBar.value = state.MaxMana > 0f ? Mathf.Clamp01(state.Mana / state.MaxMana) : 0f;
+            _manaBar.value = mana;
             _healthBar.title = state.HasPlayer ? $"{state.Health:0.#} / {state.MaxHealth:0.#}" : L("hud.waiting_player");
             _manaBar.title = state.HasPlayer ? $"{state.Mana:0.#} / {state.MaxMana:0.#}" : L("hud.waiting_player");
             RefreshSkills();
@@ -200,6 +232,8 @@ namespace DarkFlare
             _input = architecture.GetUtility<GameInput>();
             _input.GameplayPointerBlocked += BlocksGameplayPointer;
             _pointerRoot = root;
+            _healthBar.generateVisualContent += DrawOrb;
+            _manaBar.generateVisualContent += DrawOrb;
             root.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             BindSkillDetails(root);
             _localization.LocaleChanged += OnLocaleChanged;
@@ -227,6 +261,8 @@ namespace DarkFlare
 
         void UnbindSession()
         {
+            if (_healthBar != null) { _healthBar.generateVisualContent -= DrawOrb; }
+            if (_manaBar != null) { _manaBar.generateVisualContent -= DrawOrb; }
             _pointerRoot?.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             UnbindSkillDetails();
             _pointerRoot = null;

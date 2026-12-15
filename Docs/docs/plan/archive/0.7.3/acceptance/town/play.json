@@ -1,0 +1,147 @@
+{
+  "id": "ebc8899bc4a54cf2bb0ab5cb8de43a84",
+  "status": "completed",
+  "duration": 434.83,
+  "summary": {
+    "total": 121,
+    "passed": 120,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "groups": [
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha012DamageResolutionPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha013CollisionSafetyPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha014ResourceSystemPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015MonsterAffixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017BaselinePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017WorldSortingPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha024SceneFlowPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha025InputOwnershipPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ApplicationDataIsolationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027IntegratedAcceptancePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ShellUiMatrixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationHostSceneTransitionPlayModeTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationLifecyclePlayModeTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.BehaviorPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.EquipmentPhase2PlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapGeometryPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorPlayModeTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.NavigationPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase0ExperiencePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase1UxPlayModeTests",
+      "count": 29
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase4ContentPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.RandomizationPhase3PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveCaptureRestorePlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SceneSessionComponentBindingPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SessionObjectRegistryOwnershipPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainPresentationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.VisualExperiencePhase05PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.WorldMapPlayModeTests",
+      "count": 13
+    }
+  ],
+  "failures": [
+    {
+      "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.Board_LocalesKeepCanvasInventoryAndConfirmationReachable",
+      "status": "Failed",
+      "duration": 3.8026556,
+      "message": "  board-center 布局完成后应接收焦点\r\n  Expected: same as <Button board-center (x:0.00, y:0.00, width:0.00, height:0.00) world rect: (x:66.00, y:134.00, width:0.00, height:0.00)>\r\n  But was:  <Button board-tools (x:1094.00, y:4.00, width:70.00, height:31.00) world rect: (x:1160.00, y:138.00, width:70.00, height:31.00)>\r\n",
+      "stackTrace": "at DarkFlare.Tests.Phase1UxPlayModeTests+<BoardWaitForFocus>d__8.MoveNext () [0x00072] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase1UxPlayModeTests.BoardView.cs:149\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@952f6b43970a\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    }
+  ]
+}

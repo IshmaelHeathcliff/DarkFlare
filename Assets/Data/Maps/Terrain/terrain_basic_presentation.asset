@@ -21,19 +21,23 @@ MonoBehaviour:
     - {fileID: 11400000, guid: d705d1aa49f442041817fbee1674cce7, type: 2}
     - {fileID: 11400000, guid: 93b9fad522389ba499a46cc3fa7478c1, type: 2}
     - {fileID: 11400000, guid: 663eb18884134da4c8535f07681c15bf, type: 2}
-    _radius: 13.75
+    _radius: 7.2
     _landmarks:
     - _id: exit
       _prefab: {fileID: 817221307145833333, guid: ddeec73fe272d1145a2e0d7a9c0a002f, type: 3}
-      _offset: {x: 0.25, y: 0}
+      _offset: {x: 0, y: 0}
       _light: {fileID: 0}
     - _id: tent
       _prefab: {fileID: 6824842217898822156, guid: 60a8df9b18c7df849bf991fecbe3ff65, type: 3}
-      _offset: {x: 0.375, y: 0.0625}
+      _offset: {x: 0, y: 0}
       _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
     - _id: stock_rock
       _prefab: {fileID: 6824842217898822156, guid: 60a8df9b18c7df849bf991fecbe3ff65, type: 3}
-      _offset: {x: -0.375, y: 0.0625}
+      _offset: {x: 0, y: 0}
       _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
-    _cameraSize: 6.45
-    _cameraLift: 1.86
+    - _id: merchant
+      _prefab: {fileID: 7084389711356846866, guid: a8f389be21748ee43ba6424a590001c0, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+    _cameraSize: 5.5
+    _cameraLift: 1.18

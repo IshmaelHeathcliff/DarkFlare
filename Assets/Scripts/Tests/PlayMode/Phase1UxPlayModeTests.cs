@@ -22,6 +22,41 @@ namespace DarkFlare.Tests
 
         IArchitecture _architecture;
 
+        [UnityTest]
+        public IEnumerator TownMovement_KeyboardAndStickFollowScreenDirections()
+        {
+            yield return _fixture.EnterMain();
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            var player = Object.FindAnyObjectByType<PlayerController>();
+            var projection = _architecture.GetUtility<WorldMapRuntime>().Active.Street.Projection;
+            var keys = new[] { Key.D, Key.W, Key.A, Key.S };
+            foreach (bool stick in new[] { false, true })
+            {
+                // 每个方向紧接反向，避免走进障碍区。
+                foreach (int i in new[] { 0, 4, 1, 5, 2, 6, 3, 7 })
+                {
+                    float angle = i * Mathf.PI / 4f;
+                    var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    Vector2 start = player.transform.position;
+                    if (stick) { _inputFixture.Set(pad.leftStick, direction); }
+                    else
+                    {
+                        Key key = keys[i / 2];
+                        InputSystem.QueueStateEvent(keyboard, i % 2 == 0
+                            ? new KeyboardState(key)
+                            : new KeyboardState(key, keys[(i / 2 + 1) % 4]));
+                    }
+                    yield return new WaitForSeconds(0.14f);
+                    if (stick) { _inputFixture.Set(pad.leftStick, Vector2.zero); }
+                    else { InputSystem.QueueStateEvent(keyboard, new KeyboardState()); }
+                    yield return new WaitForSeconds(0.1f);
+                    Vector2 delta = projection.Project((Vector2)player.transform.position - start);
+                    Assert.Greater(Vector2.Dot(delta.normalized, direction), 0.99f, $"摇杆={stick} 方向={direction} 位移={delta}");
+                }
+            }
+        }
+
         [UnitySetUp]
         public IEnumerator Setup()
         {

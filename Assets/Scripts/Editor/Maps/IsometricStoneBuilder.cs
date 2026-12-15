@@ -33,6 +33,8 @@ namespace DarkFlare.Editor
                 Write(output, "pier", 160, 256, 40, p => Block(p, 0.4375f, 0.4375f, 188, paving, masonry));
                 Write(output, "arch_x", 160, 256, 40, p => Arch(p, true, paving, masonry));
                 Write(output, "arch_y", 160, 256, 40, p => Arch(p, false, paving, masonry));
+                // 镇门两柱相距 6.5 格，扣除柱宽后平分两个拱跨。
+                Write(output, "town_arch", 212, 288, 53, p => Arch(p, true, paving, masonry, 1.40625f));
             }
             finally
             {
@@ -62,21 +64,21 @@ namespace DarkFlare.Editor
             if (u >= x || v >= y) { return Color.clear; }
             if (z >= limit)
             {
-                return Shade(top.GetPixelBilinear(u * 0.5f + 0.5f, v * 0.5f + 0.5f, 3), 1.65f);
+                return Shade(top.GetPixelBilinear(Mathf.Repeat(u * 0.5f + 0.5f, 1f), v * 0.5f + 0.5f, 3), 1.65f);
             }
             bool left = p.x + x < p.y + y;
-            float along = left ? v + y : u + x;
+            float along = Mathf.Repeat(left ? v + y : u + x, 2f);
             float light = left ? 1.17f : 0.82f;
             float bevel = along < 0.025f ? 1.65f : 1f;
             return Shade(side.GetPixelBilinear(along * 0.5f, z / limit, 2), light * bevel);
         }
 
-        static Color Arch(Vector2 p, bool alongX, Texture2D top, Texture2D side)
+        static Color Arch(Vector2 p, bool alongX, Texture2D top, Texture2D side, float halfSpan = 1f)
         {
-            Color wall = alongX ? Block(p, 1f, 0.25f, 160, top, side) : Block(p, 0.25f, 1f, 160, top, side);
+            Color wall = alongX ? Block(p, halfSpan, 0.25f, 160, top, side) : Block(p, 0.25f, halfSpan, 160, top, side);
             if (wall.a == 0f) { return wall; }
             float depth = (alongX ? p.y : p.x) + 0.25f;
-            float span = (alongX ? p.x : p.y) - depth;
+            float span = ((alongX ? p.x : p.y) - depth) / halfSpan;
             float rise = (depth * 64f - 76f) / 52f;
             float radius = Mathf.Sqrt(span * span + rise * rise);
             if (rise >= 0f && radius >= 1.25f) { return wall; }
@@ -90,7 +92,7 @@ namespace DarkFlare.Editor
             }
             // 背面的开口沿视线偏移半格，穿过前后两个开口才能看见后方。
             float backRise = rise - 32f / 52f;
-            float backSpan = span + 0.5f;
+            float backSpan = span + 0.5f / halfSpan;
             if (backRise > 0f && backSpan * backSpan + backRise * backRise > 1f && backSpan < 1f)
             {
                 return Shade(wall, 0.42f);
