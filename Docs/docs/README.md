@@ -78,6 +78,7 @@
 ## 计划与验收
 
 - [0.7.3-alpha 等距世界与整体美术重制（阶段二完成）](./plan/alpha-0.7.3-visual-plan.md)
+- [0.7.3-alpha.3 双地图等距建筑与陈设（计划）](plan/alpha-0.7.3/phase-3-buildings.md)
 - [0.7.3-alpha.2 四类地表与等距地图工作台（已完成）](plan/archive/0.7.3/acceptance/terrain/README.md)
 - [0.7.3-alpha.1 城镇投影、操作与街角验收](plan/archive/0.7.3/README.md)
 

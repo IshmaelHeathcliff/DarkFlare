@@ -1,6 +1,8 @@
 # 0.7.3-alpha 等距世界与整体美术重制
 
-2026-12-16 已提交 [0.7.3-alpha.1 城镇投影、操作与街角验收](archive/0.7.3/README.md)，提交号为 `b79765c`。采用[投影对照](alpha-0.7.3/projection/README.md)中的 2:1 菱形方案。已完成 [0.7.3-alpha.2 四类地表与等距地图工作台](archive/0.7.3/acceptance/terrain/README.md)，下一步为建筑和陈设。见[里程碑](alpha-0.7-plan.md)和[版本规则](../version-management.md)。
+2026-12-16 已提交 [0.7.3-alpha.1 城镇投影、操作与街角验收](archive/0.7.3/README.md)，提交号为 `b79765c`。采用[投影对照](alpha-0.7.3/projection/README.md)中的 2:1 菱形方案。已完成 [0.7.3-alpha.2 四类地表与等距地图工作台](archive/0.7.3/acceptance/terrain/README.md)，提交号为 `b1ebd7e`。
+
+下一步执行 [0.7.3-alpha.3 双地图等距建筑与陈设计划](alpha-0.7.3/phase-3-buildings.md)。见[里程碑](alpha-0.7-plan.md)和[版本规则](../version-management.md)。
 
 ## 第一项交付
 
