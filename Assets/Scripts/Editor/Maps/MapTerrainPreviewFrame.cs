@@ -4,6 +4,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
@@ -19,6 +20,13 @@ namespace DarkFlare.Editor
         readonly TerrainTileCatalog _formalTiles;
         bool _disposed;
         GameObject _stageRoot;
+        TilemapRenderer _paving;
+
+        public void SetTerrainVisible(bool visible)
+        {
+            if (Renderer != null) { Renderer.enabled = visible; }
+            if (_paving != null) { _paving.enabled = visible; }
+        }
 
         public Tilemap Tilemap { get; }
         public TilemapRenderer Renderer { get; }
@@ -163,11 +171,34 @@ namespace DarkFlare.Editor
         }
 
         // 已完成的帧转交编辑舞台显示，所有 Tile / 材质仍由本帧持有。
-        public void MoveToScene(UnityEngine.SceneManagement.Scene scene)
+        public void MoveToScene(UnityEngine.SceneManagement.Scene scene, StoneStreetPresentation street = null,
+            IMapDefinitionLookup definitions = null)
         {
             if (_disposed) { throw new ObjectDisposedException(nameof(MapTerrainPreviewFrame)); }
             _stageRoot = Tilemap.transform.root.gameObject;
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_stageRoot, scene);
+            if (street == null) { return; }
+            Transform grid = _stageRoot.transform;
+            _stageRoot = new GameObject("Town preview") { hideFlags = HideFlags.HideAndDontSave };
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(_stageRoot, scene);
+            grid.SetParent(_stageRoot.transform, false);
+            street.Projection.ProjectGrid(grid);
+            var light = _stageRoot.AddComponent<Light2D>();
+            light.lightType = Light2D.LightType.Global;
+            light.intensity = 1f;
+            light.targetSortingLayers = Array.ConvertAll(SortingLayer.layers, layer => layer.id);
+            Tilemap.color = street.TerrainTint;
+            if (_formalTiles != null) { street.ExtendWater(Resolution.Map, Tilemap, _formalTiles); }
+            CompiledMapDocument map = Resolution.Map;
+            Vector2 center = street.Projection.Project(new Vector2((float)(map.OriginX + map.Width * map.CellSize / 2),
+                (float)(map.OriginY + map.Height * map.CellSize / 2)));
+            float width = (float)((map.Width + map.Height) * map.CellSize);
+            Bounds = new Bounds(center, new Vector3(width, width / 2, 1));
+            if (Array.Exists(Resolution.Map.CreateEditableCopy().Entries, entry => entry.Kind == MapEntryKind.NewGame))
+            {
+                street.Populate(MapGeometryInput.Capture(Resolution.Map, definitions), _stageRoot.transform, _material);
+                _paving = Array.Find(_stageRoot.GetComponentsInChildren<TilemapRenderer>(), layer => layer != Renderer);
+            }
         }
 
         public bool TryInspect(Vector2 world, out Vector2Int coordinate, out TerrainWangKey key, out string variant)

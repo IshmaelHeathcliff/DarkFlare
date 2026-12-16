@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: terrain_basic_presentation
   m_EditorClassIdentifier: DarkFlare.Runtime::DarkFlare.TerrainPresentationDefinition
   _terrainSet: {fileID: 11400000, guid: dd0eb97881ff3d049a1e11ec4a95bca5, type: 2}
-  _tiles: {fileID: 11400000, guid: 0c24a1f87201f65419c7e0769aca1ab2, type: 2}
+  _tiles: {fileID: 11400000, guid: ea552088177b229408925bc499391c2a, type: 2}
   _street:
     _mapId: map:town
     _paving:

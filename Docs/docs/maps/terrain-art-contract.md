@@ -2,7 +2,11 @@
 
 家族 `terrain-basic-v1`，2026-09-18 C1 合同修订 2，在第二次生成前冻结。第一次要求 1024×1024，但内置生成器实际输出 1254×1254，画布审计拒绝；依据已验证的工具能力，整个家族统一采用原生 1254，不对单张图做补救缩放。范围是泥土、草地、水、道路的独立材质源；C1 生产 `terrain_dirt_source_00.png` Pilot，C3 扩展四材质双变体。实现顺序见 [C 计划](../plan/archive/0.5.0/plans/alpha-0.5.0-terrain-art-plan.md)。
 
-## 参考与尺度
+## 0.7.3-alpha.2 当前素材
+
+四组素材按[街角样板](../plan/alpha-0.7.3/street/concept.png)重制，保留原尺寸、命名和资源引用。泥土采用冷褐色碎块，草地采用灰橄榄色短草，水面采用深蓝色断续涟漪，道路采用压实碎石。地面源图为正俯视满画布。城镇由网格统一投影至 2:1，野外沿用平面坐标。见[源图检查与实景](../plan/archive/0.7.3/acceptance/terrain/README.md)。
+
+## 历史参考与尺度
 
 风格参考为已交付 `Assets/Art/Sprites/Environment/GroundTiles/Base/ground_base_stone_00.png`：暗色奇幻、冷暗背景、受控高光。只继承光照 / 饱和度 / 画面层级；泥土源必须去除石板结构，不把旧 8 单位地砖缩成 1 单位。
 

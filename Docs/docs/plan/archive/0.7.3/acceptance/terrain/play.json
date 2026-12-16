@@ -1,0 +1,139 @@
+{
+  "id": "bca4816a855244babfb68630e172cb45",
+  "status": "completed",
+  "duration": 436.78,
+  "summary": {
+    "total": 121,
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "groups": [
+    {
+      "suite": "DarkFlare.Tests.ActorAnimationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha012DamageResolutionPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha013CollisionSafetyPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha014ResourceSystemPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha015MonsterAffixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017BaselinePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017EffectRuntimePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha017WorldSortingPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha024SceneFlowPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha025InputOwnershipPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ApplicationDataIsolationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027IntegratedAcceptancePlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.Alpha027ShellUiMatrixPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationHostSceneTransitionPlayModeTests",
+      "count": 10
+    },
+    {
+      "suite": "DarkFlare.Tests.ApplicationLifecyclePlayModeTests",
+      "count": 11
+    },
+    {
+      "suite": "DarkFlare.Tests.BehaviorPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.EquipmentPhase2PlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MapGeometryPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.MonsterBehaviorPlayModeTests",
+      "count": 6
+    },
+    {
+      "suite": "DarkFlare.Tests.NavigationPlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase0ExperiencePlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase1UxPlayModeTests",
+      "count": 29
+    },
+    {
+      "suite": "DarkFlare.Tests.Phase4ContentPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.RandomizationPhase3PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.SaveCaptureRestorePlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SceneSessionComponentBindingPlayModeTests",
+      "count": 5
+    },
+    {
+      "suite": "DarkFlare.Tests.SessionObjectRegistryOwnershipPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.StatusCombatPlayModeTests",
+      "count": 3
+    },
+    {
+      "suite": "DarkFlare.Tests.TerrainPresentationPlayModeTests",
+      "count": 1
+    },
+    {
+      "suite": "DarkFlare.Tests.VisualExperiencePhase05PlayModeTests",
+      "count": 2
+    },
+    {
+      "suite": "DarkFlare.Tests.WorldMapPlayModeTests",
+      "count": 13
+    }
+  ],
+  "failures": []
+}

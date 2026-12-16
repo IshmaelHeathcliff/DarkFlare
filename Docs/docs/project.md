@@ -2,6 +2,8 @@
 
 ## 项目状态
 
+2026-12-16，**0.7.3-alpha.2 四类地表与等距地图工作台完成**。城镇与野外共用新地表，城镇工作台与游戏共用投影。EditMode 998/998、项目 PlayMode 121/121。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 保持。未构建 Player。见[实景与验收](plan/archive/0.7.3/acceptance/terrain/README.md)。
+
 2026-12-15，**0.7.3-alpha.1 城镇街角完成**。城镇地表、建筑、角色显示和输入使用同一等距视角，新增商摊、遮挡淡出和红蓝资源球样件。EditMode 996/996、项目 PlayMode 120/121，余下的棋盘焦点用例单独与分组复测均通过。core 15、存档 12、设置 1、地图 V4 保持，未构建 Player。见[实景和回归](plan/archive/0.7.3/acceptance/town/README.md)。
 
 2026-10-27：**0.7.2-alpha.5与五阶段整体完成**。城镇32×32 / r3、野外64×64 / r11，新实例50+10×25=300普通名额，Boss独立；旧100及LegacyPreserved进度保留。EditMode993/993、PlayMode119/119，无失败 / 跳过。core15 / Save12 / Settings1 / 地图V4；[计划与验收](plan/archive/0.7.2/README.md)整体归档，0.7总计划继续活动。已实测300普通怪物同时存活，Editor仍有偶发尖峰，未构建Player。
@@ -48,7 +50,7 @@ Alpha 0.5 的 A–I 全部完成；当时交付版本为 `0.7.2-alpha.4`，本�
 
 `DarkFlare` 已完成首版最小循环、初步体验优化、`alpha 0.1` 封板和 `alpha 0.2.0–0.2.7` 基础设施封板。当前可从常驻 `Bootstrap.unity` 的 FrontEnd 新建或继续游戏，additive 进入 `Main.unity` 完成战斗、掉落、十槽装备、交易和打造，暂停后保存并安全返回前台；FrontEnd 可二次确认删除自动档，共享设置页可恢复完整默认设置，中英语言、音量、按键、设备 Glyph 和降低动态效果即时收敛。
 
-从 0.7 起按[SemVer 版本管理](./version-management.md)推进：小版本为 `0.7.0-alpha`、`0.7.1-alpha`，小版本内阶段为 `0.7.0-alpha.1`、`0.7.0-alpha.2`，阶段序号随小版本重置。0.7 系列预计持续处于 alpha；下一里程碑或明确进入 beta 时进入 0.8。0.1–0.6 的三段式历史阶段名称和归档保留原意。当前源码版本为 `0.7.3-alpha.1`，当前版本未完成 Player 验收；完成记录见[alpha 0.2 综合验收记录](plan/archive/0.2.7/acceptance/alpha-0.2-acceptance.md)与[计划归档](./plan/archive/README.md)。
+从 0.7 起按[SemVer 版本管理](./version-management.md)推进：小版本为 `0.7.0-alpha`、`0.7.1-alpha`，小版本内阶段为 `0.7.0-alpha.1`、`0.7.0-alpha.2`，阶段序号随小版本重置。0.7 系列预计持续处于 alpha；下一里程碑或明确进入 beta 时进入 0.8。0.1–0.6 的三段式历史阶段名称和归档保留原意。当前源码版本为 `0.7.3-alpha.2`，当前版本未完成 Player 验收；完成记录见[alpha 0.2 综合验收记录](plan/archive/0.2.7/acceptance/alpha-0.2-acceptance.md)与[计划归档](./plan/archive/README.md)。
 
 2026-09-18：[Alpha 0.5 总计划](plan/archive/0.5/plans/alpha-0.5-plan.md)已完成 [0.5.0 地图基础 A–D](plan/archive/0.5.0/plans/alpha-0.5.0-map-foundation-plan.md)，包含数据 / 导入、Wang 解析与预览、正式四材质发布，以及[同源碰撞和静态通行](./maps/map-geometry.md)。D 已提交 `e396485`。[0.5.1 手工 / AI 地图编辑器](./maps/map-editor.md)的 E1–E5 也已完成并[归档](plan/archive/0.5.1/plans/alpha-0.5.1-map-editor-plan.md)，E 验证为 EditMode 697/697、PlayMode 77/77，见 [E 验收](plan/archive/0.5.1/acceptance/maps/e/README.md)。[0.5.2 世界层级 F1–F5](plan/archive/0.5.2/plans/alpha-0.5.2-world-sorting-plan.md)已完成，EditMode 707/707、PlayMode 78/78；城镇 / 野外与生命周期 G 已完成；Flow Field / A* / Job / Burst 已由 H 完成。目标为 500 活动怪物、1000 压力测试，地图离场暂停并保留状态。Main 已成为通用双地图玩法容器。
 

@@ -87,6 +87,8 @@ namespace DarkFlare.Editor
         public MapEditSession Session => _session;
         public MapTerrainPreviewSession Preview => _preview;
         public MapEditingStage EditingStage => _stage;
+        StoneStreetPresentation PreviewStreet => _session != null && _materials != null && _materials.Presentation != null
+            ? _materials.Presentation.StreetFor(_session.Current.MapId) : null;
         IEnumerable<string> TerrainChoices => _session?.Current.TerrainPalette.Select(id => id.ToString()) ?? Array.Empty<string>();
         IEnumerable<string> VariantChoices => new[] { "" }.Concat(_set != null ? _set.Variants.Select(item => item.Id) : Array.Empty<string>());
         IEnumerable<int> Rotations => new[] { 0, 90, 180, 270 };
@@ -431,7 +433,7 @@ namespace DarkFlare.Editor
             }, _materials != null && _materials.TerrainSet != null && "terrain_set:" + _materials.TerrainSet.Id == _session.Current.TerrainSetId.ToString() ? () => _materials.RequireCurrent() : null);
             if (this == null || _preview != preview || _stage == null || _terrainPreviewKey != terrainKey) { return; }
             if (!preview.IsValid) { if (_terrainPreviewKey == terrainKey) { _terrainPreviewKey = null; } return; }
-            preview.Current.MoveToScene(_stage.scene);
+            preview.Current.MoveToScene(_stage.scene, PreviewStreet, _lookup);
             if (_fit && SceneView.lastActiveSceneView != null) { SceneView.lastActiveSceneView.Frame(preview.Current.Bounds, true); _fit = false; }
             SceneView.RepaintAll(); Repaint();
         }

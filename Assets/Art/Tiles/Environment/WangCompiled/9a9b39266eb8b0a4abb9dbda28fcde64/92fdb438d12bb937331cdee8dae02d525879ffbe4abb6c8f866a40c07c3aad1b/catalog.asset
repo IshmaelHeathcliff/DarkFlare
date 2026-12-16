@@ -1,0 +1,1866 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ba9b836ee6159d4c8c1bd2c5e27d46d, type: 3}
+  m_Name: catalog
+  m_EditorClassIdentifier: DarkFlare.Runtime::DarkFlare.TerrainTileCatalog
+  _terrainSetId: terrain_set:basic
+  _ruleHash: a19cce0cfff6015029e950b396844245bd0f6bd5fa27ac0797d6a75b09d3f33a
+  _revision: 92fdb438d12bb937331cdee8dae02d525879ffbe4abb6c8f866a40c07c3aad1b
+  _entries:
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 31f9f4d6e9b8bc44c814a054b07254e1, type: 2}
+    _textureHash: 2296132b5013f23246062009085138330c356e5405b37df2b5231bede951a0e7
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant: dirt_00
+    _tile: {fileID: 11400000, guid: 76c3ca5c2fb643a4a82b9941c712cdfb, type: 2}
+    _textureHash: 6132471aa827143c7da373bdc1237bc632826d2ba5c05f279cee352d04c07b82
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant: dirt_01
+    _tile: {fileID: 11400000, guid: 563f3278877bb934087e24cd823ab65d, type: 2}
+    _textureHash: bc278715e9f4bac8a1670a46e420917bca3bd381af8f69aa57ff0a8b287dc4b6
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 3dae9ebe918e1484b8e666a712426751, type: 2}
+    _textureHash: 4f9de7c4ce71951fb174b11a99540ef38f4f68066f63ee3a02443781c70d854f
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 1f76ed96b0107814e89879517565df9d, type: 2}
+    _textureHash: 33cd3e8d7e1f86424899c02c16437de231e6b08b772b82d9478f436a94ee9b7b
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 80e1bacf8b56daa43bdfc6951269ac7c, type: 2}
+    _textureHash: d28b14a0671930cc97deb7ceb817558d1b686439bbb3b14a16be5906a848486c
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c73eb7cca20e3ac4f918d992a0ce94c6, type: 2}
+    _textureHash: 4eb6938fbffd04eac7b672782ec543140ebbfc8786c9ea3e45468d3d4c324199
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 666f1bb93d6381e459ad3f180f4e2037, type: 2}
+    _textureHash: 2f07744d209d4143c3ed52c819d38e174c293dd61381a3e62c2311576f407e57
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: e9c9331bac8af6046b1a4b6a7b83cee1, type: 2}
+    _textureHash: ae1877d426c4082f71f5a30ade96a2b097a27778a6cc9aa4eae18b53b049eee5
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: f58d48eca0b18f34a988e6f30ee7e8e0, type: 2}
+    _textureHash: c199852e52b6c7565509436e12a10714822e11a19ee4f6b0cb0f706e68154ba2
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: ae06ace1f963fe649a149a06e516dac5, type: 2}
+    _textureHash: 07460e1a6cb5c260393caf1c09fc5c257c82e72edeb4cf4e2173ff6c56f80613
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: b9a9b0a6f6e510a4eaf488013c910018, type: 2}
+    _textureHash: 19c113d0b3ea61ae18c6198d564fac0c7f6531614adae8ab821303cc50fcdc2b
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 62ef6fcd47831974ea380cd70de2d2e5, type: 2}
+    _textureHash: 02cc4721e63ba394261ac206d62138817b050941d293a732c70a2d9317180fb0
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: c86ed5b0fb551094f9c825ba280379e5, type: 2}
+    _textureHash: e0cd25a5ea7f600e8e3ba69ac0ebda5bb0b24b31cc6481f5950e639ccc9cd4be
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 38c2eb1ddca5adc4bb53d8b2c7b40f4c, type: 2}
+    _textureHash: 81e90bee93ffc564d71e578742179a423055299ca7d15b5bf466ba23d9d42a51
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 0da41241c663ad7419c002aded3eb72b, type: 2}
+    _textureHash: 2b7b1ca1c0169fc9e3e8b60680a67d445dea5eff1a9c563ee443e5548684f1a3
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: fd914dd72669eb14cbf03adbcc6af992, type: 2}
+    _textureHash: 162100c71c49f2e9d352fcb96b8cdfe89746cbf0335519db6005e3d8a5b3d723
+  - _northWest: terrain:dirt
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 95a46517dd0f9d54a80e0e6016ce22ee, type: 2}
+    _textureHash: c6092d83b933658fa4eed99e6d0b4fb67eecd1bfdc509b527993247b24b716b4
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: d31ff8279c711db489a4a4b9e642ca22, type: 2}
+    _textureHash: d97a39933ec42aace7a5c2f8be95bf17c7c6e66c4c6ac644202569b1a6dc9576
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 834474fcad027774c92cdeb19e7891d4, type: 2}
+    _textureHash: 769f1502c0e3bee78bcc06a55e184ecc2033a7a2a7948e8547bb668bc46b500f
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: eb85cbe831bc7794d81a9192b6fd1df9, type: 2}
+    _textureHash: 3c70e04be2632fc536acde8175a1f1a309846504878324e52c7c18f360dabf87
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: c4b3557f02e3b8742a06dae3f497aa3c, type: 2}
+    _textureHash: e5d9847ccd401419b6ed34325e2e601183ae6427c01c002bbdcff46cf1f54cc1
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 646ad5f354ce6034d98b7b8d25754bdd, type: 2}
+    _textureHash: cb1483b5b0a0f89d2ed79e29ff3877ff5268e98a7b119e4aa736010240da78ee
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 329e1541ac6a48241939681ff94b6a3a, type: 2}
+    _textureHash: 9a2f33736fdad5880637fa633b351354eb9ae85e77ed24e8ce6b3a42401d4c2b
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 9893ab23b6583e747a858904189c97fd, type: 2}
+    _textureHash: 24245441f134c5b8b891e39916daa9e354615ee1daf84af45835c1e664d47792
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 5eccf5ec1097d1b4394db83ad487191b, type: 2}
+    _textureHash: afca2c46faf1735a959754fcb144f43120b1350ce6f4f0ec0ac77256a531201b
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: e3e75b5f0f3cff44fa2f8459bf964973, type: 2}
+    _textureHash: 6008c0df3d126f55c29ca039a064e5de1eb0c29ca42a306929ddfb7d3a0e615c
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 5fc5f143e32b0a9448468749fce8915e, type: 2}
+    _textureHash: f40581deeafeda07a110b4eda695c82d2ce7ea2e7b180b66610ebc074b9ad005
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: c44b27253fd39e84d9f188195bb99035, type: 2}
+    _textureHash: 27c385572f142cde90851f39a2a1f36a54f9b87155ab108a74d34e1e9d23b7a9
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: cd077444e52d7594284fe775edbdd1ee, type: 2}
+    _textureHash: b4508878f545a0e5385678ad477020f04d2e22f2ccedbbde3596a60d22503c1d
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: ce5d69ab613516b4cbf8e334e15d46b0, type: 2}
+    _textureHash: 728da690ffd4609d681f8f63cb8f55f2ddfa4039837c934a7d224bc21af7c9cd
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 600d32fa7028ef94fbc4edb20cf8b08b, type: 2}
+    _textureHash: 3a85e7c199c594d5df7fe94ba8098e321e20ada0d552a2b1df7bbea1ac63bfdf
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: cee8c3912626ea04dab3f623df07bf84, type: 2}
+    _textureHash: dd185d760181bca5ef6f839fb17aaad737fbdd1cc31038d59004ae70600105aa
+  - _northWest: terrain:dirt
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 34296463e7410234fac3432a08421c39, type: 2}
+    _textureHash: 3a7c0ae81c3665d6999414edd58e767ed07972ea15ffc423dadd171cdc7ae554
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: d02edb8a5ca82f148904bb82e5018526, type: 2}
+    _textureHash: 395043ffd078bd62689668879866bd55e4d36b5928199cd89c4d2acf5bddba4d
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 8071d847493b48843a96d4abfb709b68, type: 2}
+    _textureHash: 8c5687e00f13ef067a3c2de37ff570a16db6ad70f11feeb72c0393cb5ec438b4
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: d46d1771136e60846938808c1e9b6068, type: 2}
+    _textureHash: 5b819496a107312d13c73701313a305c935cd36897d2a3626c2d5df2d68d8588
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 1703838dabb972349b0830b2d68811a7, type: 2}
+    _textureHash: 0fd0b9711ae26902d81bf60ed1a4f511795a62a51d982328e8741e3aaf737573
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 94d3e48c0f4f8c1428b6a2829eed7382, type: 2}
+    _textureHash: d02b21af45f8fb88e61f369a0560a2a45e15a82e52502ceea678a4714378d00b
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 041c0ec92a7b48a4182a74fd3b4fa601, type: 2}
+    _textureHash: af89ff9137e389ae6069ad6cc4a4a19fc3c1f5d4c4e0d29883af3064005534b6
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: e3a1bd7dde5bb6a4d97be58a07e619ed, type: 2}
+    _textureHash: ac47249c664ba5e8434693cce92ade37c839daf9a74e57e055645f20cf8186c7
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 1d9df042e8150df4c930cc374474bf0f, type: 2}
+    _textureHash: f98ccecdb1643655fbbf326b405a066f98d11d7e693e6817db9257a93fa040a2
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: e44b91fae4563ad44bdeb2c4f854a55a, type: 2}
+    _textureHash: 851f92d6c9e2ba8b8135210b0b8fb1d7cb120fe5a1bef2b6fc68dfe3deb32206
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 9ec955362a788644b9be41f5d046b1e4, type: 2}
+    _textureHash: c24a2214b47b7eafd6588523eec11b4cfcefd58b800fa05b54553627bbcc1b78
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: aed402522f46d5e46b695fecf6554bf9, type: 2}
+    _textureHash: 2a96c85913c266d4eff3c135ef0a42bdf1143da0d452204f3f53f659c7d31e1d
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 4499c7a1faf82c94d8a1c8ca760622fd, type: 2}
+    _textureHash: 00734e58fa4e7e4c4162ea6edb501b7d477b688c33905ff9f6b9f12f59911c06
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 3a6d7610cd29cf24daff8dbc28a8e97c, type: 2}
+    _textureHash: 8913d799b6d843040951f2e0ef43325b27502f143e7afa6b87c5a76285f13ebe
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: ab118fc176bc0474a9fdfbacd1ff72c2, type: 2}
+    _textureHash: 58a5c1fb73252e5d426baaa18ce62504c541d4235bf630fc64c313ad5b8efa24
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: e73335d5130942e45a58350539f457b2, type: 2}
+    _textureHash: b565ae4ca8b4b5117286eaab6aec5c8668fa94b1e022d237e62689a3b3b999ea
+  - _northWest: terrain:dirt
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: c1f1604de672c314491e7e5330ed0e5b, type: 2}
+    _textureHash: 953dcd748828726416fb753607e08bc4bb167975f3acabe90ddc9e35d2f21b7d
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: d18e4736941949645a3473ee2f10c80f, type: 2}
+    _textureHash: e3bd705f146117f524d6865907a60e14edacb425862eefebe1fdd6d9d72c6221
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: f7d90af71f0632740a1e823752e04a9e, type: 2}
+    _textureHash: ee02806b7971d5e7aa0a29dfc05e006c79078409a2f6e9ed8e2ff3346e7fb08c
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 0e451a427dcaee74699caeadcfcb5f6f, type: 2}
+    _textureHash: e76a391b163d57245d1bf32335c9d3b15605b5a932d7ca0c31ce9fda84b38d93
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 613e5adfe83ad44429aa132a8638d7c1, type: 2}
+    _textureHash: 181f51f46156cca804e125d655e5f1d98bc0d6893e1fda1ebf27c84e9f9aa329
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c3aeb2a8dae89c643aaa615d3ea0ea5c, type: 2}
+    _textureHash: 1f421d34ffd4f737676efcc70a8f32177f97ec8cdc3ed4e125fe51ff9138a2a1
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: de84aaadbbd9ee2448989e1dafe5470e, type: 2}
+    _textureHash: 3dedc37e23d18f7c4bc2e0f9507278635c6f19efcbf9709346e421561f092dde
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: a99cdbc0f3fc63f46b342e92c57db3ac, type: 2}
+    _textureHash: cb3194e721696c15a64639bc3881a7969e4d640918585f4b9ac3c4eae48efd1e
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: e65b9d3af3fe0e547944251d8d8b6049, type: 2}
+    _textureHash: 211728cac4f525fcc46d8df0601ba3fa59219039cb961c70b9af34d4b9a169b7
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 810f59260f37af94c9aeb845e4b9bff8, type: 2}
+    _textureHash: 6a3635b65702a9312068a75f81e5512e66ed07f23d7ab21f6ae1489c3a7e43b6
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: aac9d5e95e3f55f41970547d1f7eb7df, type: 2}
+    _textureHash: e3c81050f7398705ae78fde7b07cfdbb867e249ec4ad027282a63ea8fa10daab
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 8be49c671a3bf084daf7dbfa84269f03, type: 2}
+    _textureHash: fffe6411cb374136eb976d863d8a1ec5c8c90d7f9a66ffb1f081a4cfa20ba6fd
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 103a36558548d2f43b6808ae44fc8320, type: 2}
+    _textureHash: 89daeb7218462b00a81c91672878b0003a72f314ef95548eb3d91a54f8faf233
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 84f9e92efc553924ab05742eed972e6e, type: 2}
+    _textureHash: b1e5b4b1843eb81c3909a1a72c5b6b32524e7ddf93c956642aa74c1d944dca78
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: eb9d93d78dcbc2c44a34b1b2af2c7f17, type: 2}
+    _textureHash: f766fced4cdf4817fdcc23aba3f1867128ab3d9a10f9b1cab7a34ec4026e6d19
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: cce5284eccd6c874e95782501d258633, type: 2}
+    _textureHash: 89d782827a685b439b2cbd458298fa372b7e62e9e4467e7c9f9c5699a856afec
+  - _northWest: terrain:dirt
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: f9f10c2d04e92714d85cf82c22bb694f, type: 2}
+    _textureHash: 7e0b96c5a467f3b10cf3c2a5dc045f962ab99e8c96b5d718977c38e08332db65
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c20a31e07a224bc41b01f61f8fb3fcea, type: 2}
+    _textureHash: bd0d5b1bb5737b7c197c92cb24681ac455de29591dd74c24f738aba9dd49cb2c
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 6ff2288279edbe94685fa1acf2dfa32b, type: 2}
+    _textureHash: 9f2229c2d7320e192402e489253136c23e5562063082cc65bfc70631e616e94f
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 49ae3e27be89a7541a7efa6017f492e6, type: 2}
+    _textureHash: 50747df31d25bfedb046764fae9fadb0eb9ecd7cf3109efde35fb92230013e3f
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: c7d1e939b6aa1774982f29eeb30a7437, type: 2}
+    _textureHash: d2c3f595b9284e2b93db205f2797d256b5bd99b70408b5bdf843d6dbb51f302e
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 8db69cb8c5302fb47ba8ffeaba82114e, type: 2}
+    _textureHash: 008fd3aa9ea63d2cf1dd2e552f781c516814058616a248837457edb9b641ad5f
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 96f310c1a88dfe644b7280ea7bc70209, type: 2}
+    _textureHash: 2f104dd8b04f9c690484979ca830792c78d7d6e5b3872026c3064c72c44869eb
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 13bcafa566ba8ee4f8372663a9ef40d5, type: 2}
+    _textureHash: 93290191653d77e79f93199a78d27a03363ce3949da89efd91c81b58e1426911
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 85c60a0c6937508438d99ea8c9860e61, type: 2}
+    _textureHash: 9538dfa5f03ff97dd401137f7a2dd0ef0d240df0f60c34bdd8c9922be93555f0
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 93c2e107927229f42bf47820926770d2, type: 2}
+    _textureHash: ca5a26a2f0e567ce65863414af3e1bcf60228eb1de51e19db51d35bc8c108865
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: e21e876c7ff149e4b834edcee4c93708, type: 2}
+    _textureHash: 2f784b624556ce63117baeb9513e10ea84e9d2c3eec3bc8e7fac3e49eac78ace
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 680ae1e867fb5b645bad4bcf3d509ada, type: 2}
+    _textureHash: 594987c18068b237d894aab9c1bcb3bf7d779b27a9c58609c4e86345fdcb2af1
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: cc4fee0cc6e56bc4ea8e1faa35493af4, type: 2}
+    _textureHash: caf58243ace856854caaf975d6f035e594edf25b1b3351e00286f28a0139e863
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: a8c2d4d57ec2f5d47a3a6fc9647e5430, type: 2}
+    _textureHash: b945e41353eb3c92d337a72aa86e39c41a5cf7f4d543370d9cc2483b0a0087a9
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: c6dd9ca2bda8dca4986c5c5e91ba7e31, type: 2}
+    _textureHash: 6bf389bd62d4278a0e904353095950ed1957bf013fbb86d5adc7ecc489f9b1a7
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: aa1d9c87a3231414aa08b7b6b15116fd, type: 2}
+    _textureHash: 7dc1aefff5717bd35e9c66ddd9f07b383905d2c783ca0669aa9da12f539128ce
+  - _northWest: terrain:grass
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: dc2f0001ad58c0b43a0405afb7d928b6, type: 2}
+    _textureHash: 6338973772cbcc1b938bff7e3162098d51a24744507ac76cc37c4d862adfd9f3
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 9208943a7e6b0cb4c9fddde2ef0d1a78, type: 2}
+    _textureHash: 3cd2e45d85dca5a55f7e9effb988fdf3e2633ab3dc6c106c5c14964082634574
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: a1a32faa79295484088bfcc25492295c, type: 2}
+    _textureHash: 34eb0a03ee81c980e329b03ae5714bc75343cd449e6c2cac7799bbd92cfe70b2
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 8bd16be497cf4fd48b4b0e70f01409d5, type: 2}
+    _textureHash: 0febeb97dd5cc6d7b9566b8a176c15b34ecf66de586b304f00d7fac97a533a89
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 70593274b31ba904f88dca89b38f6cf2, type: 2}
+    _textureHash: 12a0a7a8ee78afcecbbd3dfc59dccd8518f28a5d015738613bdfdfee1caf543c
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 9ce35ce604a9b3442900309d53f6ee10, type: 2}
+    _textureHash: 899800a71c6dc6e445c03895545042e469adc06562d8d6f157c3c65852e62b17
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: ffdefabc499763a40bf36c0d3d5836fd, type: 2}
+    _textureHash: 8529897f8eda916ab51071cae0bbef23371614147ddbae0f5e762cfcce65d719
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant: grass_00
+    _tile: {fileID: 11400000, guid: b809ea72191a775448578eff180ec860, type: 2}
+    _textureHash: 829c55d57c93008c00665e346c91aed7996eaed5ecd0dd73494edc44d23e63fe
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant: grass_01
+    _tile: {fileID: 11400000, guid: f986ed3fdc207334ca488f40a2571b33, type: 2}
+    _textureHash: ec2e3388140e6d10ef5590581ab389c15b120623736c3503c9b4e8df76328e74
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 653fea01fb911c347a4750e304d360e1, type: 2}
+    _textureHash: af7a30de65dbf397b8812bc64b31d39281af9314cbe142ce6e79224dbf6baa36
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 5f67ab37b1c71684fa00c9d8ecbad5c7, type: 2}
+    _textureHash: 7e8a6d59ce80310d657ba0305b2ab7ad4e6d25a99f1cf1923f30ad5b79df0af8
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: da9e4340c2895894ba7fd5b4d278d36b, type: 2}
+    _textureHash: 3fe3efa53654edd9e06bb86c4b3266222aa73d6a0829011bb8d305652e53203d
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 54c4975ff8dc02048a54a53ee1f3dfbb, type: 2}
+    _textureHash: 5b1670c070b232681994e65f458fafafe5d3b9db2ad43108927eb894efa3c9d1
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 53e015b94cc8c0946a0d35b4908c9ff7, type: 2}
+    _textureHash: e1570ca4e966784cc4d7a30ac61c08d3b8800f17891886dc903edc7ee217cc9e
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: b326a81674612e14890ad6990a677acb, type: 2}
+    _textureHash: dad48c1b3e4c8a95cbf89bcc87c4fe8589f727a1fac8a2fc272139066a2f62ff
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 107c64717d395be4fa585952b2b911e8, type: 2}
+    _textureHash: e545d343e69659eb5eb03f413669259c23ff3ef20017d277734a74624f9fe444
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: a0e6ed472971f4846b89efb79a54163c, type: 2}
+    _textureHash: ad28662540493a6647054b3dfe19bfe26e5ec15c1de04b2ad5bd4a049d4108fe
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 3f69e12946a43eb4cba0af19b8c2a2e9, type: 2}
+    _textureHash: 7540512463f8e76309d2fdf3e11cf44b7d93d00574775cbf7297530f87729663
+  - _northWest: terrain:grass
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: ef84cc1bcd9720c41a65094e2c55e407, type: 2}
+    _textureHash: d7b95d7a6d229bc819234fc097c972790ecdc3f480ec523dbae639b91f2b2b81
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: bdbb05dd49a0c4c4ea5c58bb4443c7c1, type: 2}
+    _textureHash: b71ecf05d729f3c4bf5def65302e1e1e4d3fe7c423686fee74508bc962e24870
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: e98559367e124ff4d9da5e0a36f91c71, type: 2}
+    _textureHash: 0aecc45558f2ff806f57183f5f6c77d6d3bc933325ae239f38cdb610f1c37f75
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 6126a3881174c454080cace2efc2d12b, type: 2}
+    _textureHash: d831237ec46cef570486bde9e4b8b76f70a21da287c25a707885d6c4564312b0
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 209e42d501e4e6640b4b947f2aa42496, type: 2}
+    _textureHash: 394adb59a33bcd4a8bac2e1f7541d046679b968fd6b0c236ec4e1f75c995d7b7
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 68f1305ac714bb545a2061ef507ade2e, type: 2}
+    _textureHash: 6f5e4e5e80479d41255c7af354e6f625ead1b0ebf448a039275b8d26f81a8fc2
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 08ce93f2d016aea4091fd58c636f3a68, type: 2}
+    _textureHash: 6550178da31bc278c5cbdaa9a65346621586cdf8ebb0de070c77c2788fd4a4f2
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: aef338628359c2d4e93bbcf0c5fc0f95, type: 2}
+    _textureHash: bc4747cf84479ede0d07a4423716bd99bb7192097570b0e5d25f29f814283764
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 3465e5e671b0f3943a69292fc3a90373, type: 2}
+    _textureHash: 127bcc9302e0ac05f6fcd0cbef6fb2510921b45919e53383a1495e8814953bcc
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 78f5e1b546087a549a570d892d7149cb, type: 2}
+    _textureHash: 477812f3f0fd38e558676b6c0bfceecbcf77b5b44bd3253cc783a6dd92016cbb
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: d3b69d8930de36b47b97d2fbb8a1377e, type: 2}
+    _textureHash: f699a87c2fdf07b3e9b02378a68f705289efd0dc50ec8b70a853f2a3182724cf
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 98fed075a13a23647b1d1bcf0c083c36, type: 2}
+    _textureHash: 376dd7a30c05fa33b266d5f81427fddbed246e174cf7d67917331cf452846027
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 92764737f5aab4e4f898fccf70da92e2, type: 2}
+    _textureHash: 88335ef6364788c91af36976743920614eef68596b96f01209a0fe3831279d2b
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 1053e9a3f1c16d146872d9470132fc56, type: 2}
+    _textureHash: 0211eaada2c6a531419d379dbf4d7ed068ec1c38bae96d2087f80654674b4406
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 7edfdf68912efea48986f5185011b8cf, type: 2}
+    _textureHash: 8ab5569b1799ef8f4a8e6bbc907762a6e3e298cee307fdd60701d35eafcbd1bb
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: aaaf9835be8f07f49a3148dd9175c897, type: 2}
+    _textureHash: 0f14c0eb6ef9f7bcaee3e47b813926bcacedff5b94cc4ef363baf1174b000d15
+  - _northWest: terrain:grass
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 25ddc2ca7ce39254bbf7f3d19350d0e8, type: 2}
+    _textureHash: 66f09335d835fcbf7334eb3517dfdc3f75a912e080ac7b18953d23c6ddd62292
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 3a2881968b1a7fd41bd049d43ca7225f, type: 2}
+    _textureHash: 8046b9976ee9a6fe6b77c491196f817cba5c60152dcc576ddde495420e12dc97
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: e335acf198a625d4d8e000feaea0a43e, type: 2}
+    _textureHash: a46a55b59dc4e0ddaa0d15ce08da4e09dc08df41f68f08fadfc2446f56fba723
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 6c453066cc4623b4195fd8a998941b0a, type: 2}
+    _textureHash: 6d7c0c08570c9aa01882a1211a750c88949d250695ab2b180086c72d9fb41288
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: d980865cb2477314aa4c44297caccdd8, type: 2}
+    _textureHash: 53fad4f3c56e7e8c35c9d15532b902355bf322dea420c57bcadca93d8e24c3f0
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 6a5e4d9be1a54c549a2ed1c34e537fe4, type: 2}
+    _textureHash: a96cbfb045146e1c029492136ba651dd65d012acf5d9feeb59f419dcbacab64e
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: fe1c022698de759468d4ec8c88ca2c6e, type: 2}
+    _textureHash: 2e7295a819c37b5fcd11f635d5149d83d808e41b8a79552aab41e12d5af61275
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 25e5eb68754bb5249a4c2ecb76be1e27, type: 2}
+    _textureHash: e7a8945b8bd9745da3c905d16765bc97e7269bdda026e16f868ba6a3fdb786a6
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 78b0a67fd5cc0474abbc1f7af328c266, type: 2}
+    _textureHash: 2665fab426497abcf35f17398a6b827930193a00cdf2233b16a49a952175c69e
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: beb1e1ec66c4ca74ebfd3b06c366ad51, type: 2}
+    _textureHash: 062c905b1c527b20a6f8638345892a8f002830294a8d6be486005d584380dfc8
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: f5d0d0588a2f58a41a9d62448b73aa73, type: 2}
+    _textureHash: 1c1e7010d3608352c6e120327e6c82877b5afde1f39117483d1e71f546dcf369
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 84cd847e450ce3c4db324968872d1a60, type: 2}
+    _textureHash: 6a7d6bfc3613f78291b68f1ce673488cae65aefe536db656c83c07b9d51c9e99
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 94bb0cc371d17ed4d934b003d3718222, type: 2}
+    _textureHash: c4f2d39de96be6d32cf96cd9fafe6e2e3277a95da4423119a9af7e554b7f2f7c
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 6aba1ef48d16357438237bae91a4e856, type: 2}
+    _textureHash: 73d5388aab3b71b30190bc4e096e5c8e3dd732a1e304ad97f592d79a11b0cbdd
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 276bec1c31d1b174da484fac665a54a0, type: 2}
+    _textureHash: db51380a8ecb05c62e41659aa4807ffbc61388b45f562ebbbd1003c869699e18
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 68e4d558f5fd4d44db8a32f626774e57, type: 2}
+    _textureHash: 610f1aefa30519bf01da899c998cbee00f0d66386c1dd3d27eebd823a6d04c9b
+  - _northWest: terrain:grass
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 84deddefe1807f0499a115fedc99bf1a, type: 2}
+    _textureHash: 2ef8eb299dbe46737d0c95c83b80346056fb939f6c57f3781f77d8ac8c92f262
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 4799761f31ecc22428945e10a6b05674, type: 2}
+    _textureHash: 6b543edc07cc56f68e2fa55aadd9fd8d4fe2a8ec355f0e380d1e59eac1a8b105
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 8f43f76979471d34bb1257f459ce1a57, type: 2}
+    _textureHash: f880708c337f43a20425b6057e7581b31b1cad771fb384defb0e0fa1c4802159
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 090575d6bb93e244381a9f4fce86979f, type: 2}
+    _textureHash: d99d53f033642f41957c96fbec48a7215467a3f8c8766a86187177f1b7fca2e8
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: d20d2297c9185784e81c95c0a613faba, type: 2}
+    _textureHash: dec7e3b792e86905a8f38c74a9d4cd9457061d6909ca92de40d910531e0c94c9
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: cb7d6a571489d25478a4994d415b7557, type: 2}
+    _textureHash: e445f270822977fb4a6a5bad0156aca831064b3d96b9099b04c5865b6b174a5e
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 0b6bf2cea96858a4f9543026e2e5d5a4, type: 2}
+    _textureHash: d5ff115134e48753efc48944551797e98757bec5afbea7d5abbfaa4a978f1019
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 7dd5a0ef70caaa34ba62932e1aaccacd, type: 2}
+    _textureHash: b80732bb0e18d3ecbb3cb6a0c5f717b24478151580be3d6ebd4ecc9335760114
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 4f7b231be0a113b40a3d1ade9e0a2928, type: 2}
+    _textureHash: 2ebd0368259ff860e12759769c89fb5853b71e4770a0454c1c4acf7a4b24c2fe
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 4858c4820dacc7c45983806aea9fd68c, type: 2}
+    _textureHash: 81971f9d11552e784feeb1e4e199a63a51da0511b4f8caa6f571f2db90e6179a
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 720195da2bea39d418b4dcfcf55e782e, type: 2}
+    _textureHash: 2a90e05b1672ce7ec667f12c8edde7c3c80294983c9a2d6be36c73b52f272821
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 5fff60a26843d814fb0779eb28bbb473, type: 2}
+    _textureHash: 950ed961cf6c82bf779ac415d1979ffe5cc4486cb4163eea30fd723fcd9ae323
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 366cbbee91d9d034b875b8ecae1bc0b8, type: 2}
+    _textureHash: 93573aa1eca845a1cae64c5874ca12e0b2ffeae491f9f9aadd01a1320162364c
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 875f4da3b4d32204eaa325159a7b65dd, type: 2}
+    _textureHash: cccffc647d9d4a22717bb534811d58d40b0fbf2a77b7ab31098c72763eff5a29
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 59f175d256527c64681f7973802524da, type: 2}
+    _textureHash: 581e7f47ff54d3d7d065f488c4c9630841f86d387fb88e8fcb5c228a0aa8f252
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 60aa64edd58c77f44ae44358638036be, type: 2}
+    _textureHash: 832b29fd16b7694953fee73ddb788a1248967307b8c36692257fe26174d1009c
+  - _northWest: terrain:road
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: e2f8bd7c581de914db990fb6c473bd13, type: 2}
+    _textureHash: d9bd9fb42fc9a1cb202bd2da10ba298957096028737c367967fe949f1e7832b8
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: b5a39a006e74c354bb906fcf8887d49e, type: 2}
+    _textureHash: 692a19cf510ef2e3843d5c91e7da0c1d341e99bb9a39425303ae864002b6fde4
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 93b75ba796a3c7646b70bef477903afc, type: 2}
+    _textureHash: ec59aa4c8e97e35f67d6ba0643767e3a4d9c8e6729066583200c66917e7001d8
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: f9d198d1a6607ef4b92a489142200628, type: 2}
+    _textureHash: 1c60447dfa0154254399806de056280a7775f4f2a7ae72a836cea05479500194
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 204944194a1d26545bdd7ca835275e7c, type: 2}
+    _textureHash: cb969e1d6eb31f388252761580ab50f286e03c8f870def9e297de698f35f28fe
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c9e6c02c94fef7a4cb1c18a3eae76fc4, type: 2}
+    _textureHash: 6e2b8e38a7da618fd3393e9db1a2a10cfabede20a7a175db1223131ae9d441b9
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 6c8a13ba2e4423442ac32e85894beb49, type: 2}
+    _textureHash: 57e6ec3d227185b3ad2b2aa82180d05fde932f7fb77089bb6dae45a56ab1d197
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 831682cfc7c6e794288712b0f1729c4a, type: 2}
+    _textureHash: 09296f322ce31f3751063799de09b39986de224406d9686095b854c92e2b7d93
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 3a6fafad1c7a77741a33b41ed6ebeb55, type: 2}
+    _textureHash: 85b7a3af00fcb3079fb694bc14c490f9271b02fb6df1b31885c5bee3c4d08801
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 820bd262ef2ce4f42a546a2d0b6ccb41, type: 2}
+    _textureHash: e1e7a60facfa31fe172d7c4412f9381eb855bad179da1b2e48b1c594ed332925
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 0b9d00bbebe402c4cae62681f32ddc96, type: 2}
+    _textureHash: 767b79a36309012199b4c82a7d4baa085817c0af414a422a7448d29d8b058d3b
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 78751f9daa8cc974b816f78f279be70e, type: 2}
+    _textureHash: 7502c12239e31b1781a617db21acce63de500dcf8412a38962fd6c74b35c994e
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 18fbd92c906c8904e9242741d863597b, type: 2}
+    _textureHash: 60a10a9489062f485c4e57c79454d72c5e31966789f92f6c1708d6244df4111d
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c44ed83325c9bcc4595d7b1afcd3d234, type: 2}
+    _textureHash: e706bfa5aa6e386bb820e5c4808500fb9afd7e0035c8ea8a4d45856a80c1573b
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 9f52c053df32312418ae97d0474d9c60, type: 2}
+    _textureHash: bd7cf9acca96611b4a42ef83831db1f3d1503932655609693b9e420a9faf7bb4
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: ce41d5b27fe4fbf4bad720fb2d71c906, type: 2}
+    _textureHash: a62f6d3cbad40f47faa2ffc6a9d6f0d1f90844648df2f839c3409e9c4058a4e9
+  - _northWest: terrain:road
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: ed256f548f3536444a8d43ff1fef30ce, type: 2}
+    _textureHash: da0d423c8744be40e6fc4028518ddcd5913f7349089755e6b2bec097aea024bc
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: e1438af5ae7d5794b8255071e92161e5, type: 2}
+    _textureHash: fc3d7b3c50d948f13c0dcede956e11da2f46173c61338c6d66735a6f1e43ae9a
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 3e7199c0395c5cb43a3dd50b6df4bfcc, type: 2}
+    _textureHash: b8dd059f8c935b48b813e2aab73b226029231a2b8b9a0a8ed9aaf733fbca31e6
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 7ca6ad0cff903df4ca9e1a9f045f3381, type: 2}
+    _textureHash: 8ae3389e2144b436d6d05aa053bb82cfc36d0fe224b2ec443b2558b8887b53b0
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 2ed392487985c8e49b2297f9941aef8d, type: 2}
+    _textureHash: 57fc7bdb4ee18df78d131c49a1d346fc29fa361320b55f7dada4c6a173d5b54c
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: fba4d452966ca8843abbf99bbd8c8f11, type: 2}
+    _textureHash: 472e276c0c9d5a5becd7d50109e3a06341496c5ab72e3926fb1a73f6ca65b5d6
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: b5f5e49d17e36ff499011fe202c4041e, type: 2}
+    _textureHash: 98e1060aa2de2b15830ed9836c21e289cbf0affe35e5700516d12c58ceca0922
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 4c13f6b90022cb4439872c67520bae3f, type: 2}
+    _textureHash: cdbcab2671a2ede48483b191d827967e94f3de212ef199c9ce09e6282166f097
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 3b06ca736b7265341a26f4780d239dd1, type: 2}
+    _textureHash: 31cfc10114214d032377695cf40b219c139faaede3fb2a3a36b2bbebdacfa72c
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 0e5eb1c48b376f84b85f8803b84a8387, type: 2}
+    _textureHash: 305913262af1cb0e5c4f4d7243a9aa2204be766cf49239d874fd6ff886c4bb8d
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 9bdde05bba90c524eabeee5dc8a672d2, type: 2}
+    _textureHash: 31120d482fdc46daf0b2c074eb3ada6e62f2b7157944f73c5dfaa512939ba999
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: c7068827e33180242a9410ad5c44a561, type: 2}
+    _textureHash: c84bfd2d55ed26dff627470382b486f2a3f8cb748b1d151c09016589675a6ddb
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant: road_00
+    _tile: {fileID: 11400000, guid: 54090a18462d43641b68e1754307e775, type: 2}
+    _textureHash: aa7824a41e6c0e49b88bb4c83b99994a2eeee3459e11fa91ac4a3640e6b4c47b
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant: road_01
+    _tile: {fileID: 11400000, guid: 46d6d69adabfcca49b711fb1bca41030, type: 2}
+    _textureHash: c015eaac130acd5b5ee3c03380b8065d38a5e262c90732a98ff5c4c47e3905ea
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: ad46466bf219c36429fb5a99bb4f0a7f, type: 2}
+    _textureHash: 2797d444ec234eb0d09fc25595492e51acf5dc7e6fc7e03329b41cc203125c94
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: e16bf874a094cf6479ba11e2870af0e2, type: 2}
+    _textureHash: 8703c363f509c35def728e96e475d6f0c9a09adcdad04e4b157ffd2a6198caaf
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 1eb9321092d7f2b4a83fd0eaee298f06, type: 2}
+    _textureHash: 9a1d48432f3bb2727679a09c783a63180620d11343870923b2c0d90f31172ff7
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 31eb55def907f42449989b42c9278c67, type: 2}
+    _textureHash: cc2ac8dcdf688c6f243748d01300daadd6d85d220151e873a2c275efbdf48587
+  - _northWest: terrain:road
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 51b89f11178916746949ece389f59c0c, type: 2}
+    _textureHash: 4be3fa10f5c09f8390d30d452b68d7a1440a606b90480612a07c62458d975884
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 58ceebe0363f04c4ba3ed2a6d3f57e03, type: 2}
+    _textureHash: 3d6a08155fe82e553545baac991e9fe1b86f683b25e88d5dd6ddcbd173f8ff89
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: ce846003d223df94c8df2aa5dbd1ed9b, type: 2}
+    _textureHash: 4a17f7db993d8c07e6db42475275b32de5bc816cff4f66db967aece599c7f098
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: a2c0c64b93a2aac46a46eda1c3df4e84, type: 2}
+    _textureHash: e2747c3e6a6433266a69d2a01ca18c4560e936e0a7bc741b068ffd3578c16a7d
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: b7f6b0a4bc2a0df4998ffbef978980bb, type: 2}
+    _textureHash: 7bfec6b1747897bb1ee772684db50d018ea2ae2c1d30f6c6285ea337491b1045
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 150c81b7a0c16d040991b242734c391a, type: 2}
+    _textureHash: 96b72b88f1492344d78615644bf3da989b20922518d8c62796a7f9e93dbec5d1
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: bb0aca9ccef1f8e4ca426edaeb02aba3, type: 2}
+    _textureHash: 5862b0591bfbcf945432828da7794afb1edb9d9408888c3c259bca3ea4848d3c
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 32cb164e3d4b05a48952d8c1fcf3f95f, type: 2}
+    _textureHash: bba022bbca96b3e517b3382ebad5476283a3c237c26ee808ec1ede4f03c59643
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 3917adff6297f1e4ca3983482fa90b5c, type: 2}
+    _textureHash: cd60f9efe15bb08763539ca43cc40afeb665b12909d1570ad75e7260f112d178
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: d26586a8fac6a824abdcd51751d88637, type: 2}
+    _textureHash: f2fa5d552a694974ec40fa40a070e8f19188c8c5d4ce7b6903f2315995343439
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: f07e0389a68635547964901202de0cd1, type: 2}
+    _textureHash: af241ed4f64f0daac5e8d1a2c4cf07bbb206871c5aaae7114f9c2433bff729c4
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: f15ff510a72aa20429f33fc0528b7d5e, type: 2}
+    _textureHash: 0da348e436429341345208a6370338d6d588a55a88634b17ff235260ff90d604
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 87f25886e0451c94bbf959f0db876265, type: 2}
+    _textureHash: 50eaa83f1091205ec80c5e454fc0f1825702f24406d255ef002a15d2569e8004
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: da63d8bbc851c7744802c26156113f67, type: 2}
+    _textureHash: 098fc047bf0f1a0287daf5270be016e5c9c6fbe891cd19dcf7f3cf0304763b51
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 794593c725e2b4645a1d59125c686c4d, type: 2}
+    _textureHash: 3d812348cabe2c686621f07d2292049c01b650cddb5737c56b1078f2fa8e6d39
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 84136fa0574b2364fb767dd793c1e035, type: 2}
+    _textureHash: 833a15f381d853e7a4c5bc5d56eaceee2d9ebf0214420f05d877daefe27244bc
+  - _northWest: terrain:road
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 4d9da31313fdf704399d8893118beaf3, type: 2}
+    _textureHash: 1c26be0e62868d8bb9359900167ef042562dc49495e8d0aa695a77ac092dce8a
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: ae6cc1acbdc94da4f94bbe3deadd9c4b, type: 2}
+    _textureHash: 0588a97dda42eac0c132906f5f6381192a49c7a4bc9d97503ed42c89c4abf749
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 119471707e067d140b0fa0d25f35c71e, type: 2}
+    _textureHash: b2d32d8749397dea67f6daf768119016fed191d64654f2ab7a50da02d9505cb3
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 04fe2cd4e09de604e816041b0271b110, type: 2}
+    _textureHash: 925fe0765362a9661a516680f3c6dfabd37f452b0bf3318cc4bcd78d19bb3ecc
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: f11f892a552ffa54e9d9ab1afb827f75, type: 2}
+    _textureHash: 27b829648f5664f273e6482811bb4a88eea2eff56cd9d77d9287a200e2790b4d
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 23af1c34f655f2149831bfb68eb6f83a, type: 2}
+    _textureHash: ba0d2204e87c389b872f6bfed10190c480995f02364f32b8723d2df3bb2a6fc5
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 3b70c1a8b71da4943b97265994548de6, type: 2}
+    _textureHash: 44993ed1d18d359fd355cbcd50da982954a4de63ba81059d5100fbac902090b9
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: b1804fb7fca42e549b068590bae5c833, type: 2}
+    _textureHash: 6e87a7b967fb31dc2620b402387a75e7f7e61ccffd18b3354cd603c8c0f44579
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 729c44ee7054ce4459cec94464735501, type: 2}
+    _textureHash: 583e9e474b8965f1a1fa8a344bbd8ff4207c63ecdc916ffd3363d7caf7df5279
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: c4923bc8bc7a55a4b9f4b75fc8a96d18, type: 2}
+    _textureHash: 4b485abb3206f2dacf4ed32b3ffe5d3b3ae40b8e3c8964ec01ae6ff16c758777
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 49dbc00c378d921479a931c4e2e826c3, type: 2}
+    _textureHash: bc2805f8ae1e627955214dd49cda9f5df1897f95d084b006067f2c72b3f1183c
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 1904bdf4a003ab24997daecd5cd1654c, type: 2}
+    _textureHash: 3bd1e80cf19a85fcdd74d9e33121e5ae91e207decc476a0ed25a115288dafb14
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: e44e50d3b81b8a5458b20c2ba3a0b692, type: 2}
+    _textureHash: 7f1b76524d3acee7f5e255f17fcba2b3fea71e0db287c308fb86de2adba8e150
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 279272d5dd21f2345b1c04a30b68fdb6, type: 2}
+    _textureHash: c4b86d4a1ca719b7f3aae219110e7af165803412b6d27241a5fee5f95ddce220
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 33ec123e9ec95364d8ce01ccd06a6c8a, type: 2}
+    _textureHash: 9820a4f562fea72662adb971b37d0672005340f9a8a074c668d74e2cd2913292
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: b23e9b57f461f43429ff5ea2b1801415, type: 2}
+    _textureHash: d18dbb078f702078be7662db87081af2358d88f9711a900181a405258aea07e6
+  - _northWest: terrain:water
+    _northEast: terrain:dirt
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 5c9e8df0294dad645b9047b3a273c268, type: 2}
+    _textureHash: f51e6f76ff923438bde90fc2fef54865b7b074e3cbc6226bcd38f7df5057ffd7
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 464798921968ce24dae725e3b3de7b56, type: 2}
+    _textureHash: 94a293073712c06683d4002f93ecfdf0faa5d0211eea1b20f4c7679481adc058
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 4fdab25253bba3b42964b87452594524, type: 2}
+    _textureHash: d17ae966196c5c7b6c3dd727ecbf6c6b66d6abb0e0f9f9d659e703fe9910a74f
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: cc016d082fc2f7240a6452d09b57011b, type: 2}
+    _textureHash: c9e95a288b4b68bc329d6491c9ada3ce83786f6098d7c1260a9ce905f3efbda6
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 15aae5567ed0de447b63349400699046, type: 2}
+    _textureHash: 6f0523b4c150977fbccc32f25b733d20e4a07c507796b4e0c532dc840a5052ee
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: a63c39361908c5a40b5940f07fc871bf, type: 2}
+    _textureHash: 75b55b7bfbe51b31e429167cdca0f62585dee228eca346605bdffc03f096f331
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 295d736079e2843408cfee93ff4fa731, type: 2}
+    _textureHash: b19b132f921e6f27ef0631aeef5f1adc3fd5df617d63492a15f0288754f2e496
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 47808d95a8194614b9571d8187125b71, type: 2}
+    _textureHash: 108875790e792eaf36aff46195f1c2beccab1b04abba88f04c0fa19379159481
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: d485ba4bdb7a54b409c039d24d4f9732, type: 2}
+    _textureHash: 544e5e17cd29ea898a2775c9382c71893dcf99600079d661beb9c09a6f8bce06
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: e1ee24f9eb6fa264180e2eec90c930ff, type: 2}
+    _textureHash: 55dac1f9a700c1ed1d5825aa4899cc5b6d303c69a5a84042de83916f5bba6724
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 56bf09a13f23f954fbe6dd29174fe994, type: 2}
+    _textureHash: f45ea3c7e3255bdfb92b1dd4bfd81cda3f67b44affc040d9736894b580e95633
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: dc57376fbbc727c41bf38761f323b1c0, type: 2}
+    _textureHash: 739501b9baa72422d4c40b57c865813d7f24b6cdcdc5a9a7e4ed4f00e589bdea
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 3dc9098f8c9f18b4a84586505457b1c8, type: 2}
+    _textureHash: 7a4c6b851fcde40554cd511e9e6a841d273b524324be1b41bde29800ac42b2fa
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 9344b02b4f410e049b01b13c750b8565, type: 2}
+    _textureHash: 87875ecade5195b66fbc99e5160bf03464c79d404fd8004340b09ae746eb0037
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 40a77359368a4354997af6098c230f7d, type: 2}
+    _textureHash: 40f08666d4daca253000c29b017dcc75e11d1170e7d14ed48adb1aef6eecfce2
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 0d462ad739b855d40a857ef8a2b0084c, type: 2}
+    _textureHash: 6e9953157776cd78e20e7cb79632a053848d0a540d0e877c3acd5bce2597b83d
+  - _northWest: terrain:water
+    _northEast: terrain:grass
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 734b705d650d20d46b5492e339184223, type: 2}
+    _textureHash: 3efa95e161eda500c1cab21f37336408c5040d199573f33e22cade6f9a98ec5b
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 074af0d921696ed4daf9b0180997c57c, type: 2}
+    _textureHash: d64ddaf32dfbeaf3c6f7a108c63a161c8bcd4a7c5f81d5190541dda82b5bf5e7
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 6b0d492ad50c4a747b4f904c774fa9fe, type: 2}
+    _textureHash: dececea4c2e032bd949e5bcc48d66bbb2bae7032b74d04c69a662e2e3c4b11a4
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 119ed56e35af2e848a9a45f9a5f0f601, type: 2}
+    _textureHash: 2294d3a63d0e141c40d17922032711d502b23fc98993060ee39fedebcf5d37e4
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: bfeb15f21d236174fa95b5f50ffef04c, type: 2}
+    _textureHash: b9452cb2e2f1281e49c4a0c146232601283b41b5fca4615f0ef97e2cf6e6eca7
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 3da8d2ac14097864e8558d365b160b25, type: 2}
+    _textureHash: 2317cccfac5c62f721828e73d47fd00bb0a7dacc2e330daa8b1ea1ccacfaadc7
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: da06037c3a146af4384679a3e571ab23, type: 2}
+    _textureHash: 58b79aac28b03089c8aa041b47c0e30a2c3a5f146abe55cf58850ccb9d134e29
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 5fc10d51cafdd3b4db0110c3acb7f75a, type: 2}
+    _textureHash: f3ef74113a912cc48a75d5c826434c59ab06b7b842c8544d979a68feaa7c449c
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 6634a4152b4ea5a4aaa59b01206f5995, type: 2}
+    _textureHash: 8232b4c376ed3d41177bc48d016adf75bf3a37a77d6d200b963e4b7b2b84afc6
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: a974b13fb3b6ebd408e07eeb278d6de7, type: 2}
+    _textureHash: a8d3ae668769dc1cd32fa64aecc55d7ab396cc67965e1d0492a203b7788e24dd
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 2dd98a8f1339b754dbe97a576ead9a1a, type: 2}
+    _textureHash: 5d5cdaf7b04757159345c49f0a1db2b17427c7e3a59ca5e66ececda4eaf778cf
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 8e78075131ebcad45b051d0dde892049, type: 2}
+    _textureHash: 226e1cb436684144ee81e7fc38c46fa0dda14974ff992f311e7b13f909f16b67
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: d833847322221e647acfa70a9542e682, type: 2}
+    _textureHash: bb6e39d2f49ed403d9106f33f3030be6f8cb85626cc1dd3fadc55b8f2b618dd7
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: b4aceb46c7d36dc48bf25d6581708a62, type: 2}
+    _textureHash: 4b29c29e38ef6f2ac292ef0816cbd43c76237cba73fd6e21d9d24526c54bd073
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 5e3a0fd7201f3ac44b9ada9c32eb2abd, type: 2}
+    _textureHash: d1dfb4e559db0e87f528cbe57ddaae83a0ca2a6b0c61f6ec26548ad32a7f76ee
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: ee15645e993e35948bf4f685613e7ccf, type: 2}
+    _textureHash: be83041169e78b104f6b710059f5ff6e53d0c7528a65ba02ecac210378de76d6
+  - _northWest: terrain:water
+    _northEast: terrain:road
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 6ca099e9dd88af149874e9c97567c9d2, type: 2}
+    _textureHash: 84ac9413c80aa4e01b379e8abf193008337a5f4119e68dd7394032b18a321bcb
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 7cc95bc9e4e57f0488d6d19d2e3eef5a, type: 2}
+    _textureHash: b4a95588925f88b0454bc2927ffb661c1cbad4a2e918e9b5f099de6e07f9d58b
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 2fbf53a57b8a49f419a282505765de16, type: 2}
+    _textureHash: ee3d25605294d33f0dc7f456311454b1dec66238e0b6beccdbf61a9d1e189c96
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: c3457d05ae105184d92320d541d78fad, type: 2}
+    _textureHash: 460907caf665ef677d8e78fc128e0ca06b43e3302c46a1bc9c6705c27d3d3e0b
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:dirt
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 0187aecf252b3a440bccc9336a791e31, type: 2}
+    _textureHash: 1732a0690e86053fc0f6b6697ae5684c268fcf6b9d08b092963b15da0d96558a
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 44da0d968e9cab94fa5f0cb5ec894d71, type: 2}
+    _textureHash: 46577219cc7ccce631e511b9260e5013bb0ee56ddb03ee0573490eef833f3556
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 8ad71fa59f825f7448018e82385ae50d, type: 2}
+    _textureHash: 5e7c05191c20e9fb00b20795e7b4ff4f13e4a1011957d34d2a0804b473f1d512
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 4e491d860c67b464ebb976cd287ec4e2, type: 2}
+    _textureHash: 32e02070e3176dffe5de72ae7dd1fa8e2e00ac116e4226cd115b883e7af29e8f
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:grass
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 95f28ae76d4c25042a6bd945b5e0482e, type: 2}
+    _textureHash: dadd8b0a448fd8ac4dd8c95b498d4963c2b91b4f459707a6e19c31743fd4a9a3
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 74f33bc48fdbee144bcb328b7d053116, type: 2}
+    _textureHash: 2a61812bbfd7fad5db70e0191f9beb2d8a251cc162da1a9e88c2c38c7862d2f5
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 98ee292b767a06142b4bd3db78dd548e, type: 2}
+    _textureHash: 951442689c38eac5e7fbb2742a299e1ef6909ad664b0a25d68cff995d2034288
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: 21cbe65e7247517498e25e1b6c193d8e, type: 2}
+    _textureHash: 12691e450a87e3bf1e2cd53a814c1565634334972cd2c5bbb1c48c29c601db05
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:road
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 5bbb91a1fe4456e4ea4b18ea2426b9a6, type: 2}
+    _textureHash: ead69efc90291cbf68b83bc371e79586a000a28f4ad16839cd2e72f587e6ed31
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 85dbf1a3f78ce1b4db4c5c8107df2c7e, type: 2}
+    _textureHash: 1af8ae4f7afd22544f2d1f65043fd1c18678de4450bc3d88d04c1949db596155
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:grass
+    _variant:
+    _tile: {fileID: 11400000, guid: 08bca3e7fc5f69749a08adf24bb19bcf, type: 2}
+    _textureHash: 2e21c9f49ace047ca370386581f31c4d5e67a56f60fba8e56d711a8d84827a3f
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:road
+    _variant:
+    _tile: {fileID: 11400000, guid: f57de54c0f399404b861dc6d1344577d, type: 2}
+    _textureHash: 992a9ab5febb13aa98ab09672286023f76315cf5af8f651e4bff532658299491
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant:
+    _tile: {fileID: 11400000, guid: 640931f0a0989f5439559b50dcbcde5a, type: 2}
+    _textureHash: 6ebbec9b64cd35a171470ab7d36b432bdc6c6740eedfe0c59a1ee777aaff63c1
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant: water_00
+    _tile: {fileID: 11400000, guid: 1929156948dcc9443aa385ce50b1d02c, type: 2}
+    _textureHash: d98d4b36240a058bbe35d0c0be3549df4d9ccbb4baa4d0ee7ef3eb4242e46b91
+  - _northWest: terrain:water
+    _northEast: terrain:water
+    _southEast: terrain:water
+    _southWest: terrain:water
+    _variant: water_01
+    _tile: {fileID: 11400000, guid: b7522e09998bb9041b816ea15c9e801c, type: 2}
+    _textureHash: 93da570ef7b1bcff6c3f484cc107c624cd7f15c8aaca723ba6c1f4fb9227648a

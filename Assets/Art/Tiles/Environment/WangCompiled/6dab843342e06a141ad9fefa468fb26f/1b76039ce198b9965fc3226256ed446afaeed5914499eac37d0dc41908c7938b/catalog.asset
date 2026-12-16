@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ba9b836ee6159d4c8c1bd2c5e27d46d, type: 3}
+  m_Name: catalog
+  m_EditorClassIdentifier: DarkFlare.Runtime::DarkFlare.TerrainTileCatalog
+  _terrainSetId: terrain_set:pilot_set
+  _ruleHash: e9d0a6812b357e8eb258683d2f802540228ac13ed3564ecd288f863002237706
+  _revision: 1b76039ce198b9965fc3226256ed446afaeed5914499eac37d0dc41908c7938b
+  _entries:
+  - _northWest: terrain:pilot_dirt
+    _northEast: terrain:pilot_dirt
+    _southEast: terrain:pilot_dirt
+    _southWest: terrain:pilot_dirt
+    _variant:
+    _tile: {fileID: 11400000, guid: 4a724b70eac6a6d40bb4e551c87e6ced, type: 2}
+    _textureHash: 2296132b5013f23246062009085138330c356e5405b37df2b5231bede951a0e7

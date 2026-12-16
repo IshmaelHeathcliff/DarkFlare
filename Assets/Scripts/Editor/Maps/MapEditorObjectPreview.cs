@@ -53,7 +53,7 @@ namespace DarkFlare.Editor
                 {
                     cancellation.ThrowIfCancellationRequested();
                     return UniTask.FromResult(new MapPresentationPrefabLease(AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(reference.AssetGUID))));
-                }, token);
+                }, token, PreviewStreet);
                 token.ThrowIfCancellationRequested();
                 if (this == null || generation != _objectGeneration || _stage == null || StageUtility.GetCurrentStage() != _stage) { return; }
                 candidate.MoveToScene(_stage.scene); candidate.Root.hideFlags = HideFlags.HideAndDontSave;
@@ -72,7 +72,8 @@ namespace DarkFlare.Editor
         {
             MapDocument map = _session.Current.CreateEditableCopy();
             map.Objects = Array.Empty<MapObjectRecord>(); map.Regions = Array.Empty<MapRegionRecord>();
-            map.Entries = Array.Empty<MapEntryRecord>(); map.BossSpawns = Array.Empty<MapBossSpawnRecord>(); map.Revision = 0;
+            if (PreviewStreet == null) { map.Entries = Array.Empty<MapEntryRecord>(); }
+            map.BossSpawns = Array.Empty<MapBossSpawnRecord>(); map.Revision = 0;
             string setPath = AssetDatabase.GetAssetPath(_set);
             string materialsPath = AssetDatabase.GetAssetPath(_materials);
             return MapDocumentJson.Write(map) + "|" + (string.IsNullOrEmpty(setPath) ? "" : AssetDatabase.GetAssetDependencyHash(setPath).ToString())

@@ -1,5 +1,9 @@
 # 视觉资产清单
 
+## 0.7.3-alpha.2 地表
+
+[四类地表](maps/terrain-materials.md)各有两张 1254×1254 独立源图。原位替换后重新编译 256 个基础地块和 8 个变体。资源发布沿用 `maps/terrain/basic`。见[首件、拼缝与实景](plan/archive/0.7.3/acceptance/terrain/README.md)。
+
 ## 0.7.3-alpha.1 城镇试样
 
 `Assets/Art/Sprites/Environment/Isometric/` 的四向石板、柱和通用墙拱见[拼装记录](plan/alpha-0.7.3/modules/README.md)。[实景与导入检查](plan/archive/0.7.3/acceptance/town/README.md)记录新图的尺寸、轴心及可见范围。两图均以 Sprite Single、Point、Clamp、无压缩、关闭 Mipmap 导入。

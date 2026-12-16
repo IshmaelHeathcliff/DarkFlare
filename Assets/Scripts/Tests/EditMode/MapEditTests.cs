@@ -289,6 +289,23 @@ namespace DarkFlare.Tests
             Assert.AreEqual(new Vector2Int(0, 0), MapEditorWindow.LogicalCell(map, new Vector2(-9.75f, -19.75f)));
             Assert.AreEqual(new Vector2Int(-1, 0), MapEditorWindow.LogicalCell(map, new Vector2(-10.001f, -19.75f)));
             Assert.AreEqual(new Vector2Int(4, 4), MapEditorWindow.LogicalCell(map, new Vector2(-8, -18)));
+            var projection = new IsometricProjection(2, 1);
+            for (int y = -1; y < map.Height; y++)
+            {
+                for (int x = -1; x < map.Width; x++)
+                {
+                    (double wx, double wy) = DualGridCoordinates.GetDisplayCenter(map, x, y);
+                    Vector2 display = projection.Matrix.MultiplyPoint3x4(new Vector3((float)wx, (float)wy));
+                    Assert.AreEqual(new Vector2Int(x, y), MapEditorWindow.BrushCell(map, display, projection, true));
+                    Assert.AreEqual(new Vector2Int(x + 1, y + 1), MapEditorWindow.BrushCell(map, display, projection, false));
+                    foreach (float offset in new[] { -0.001f, 0.001f })
+                    {
+                        var point = new Vector2((float)wx + offset, (float)wy - offset);
+                        Assert.AreEqual(MapEditorWindow.LogicalCell(map, point),
+                            MapEditorWindow.BrushCell(map, projection.Project(point), projection, false));
+                    }
+                }
+            }
         }
 
         [Test]
@@ -371,6 +388,44 @@ namespace DarkFlare.Tests
                 MapEditSessions.Close(path); AssetDatabase.DeleteAsset(root);
                 if (recovery != null && File.Exists(recovery)) { File.Delete(recovery); }
                 MapEditorDefinitionIndex.UpdateDependency();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TownStage_ProjectsDisplayTilesAndBrushToTheSameLogicalMap()
+        {
+            var definitions = MapEditorDefinitionIndex.Capture();
+            var source = AssetDatabase.LoadAssetAtPath<TerrainTextureSources>(MapFormalSamples.SourcePath);
+            var map = MapDocumentCompiler.Compile(MapDocumentImporter.ReadSource("Assets/Data/Maps/World/town.dfmap"), definitions);
+            var street = source.Presentation.StreetFor(map.MapId);
+            var rules = TerrainRuleSnapshot.Compile(source.TerrainSet, definitions);
+            var stage = MapEditingStage.Enter();
+            var preview = new MapTerrainPreviewSession();
+            try
+            {
+                yield return preview.RebuildAsync(() => (map, rules), () => source.Presentation.Tiles).ToCoroutine();
+                Assert.IsTrue(preview.IsValid, preview.Status);
+                var frame = preview.Current;
+                frame.MoveToScene(stage.scene, street, definitions);
+                for (int y = -1; y < map.Height; y++)
+                {
+                    for (int x = -1; x < map.Width; x++)
+                    {
+                        Vector2 center = frame.Tilemap.GetCellCenterWorld(new Vector3Int(x, y, 0));
+                        var expected = new Vector2Int(x, y);
+                        Assert.AreEqual(expected, MapEditorWindow.BrushCell(map, center, street.Projection, true));
+                        Assert.IsTrue(frame.TryInspect(center, out Vector2Int picked, out _, out _));
+                        Assert.AreEqual(expected, picked);
+                    }
+                }
+                frame.SetTerrainVisible(false);
+                Assert.IsTrue(frame.Tilemap.transform.root.GetComponentsInChildren<UnityEngine.Tilemaps.TilemapRenderer>()
+                    .All(renderer => !renderer.enabled));
+            }
+            finally
+            {
+                preview.Dispose();
+                StageUtility.GoBackToPreviousStage();
             }
         }
 

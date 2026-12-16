@@ -8,6 +8,21 @@ namespace DarkFlare
     {
         readonly float _halfWidth;
         readonly float _halfHeight;
+        public Matrix4x4 Matrix => new Matrix4x4(
+            new Vector4(_halfWidth, _halfHeight, 0, 0), new Vector4(-_halfWidth, _halfHeight, 0, 0),
+            new Vector4(0, 0, 1, 0), new Vector4(0, 0, 0, 1));
+
+        public void ProjectGrid(Transform grid)
+        {
+            // 父级缩放与子级旋转合成投影，保持地表原点的半格偏移。
+            var plane = new GameObject("Terrain projection").transform;
+            plane.SetParent(grid.parent, false);
+            grid.SetParent(plane, false);
+            Quaternion rotation = Quaternion.Euler(0, 0, 45);
+            grid.localPosition = rotation * grid.localPosition;
+            grid.localRotation = rotation;
+            plane.localScale = new Vector3(_halfWidth * Mathf.Sqrt(2f), _halfHeight * Mathf.Sqrt(2f), 1f);
+        }
 
         public IsometricProjection(float tileWidth, float tileHeight)
         {

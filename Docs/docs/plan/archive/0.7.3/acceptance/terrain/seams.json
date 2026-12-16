@@ -1,0 +1,18 @@
+{
+  "revision": "92fdb438d12bb937331cdee8dae02d525879ffbe4abb6c8f866a40c07c3aad1b",
+  "base": 256,
+  "variants": [
+    "dirt_00",
+    "dirt_01",
+    "grass_00",
+    "grass_01",
+    "road_00",
+    "road_01",
+    "water_00",
+    "water_01"
+  ],
+  "opaque": 264,
+  "checkedEdges": 1056,
+  "groups": 32,
+  "errors": 0
+}

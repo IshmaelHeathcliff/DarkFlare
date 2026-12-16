@@ -40,6 +40,49 @@ namespace DarkFlare
         public float CameraSize => _cameraSize;
         public float CameraLift => _cameraLift;
         public IsometricProjection Projection { get; } = new IsometricProjection(2f, 1f);
+        public Color TerrainTint => new Color(0.77f, 0.77f, 0.85f);
+
+        // 地图外的逻辑默认值为泥土。若边界内侧全是水，向外延续水面，避免出现一圈假岸。
+        public void ExtendWater(CompiledMapDocument map, Tilemap layer, TerrainTileCatalog catalog)
+        {
+            ContentId water = ContentId.Parse("terrain:water");
+            TileBase surface = catalog.GetTile(new TerrainWangKey(water, water, water, water), null);
+            float aspect = Mathf.Max(16f / 9f, (float)Screen.width / Mathf.Max(Screen.height, 1));
+            float reach = CameraSize * (1f + aspect * 0.5f) + Mathf.Abs(CameraLift);
+            int margin = Mathf.CeilToInt(reach / (float)map.CellSize) + 2;
+            // 现有显示格从 -1 到宽高减一，只填外围四条，不覆盖已解析的变体。
+            void Fill(int x, int y, int width, int height)
+            {
+                var tiles = new TileBase[width * height];
+                Array.Fill(tiles, surface);
+                layer.SetTilesBlock(new BoundsInt(x, y, 0, width, height, 1), tiles);
+            }
+            Fill(-margin, -margin, map.Width + margin * 2, margin - 1);
+            Fill(-margin, map.Height, map.Width + margin * 2, margin);
+            Fill(-margin, -1, margin - 1, map.Height + 1);
+            Fill(map.Width, -1, margin, map.Height + 1);
+            void Extend(int x, int y)
+            {
+                for (int j = Math.Max(0, y); j <= Math.Min(map.Height - 1, y + 1); j++)
+                {
+                    for (int i = Math.Max(0, x); i <= Math.Min(map.Width - 1, x + 1); i++)
+                    {
+                        if (map.GetTerrainId(i, j) != water) { return; }
+                    }
+                }
+                layer.SetTile(new Vector3Int(x, y, 0), surface);
+            }
+            for (int x = -1; x < map.Width; x++)
+            {
+                Extend(x, -1);
+                Extend(x, map.Height - 1);
+            }
+            for (int y = 0; y < map.Height - 1; y++)
+            {
+                Extend(-1, y);
+                Extend(map.Width - 1, y);
+            }
+        }
 
         public Landmark FindLandmark(string id)
         {
@@ -83,16 +126,17 @@ namespace DarkFlare
                     uint hash = unchecked((uint)(x * 73856093 ^ y * 19349663 ^ map.Seed));
                     hash ^= hash >> 16;
                     float edge = _radius - Vector2.Distance(point, center) + (hash % 31) / 40f;
-                    if (edge < 0 && map.GetTerrain(x, y) != "terrain:road")
+                    if (map.GetTerrain(x, y) == "terrain:road") { edge += 1.5f; }
+                    if (edge <= 0)
                     {
                         continue;
                     }
                     var cell = new Vector3Int(x, y, 0);
                     layer.SetTile(cell, _paving[hash % _paving.Length]);
-                    if (edge < 1f && map.GetTerrain(x, y) != "terrain:road")
+                    if (edge < 1.5f)
                     {
                         layer.SetTileFlags(cell, TileFlags.None);
-                        layer.SetColor(cell, new Color(1f, 1f, 1f, Mathf.Lerp(0.35f, 1f, edge)));
+                        layer.SetColor(cell, new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, edge / 1.5f)));
                     }
                 }
             }

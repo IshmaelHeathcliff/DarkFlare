@@ -8,7 +8,8 @@ namespace DarkFlare
     public static class TerrainTextureCompiler
     {
         public const int Size = 64;
-        public const string Revision = "area-srgb-integer-64-periodic-2-8-xy-v1";
+        public const string Revision = "area-srgb-integer-64-periodic-2-8-xy-bank-v2";
+        static readonly ContentId Water = ContentId.Parse("terrain:water");
 
         public static Color32[] Prepare(Color32[] source, int size, Color32[] baseline = null, CancellationToken token = default)
         {
@@ -91,9 +92,44 @@ namespace DarkFlare
             for (int y = 0; y < Size; y++)
             {
                 token.ThrowIfCancellationRequested();
-                for (int x = 0; x < Size; x++) { result[x + y * Size] = materials[partition.GetTerrain(x, y)][x + y * Size]; }
+                for (int x = 0; x < Size; x++)
+                {
+                    int index = x + y * Size;
+                    ContentId owner = partition.GetTerrain(x, y);
+                    Color32 color = materials[owner][index];
+                    result[index] = ShadeBoundary(partition, materials, owner, color, x, y);
+                }
             }
             return result;
+        }
+
+        // 只改变邻接带的颜色。共享边使用原始端点像素，四角归属仍由碰撞与显示共用。
+        static Color32 ShadeBoundary(TerrainPartitionRaster partition, IReadOnlyDictionary<ContentId, Color32[]> materials,
+            ContentId owner, Color32 color, int x, int y)
+        {
+            int rim = Math.Min(Math.Min(x, Size - 1 - x), Math.Min(y, Size - 1 - y));
+            if (rim == 0 || partition.Key.GetMask(owner) == 15) { return color; }
+            int width = 4 + ((color.r + color.g + color.b) % 3);
+            for (int d = 1; d <= width; d++)
+            {
+                ContentId next = partition.GetTerrain(Math.Max(0, x - d), y);
+                if (next == owner) { next = partition.GetTerrain(Math.Min(Size - 1, x + d), y); }
+                if (next == owner) { next = partition.GetTerrain(x, Math.Max(0, y - d)); }
+                if (next == owner) { next = partition.GetTerrain(x, Math.Min(Size - 1, y + d)); }
+                if (next == owner) { continue; }
+
+                int strength = width + 1 - d;
+                if (owner == Water)
+                {
+                    return Blend(color, new Color32(86, 126, 139, 255), strength, width * 2);
+                }
+                if (next == Water)
+                {
+                    return Blend(color, new Color32(20, 15, 18, 255), strength, width * 2);
+                }
+                return Blend(color, materials[next][x + y * Size], strength, width * 3);
+            }
+            return color;
         }
 
         static void Validate(Color32[] pixels, int size)

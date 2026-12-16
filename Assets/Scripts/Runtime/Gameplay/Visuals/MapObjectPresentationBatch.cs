@@ -50,8 +50,9 @@ namespace DarkFlare
         }
 
         public static UniTask<MapObjectPresentationBatch> PrepareAsync(CompiledMapDocument map, MapObjectPresentationCatalog catalog,
-            Func<AssetReferenceGameObject, CancellationToken, UniTask<MapPresentationPrefabLease>> loader, CancellationToken token)
-        { return PrepareCoreAsync(map, catalog, loader, null, token); }
+            Func<AssetReferenceGameObject, CancellationToken, UniTask<MapPresentationPrefabLease>> loader, CancellationToken token,
+            StoneStreetPresentation street = null)
+        { return PrepareCoreAsync(map, catalog, loader, null, token, street); }
 
         static async UniTask<MapObjectPresentationBatch> PrepareCoreAsync(CompiledMapDocument map, MapObjectPresentationCatalog catalog,
             Func<AssetReferenceGameObject, CancellationToken, UniTask<MapPresentationPrefabLease>> loader, AssetOwnerScope owner, CancellationToken token,

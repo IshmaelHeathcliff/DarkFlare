@@ -99,16 +99,7 @@ namespace DarkFlare
             grid.transform.SetParent(Root.transform, false);
             grid.transform.position = new Vector3((float)(Map.OriginX + Map.CellSize / 2), (float)(Map.OriginY + Map.CellSize / 2), 0);
             grid.transform.localScale = new Vector3((float)Map.CellSize, (float)Map.CellSize, 1);
-            if (Street != null)
-            {
-                // 旧四角纹理沿逻辑轴铺设，先旋转 45 度，再将竖轴压至一半。
-                var plane = new GameObject("Terrain projection").transform;
-                plane.SetParent(Root.transform, false);
-                grid.transform.SetParent(plane, false);
-                grid.transform.localPosition = Quaternion.Euler(0, 0, 45) * grid.transform.localPosition;
-                grid.transform.localRotation = Quaternion.Euler(0, 0, 45);
-                plane.localScale = new Vector3(Mathf.Sqrt(2f), Mathf.Sqrt(0.5f), 1f);
-            }
+            Street?.Projection.ProjectGrid(grid.transform);
             var tiles = new GameObject("Terrain", typeof(Tilemap), typeof(TilemapRenderer));
             tiles.transform.SetParent(grid.transform, false);
             Tilemap tilemap = tiles.GetComponent<Tilemap>();
@@ -119,19 +110,7 @@ namespace DarkFlare
             if (shader == null) { throw new InvalidOperationException("缺少地表 Shader"); }
             _material = new Material(shader);
             renderer.sharedMaterial = _material;
-            if (Street != null)
-            {
-                tilemap.color = new Color(0.46f, 0.43f, 0.53f);
-                ContentId water = ContentId.Parse("terrain:water");
-                TileBase border = catalog.GetTile(new TerrainWangKey(water, water, water, water), null);
-                float aspect = Mathf.Max(16f / 9f, (float)Screen.width / Mathf.Max(Screen.height, 1));
-                float reach = Street.CameraSize * (1f + aspect * 0.5f) + Mathf.Abs(Street.CameraLift);
-                int margin = Mathf.CeilToInt(reach / (float)Map.CellSize) + 2;
-                var bounds = new BoundsInt(-margin, -margin, 0, Map.Width + margin * 2, Map.Height + margin * 2, 1);
-                var waterTiles = new TileBase[bounds.size.x * bounds.size.y];
-                Array.Fill(waterTiles, border);
-                tilemap.SetTilesBlock(bounds, waterTiles);
-            }
+            if (Street != null) { tilemap.color = Street.TerrainTint; }
             var positions = new List<Vector3Int>(1024);
             var batch = new List<TileBase>(1024);
             for (int i = 0; i < resolution.CellCount; i++)
@@ -146,6 +125,7 @@ namespace DarkFlare
                     await UniTask.Yield(PlayerLoopTiming.Update, token);
                 }
             }
+            Street?.ExtendWater(Map, tilemap, catalog);
             tilemap.CompressBounds();
         }
 

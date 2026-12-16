@@ -91,6 +91,27 @@ namespace DarkFlare.Tests
         }
 
         [Test]
+        public void Shore_ShadesOnlyTheContactBandAndPreservesTheSharedEdge()
+        {
+            ContentId water = ContentId.Parse("terrain:water");
+            ContentId dirt = ContentId.Parse("terrain:dirt");
+            var wet = new Color32(10, 30, 50, 255);
+            var dry = new Color32(70, 60, 50, 255);
+            var materials = new Dictionary<ContentId, Color32[]>
+            {
+                [water] = Enumerable.Repeat(wet, 64 * 64).ToArray(),
+                [dirt] = Enumerable.Repeat(dry, 64 * 64).ToArray()
+            };
+            Color32[] tiles = TerrainTextureCompiler.Compose(new TerrainWangKey(water, dirt, dirt, water), materials);
+            Assert.AreEqual(wet, tiles[31]);
+            Assert.AreEqual(dry, tiles[32]);
+            Assert.Greater(tiles[32 * 64 + 31].b, wet.b);
+            Assert.Less(tiles[32 * 64 + 32].r, dry.r);
+            Assert.AreEqual(wet, tiles[32 * 64 + 12]);
+            Assert.AreEqual(dry, tiles[32 * 64 + 52]);
+        }
+
+        [Test]
         public void InvalidOrCancelledInput_FailsWithoutChangingSource()
         {
             Color32[] pixels = Pattern(0);

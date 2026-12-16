@@ -15,16 +15,27 @@ namespace DarkFlare.Editor
             return DualGridCoordinates.WorldToLogical(map, world.x, world.y);
         }
 
+        public static Vector2Int BrushCell(CompiledMapDocument map, Vector2 display, IsometricProjection projection, bool variant)
+        {
+            Vector2 world = projection?.Unproject(display) ?? display;
+            if (variant) { world -= Vector2.one * (float)(map.CellSize * 0.5); }
+            return LogicalCell(map, world);
+        }
+
         void DrawScene(SceneView view)
         {
             if (_stage != null && StageUtility.GetCurrentStage() != _stage) { ReleasePreview(); }
             if (_session == null || _stage == null || StageUtility.GetCurrentStage() != _stage || EditorApplication.isPlayingOrWillChangePlaymode) { CancelStroke(); return; }
             CompiledMapDocument map = _session.Current;
-            if (_preview?.Current?.Renderer != null) { _preview.Current.Renderer.enabled = _showTerrain; }
+            _preview?.Current?.SetTerrainVisible(_showTerrain);
             Event input = Event.current;
             _control = GUIUtility.GetControlID("DarkFlare.MapPaint".GetHashCode(), FocusType.Passive);
             if (input.type == EventType.Layout && !input.alt) { HandleUtility.AddDefaultControl(_control); }
-            DrawOverlays(map);
+            IsometricProjection projection = PreviewStreet?.Projection;
+            using (new Handles.DrawingScope(projection?.Matrix ?? Matrix4x4.identity))
+            {
+                DrawOverlays(map);
+            }
             Handles.BeginGUI();
             GUI.Label(new Rect(12, 10, 640, 45), $"{map.MapId} · r{map.Revision} · {_tool} · {(_session.IsDirty ? "未保存" : "已保存")}\n{(_preview?.IsValid == true ? "" : "地表画面过期 / 构建中")}  Esc 取消 · Q 选择 · B 画笔 · Ctrl+S 保存", EditorStyles.whiteLabel);
             Handles.EndGUI();
@@ -45,14 +56,12 @@ namespace DarkFlare.Editor
             if (input.alt || EditorGUIUtility.editingTextField) { return; }
             Ray ray = HandleUtility.GUIPointToWorldRay(input.mousePosition);
             if (!new Plane(Vector3.forward, Vector3.zero).Raycast(ray, out float distance)) { return; }
-            Vector2 world = ray.GetPoint(distance);
-            Vector2Int cell = LogicalCell(map, world);
-            bool inside = cell.x >= 0 && cell.y >= 0 && cell.x < map.Width && cell.y < map.Height;
-            if (_tool == MapPaintTool.Variant)
-            {
-                cell = LogicalCell(map, world - Vector2.one * (float)(map.CellSize * 0.5));
-                inside = cell.x >= -1 && cell.y >= -1 && cell.x < map.Width && cell.y < map.Height;
-            }
+            Vector2 display = ray.GetPoint(distance);
+            Vector2 world = projection?.Unproject(display) ?? display;
+            bool variant = _tool == MapPaintTool.Variant;
+            Vector2Int cell = BrushCell(map, display, projection, variant);
+            bool inside = variant ? DualGridCoordinates.ContainsDisplay(map, cell.x, cell.y)
+                : DualGridCoordinates.ContainsLogical(map, cell.x, cell.y);
             if (input.type == EventType.MouseDown && input.button == 0 && inside)
             {
                 if (_tool == MapPaintTool.Eyedropper) { _terrain = map.GetTerrain(cell.x, cell.y); input.Use(); Repaint(); return; }
@@ -202,14 +211,18 @@ namespace DarkFlare.Editor
             Handles.color = new Color(1, 1, 1, 0.15f);
             if (_showGrid)
             {
-                double shift = _displayGrid ? 0.5 : 0;
-                for (int x = 0; x <= map.Width; x++) { Handles.DrawLine(GridWorld(x + shift, 0), GridWorld(x + shift, map.Height)); }
-                for (int y = 0; y <= map.Height; y++) { Handles.DrawLine(GridWorld(0, y + shift), GridWorld(map.Width, y + shift)); }
+                double shift = _displayGrid || _tool == MapPaintTool.Variant ? 0.5 : 0;
+                for (double x = -shift; x <= map.Width + shift; x++) { Handles.DrawLine(GridWorld(x, -shift), GridWorld(x, map.Height + shift)); }
+                for (double y = -shift; y <= map.Height + shift; y++) { Handles.DrawLine(GridWorld(-shift, y), GridWorld(map.Width + shift, y)); }
             }
             Handles.color = new Color(1, 0.8f, 0.2f, 0.65f);
             if (_dragging)
             {
-                if (_tool == MapPaintTool.Rectangle || _tool == MapPaintTool.Region)
+                if (_tool == MapPaintTool.Variant)
+                {
+                    DrawRect(GridWorld(_anchor.x + 0.5, _anchor.y + 0.5), GridWorld(_anchor.x + 1.5, _anchor.y + 1.5));
+                }
+                else if (_tool == MapPaintTool.Rectangle || _tool == MapPaintTool.Region)
                 { DrawRect(GridWorld(Math.Min(_anchor.x, _last.x), Math.Min(_anchor.y, _last.y)), GridWorld(Math.Max(_anchor.x, _last.x) + 1, Math.Max(_anchor.y, _last.y) + 1)); }
                 else if (_tool == MapPaintTool.Line) { Handles.DrawLine(GridWorld(_anchor.x + 0.5, _anchor.y + 0.5), GridWorld(_last.x + 0.5, _last.y + 0.5)); }
                 else if (_stroke.Count <= 4096) { foreach (Vector2Int p in _stroke) { DrawRect(GridWorld(p.x, p.y), GridWorld(p.x + 1, p.y + 1)); } }
