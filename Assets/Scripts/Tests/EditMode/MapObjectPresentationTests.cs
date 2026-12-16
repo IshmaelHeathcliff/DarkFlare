@@ -25,6 +25,32 @@ namespace DarkFlare.Tests
         }
 
         [Test]
+        public void ProjectedWalls_KeepUprightFacadesAndRotateLogicalFeet()
+        {
+            CompiledMapDocument map = Map;
+            var source = AssetDatabase.LoadAssetAtPath<TerrainTextureSources>(MapFormalSamples.SourcePath);
+            var street = source.Presentation.StreetFor(map.MapId);
+            var batch = MapObjectPresentationBatch.PrepareAsync(map, Catalog, Load, default, street).GetAwaiter().GetResult();
+            try
+            {
+                foreach (int angle in new[] { 0, 90, 180, 270 })
+                {
+                    Transform wall = batch.Objects["wall_" + angle];
+                    Vector3 direction = Quaternion.Euler(0, 0, angle) * Vector3.right;
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Transform part = wall.Find("stone_" + i);
+                        Vector2 expected = street.Projection.Project(direction * (1.5f * i - 2.25f));
+                        Assert.Less(Vector2.Distance(expected, part.localPosition), 1f / 64f);
+                        Assert.Less(Quaternion.Angle(part.rotation, Quaternion.identity), .001f);
+                        Assert.AreEqual(angle % 180 == 0 ? "wall_x" : "wall_y", part.Find("Sprite").GetComponent<SpriteRenderer>().sprite.name);
+                    }
+                }
+            }
+            finally { batch.DisposeAsync().GetAwaiter().GetResult(); }
+        }
+
+        [Test]
         public void PrepareDoesNotRegisterAndRepeatedActivationReleaseConverges()
         {
             var system = new WorldSortingSystem();

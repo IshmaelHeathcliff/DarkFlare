@@ -41,6 +41,8 @@
 
 ## 当前状态与版本来源
 
+2026-12-16，**0.7.3-alpha.3 双地图等距建筑与陈设**。城镇与野外共用等距投影，正式地图和交互保持原布局。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 均无变化。见[实景与验收](plan/archive/0.7.3/acceptance/buildings/README.md)。
+
 2026-12-16，**0.7.3-alpha.2 四类地表与等距地图工作台完成**。城镇与野外共用新地表，城镇工作台与游戏共用投影。EditMode 998/998、项目 PlayMode 121/121。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 保持。未构建 Player。见[实景与验收](plan/archive/0.7.3/acceptance/terrain/README.md)。
 
 2026-09-29 的 `0.7.0-alpha.2` 历史验收为核心定向 52/52、版本域及存档定向 32/32、完整 EditMode 882/882、PlayMode 102/102，均为 0 失败 / 跳过。见[0.7.0 执行与验收](plan/archive/0.7.0/plans/alpha-0.7.0-semver-plan.md)；该版 Player、真实设备、跨进程及性能矩阵未执行。
@@ -88,8 +90,8 @@ bool currentParsed = GameVersion.Current.TryGetSemanticVersion(out SemanticVersi
 
 | 版本域 | 当前基线 | 更新条件 |
 | --- | --- | --- |
-| GameVersion | `0.7.3-alpha.2` | 已验证的应用基线、小版本或阶段交付 |
-| ContentVersion | core v14 | 正式内容目录的语义变化；评估内容迁移 |
+| GameVersion | `0.7.3-alpha.3` | 已验证的应用基线、小版本或阶段交付 |
+| ContentVersion | core v15 | 正式内容目录的语义变化；评估内容迁移 |
 | SaveSchemaVersion | 12 | 存档 DTO 结构与迁移合同变化 |
 | SettingsSchemaVersion | 1 | 用户设置结构与迁移合同变化 |
 | 地图 FormatVersion | V4 | 地图交换格式变化 |

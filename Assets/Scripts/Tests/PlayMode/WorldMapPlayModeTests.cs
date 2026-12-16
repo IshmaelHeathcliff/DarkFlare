@@ -124,7 +124,16 @@ namespace DarkFlare.Tests
             yield return Change(host, "map:wilderness", "arrival");
             Assert.IsNotNull(maps.Active.Spawner.SpawnDefinition);
             Assert.IsNull(Street(), "野外不应带入城镇铺装");
-            Assert.IsNull(sorting.Projection);
+            Assert.IsNotNull(sorting.Projection);
+            Assert.AreSame(maps.Active.Street.Projection, sorting.Projection);
+            yield return null;
+            foreach (MonsterController monster in UnityEngine.Object.FindObjectsByType<MonsterController>())
+            {
+                Transform display = monster.transform.Find("Projected visual");
+                Assert.IsNotNull(display);
+                Assert.IsNotNull(display.Find("HealthBar"));
+                Assert.Less(Vector2.Distance(display.position, sorting.Projection.Project(monster.transform.position)), .02f);
+            }
             yield return Change(host, "map:town", "return");
             Assert.IsNotNull(Street());
             Assert.AreSame(maps.Active.Street.Projection, sorting.Projection);

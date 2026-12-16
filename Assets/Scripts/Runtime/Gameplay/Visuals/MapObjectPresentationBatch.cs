@@ -69,8 +69,8 @@ namespace DarkFlare
                 {
                     token.ThrowIfCancellationRequested();
                     AssetReferenceGameObject reference = catalog.Resolve(record.DefinitionId, record.AppearanceVariant);
-                    StoneStreetPresentation.Landmark landmark = street?.FindLandmark(record.ObjectId);
-                    GameObject prefab = landmark?.Prefab;
+                    StoneStreetPresentation.Landmark landmark = street?.FindLandmark(map.MapId, record);
+                    GameObject prefab = landmark?.PrefabFor(record);
                     if (prefab != null)
                     {
                         MapObjectVisualPart.ValidatePrefab(prefab);
@@ -83,16 +83,16 @@ namespace DarkFlare
                         prefab = lease.Prefab; MapObjectVisualPart.ValidatePrefab(prefab); prefabs.Add(reference.AssetGUID, prefab);
                     }
                     GameObject instance = UnityEngine.Object.Instantiate(prefab, batch.Root.transform, false);
-                    landmark?.Decorate(instance.transform);
+                    landmark?.Decorate(instance.transform, street.Projection, record.Rotation);
                     instance.name = record.ObjectId;
                     var position = new Vector2((float)(map.OriginX + record.Position.X), (float)(map.OriginY + record.Position.Y));
-                    instance.transform.SetPositionAndRotation(street?.Projection.Project(position) ?? position, Quaternion.Euler(0, 0, record.Rotation));
+                    instance.transform.SetPositionAndRotation(street?.Projection.Project(position) ?? position, street == null ? Quaternion.Euler(0, 0, record.Rotation) : Quaternion.identity);
                     instance.SetActive(true); batch._objects.Add(record.ObjectId, instance.transform);
                     foreach (MapObjectVisualPart part in instance.GetComponentsInChildren<MapObjectVisualPart>(true))
                     {
                         WorldSortParticipant participant = part.GetComponent<WorldSortParticipant>();
                         participant.ConfigureExplicit(participant.Category, WorldSortingSystem.ComposeIdentity(map.MapId, record.ObjectId, part.PartId), participant.SortAnchor);
-                        if (landmark != null) { participant.EnableOcclusionFade(); }
+                        if (street != null) { participant.EnableOcclusionFade(); }
                         batch._participants.Add(participant);
                     }
                 }

@@ -2,7 +2,13 @@
 
 当前 `0.5.5-alpha` 的正式 Player 已检查树木、帐篷及四段长障碍与角色的前后遮挡，见[当前截图与排序数据](../plan/archive/0.5.5/acceptance/maps/i/workflow.md)。
 
-本模块消费地图文档 V2（兼容 V1 导入）的 ObjectId、DefinitionId、Position、Rotation 和 AppearanceVariant，不修改逻辑地表、footprint、区域或交互绑定。地图工作台和运行时共用表现目录、Prefab 校验及装配器；正式双地图与领域交互已由 0.5.3 接入，见[双地图生命周期](./world-map-lifecycle.md)。
+本模块消费地图文档 V4的 ObjectId、DefinitionId、Position、Rotation 和 AppearanceVariant，不修改逻辑地表、footprint、区域或交互绑定。地图工作台和运行时共用表现目录、Prefab 校验及装配器；正式双地图与领域交互已由 0.5.3 接入，见[双地图生命周期](./world-map-lifecycle.md)。
+
+## 双地图等距装配
+
+城镇、野外和世界排序样例共用 2:1 投影。仅城镇按对象 ID 优先取双拱门、两柱和摊位。未命中时按定义 ID 取默认陈设，指定变体仍走原表现目录。野外出口使用单拱、脚下石阶、火盆和碎石。台阶仅用于显示，交互仍在原传送点。打造台、树木、岩石与营帐复用受光材质，局部灯光随作用域释放。
+
+枯树单图 `votive_oak.png` 为 1254×1254，PPU 320，锚点 (0.5, 0.16)，Single、Point、Full Rect。按稳定对象 ID 选取两种树形。墙体和树木按分段与玩家重叠情况淡出，离开后恢复。怪物和 Boss 的显示层携带血条、词缀，受击点保留在逻辑根，预警轮廓逐点投影。见[双地图实景](../plan/archive/0.7.3/acceptance/buildings/README.md)。
 
 ## 配置与样例
 
@@ -19,9 +25,9 @@
 
 每个可独立遮挡的单元带一个 `MapObjectVisualPart`、一个显式注册的 `WorldSortParticipant` 和一个根 `SortingGroup`。PartId 必须稳定且在该 Prefab 内唯一；SortAnchor 必须显式属于该单元。一个 Renderer 只归属一个单元，禁止嵌套 Group。纯表现资源不允许 Collider、Rigidbody、玩法 MonoBehaviour 或丢失的脚本；使用有效 Sprite 和材质。
 
-多段对象的逻辑根不带 Group，子段互为兄弟。长石障由四块独立石头组成，不是重复绘制整张建筑。各段沿用原始 Sprite 画布，视觉中心相对接地点偏移；对象旋转同时作用于各段和锚点。全部分段仍对应一条源对象记录，碰撞只由 [D 几何投影](./map-geometry.md)生成一次。
+多段对象的逻辑根不带 Group，子段互为兄弟。等距长墙由四段组成，中心间距 1.5 格。按逻辑朝向旋转各段脚点，再投影并选择 X 或 Y 立面。非等距样例沿用整根旋转。全部分段仍对应一条源对象记录，碰撞只由 [D 几何投影](./map-geometry.md)生成一次。
 
-静态表现身份由带长度分隔的 MapId / ObjectId / PartId 组成，不依赖资源加载顺序、数组下标或 Unity 对象编号。世界位置为地图 Origin + 对象局部世界坐标；对象 Position 不再次乘 CellSize。排序接地点来自旋转后的世界锚点，沿用 1/64 单位 Y 量化。
+静态表现身份由带长度分隔的 MapId / ObjectId / PartId 组成，不依赖资源加载顺序、数组下标或 Unity 对象编号。投影前的位置为地图 Origin + 对象局部世界坐标；对象 Position 不再次乘 CellSize。排序接地点来自旋转后的世界锚点，沿用 1/64 单位 Y 量化。
 
 ## 装配与资源所有权
 

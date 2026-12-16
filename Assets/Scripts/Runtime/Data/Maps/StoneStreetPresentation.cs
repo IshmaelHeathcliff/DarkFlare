@@ -16,12 +16,35 @@ namespace DarkFlare
             [SerializeField, LabelText("外观偏移")] Vector2 _offset;
             [SerializeField, LabelText("局部灯光")] GameObject _light;
             public string Id => _id;
-            public GameObject Prefab => _prefab;
+            [SerializeField, LabelText("沿 Y 轴的立面")] GameObject _sidePrefab;
+            [SerializeField, LabelText("分段使用逻辑坐标")] bool _logicalParts;
 
-            public void Decorate(Transform instance)
+            [SerializeField, LabelText("交替外观")] GameObject _alternate;
+
+            public GameObject PrefabFor(MapObjectRecord record)
+            {
+                if (_sidePrefab != null && record.Rotation % 180 != 0) { return _sidePrefab; }
+                if (_alternate != null)
+                {
+                    // 同一对象在预览、读档和切图后保持同一外观。
+                    uint hash = 0;
+                    foreach (char c in record.ObjectId) { hash = unchecked(hash * 31 + c); }
+                    if (hash % 3 == 0) { return _alternate; }
+                }
+                return _prefab;
+            }
+
+            public void Decorate(Transform instance, IsometricProjection projection, int rotation)
             {
                 // 地图根保持原来的位置，交互和碰撞仍使用原坐标。
-                foreach (Transform part in instance) { part.localPosition += (Vector3)_offset; }
+                foreach (Transform part in instance)
+                {
+                    if (_logicalParts)
+                    {
+                        part.localPosition = projection.Project(Quaternion.Euler(0, 0, rotation) * part.localPosition);
+                    }
+                    part.localPosition += (Vector3)_offset;
+                }
                 if (_light != null)
                 {
                     Transform light = UnityEngine.Object.Instantiate(_light, instance, false).transform;
@@ -84,11 +107,18 @@ namespace DarkFlare
             }
         }
 
-        public Landmark FindLandmark(string id)
+        [SerializeField, LabelText("共用物件（按定义 ID）")] Landmark[] _props = Array.Empty<Landmark>();
+
+        public Landmark FindLandmark(string mapId, MapObjectRecord record)
         {
             foreach (Landmark landmark in _landmarks)
             {
-                if (landmark.Id == id) { return landmark; }
+                if (mapId == _mapId && landmark.Id == record.ObjectId) { return landmark; }
+            }
+            if (!string.IsNullOrEmpty(record.AppearanceVariant)) { return null; }
+            foreach (Landmark prop in _props)
+            {
+                if (prop.Id == record.DefinitionId) { return prop; }
             }
             return null;
         }
@@ -96,6 +126,7 @@ namespace DarkFlare
         public void Populate(MapGeometryInput input, Transform parent, Material material)
         {
             CompiledMapDocument map = input.Map;
+            if (map.MapId != _mapId) { return; }
             if (_paving.Length == 0 || Array.Exists(_paving, tile => tile == null || tile.sprite == null))
             {
                 throw new InvalidOperationException("街区缺少石路地块或贴图");

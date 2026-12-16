@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "duration": 433.52,
+  "summary": {
+    "total": 121,
+    "passed": 120,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.ShopPurchase_UsesGridAndRestoresNeighborFocusFeedbackAndTooltip",
+      "status": "Failed",
+      "duration": 2.2848741,
+      "message": "  qps-ploc 1920×1080 Label '[Ðåɱåĝé îñçŕéåšéð ƀý ①⓪·③⑨‰ĶɱƀÞÇĤÉ②ÐṀ⓪⑨ǪŢûÎŴṽƑɱ②]': 换行文本被纵向裁切；元素 (x:1573.00, y:474.00, width:312.00, height:40.00)，容器 (x:1571.00, y:470.00, width:318.00, height:46.00)\r\n  Expected: less than or equal to 34.0f\r\n  But was:  41.0f\r\n",
+      "stackTrace": "at DarkFlare.Tests.Phase1UxPlayModeTests.AssertVisibleTextFits (UnityEngine.UIElements.VisualElement root, System.String localeMode, UnityEngine.Vector2Int resolution) [0x0015a] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase1UxPlayModeTests.cs:1986\r\nat DarkFlare.Tests.Phase1UxPlayModeTests+<ShopPurchase_UsesGridAndRestoresNeighborFocusFeedbackAndTooltip>d__46.MoveNext () [0x01111] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\Phase1UxPlayModeTests.cs:1373\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@952f6b43970a\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    }
+  ],
+  "id": "e7f4057fe8314edd8f6ee658e4119c37"
+}

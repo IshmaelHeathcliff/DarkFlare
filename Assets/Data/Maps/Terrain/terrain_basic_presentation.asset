@@ -27,17 +27,72 @@ MonoBehaviour:
       _prefab: {fileID: 817221307145833333, guid: ddeec73fe272d1145a2e0d7a9c0a002f, type: 3}
       _offset: {x: 0, y: 0}
       _light: {fileID: 0}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
     - _id: tent
       _prefab: {fileID: 6824842217898822156, guid: 60a8df9b18c7df849bf991fecbe3ff65, type: 3}
       _offset: {x: 0, y: 0}
       _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
     - _id: stock_rock
       _prefab: {fileID: 6824842217898822156, guid: 60a8df9b18c7df849bf991fecbe3ff65, type: 3}
       _offset: {x: 0, y: 0}
       _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
     - _id: merchant
       _prefab: {fileID: 7084389711356846866, guid: a8f389be21748ee43ba6424a590001c0, type: 3}
       _offset: {x: 0, y: 0}
       _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
     _cameraSize: 5.5
     _cameraLift: 1.18
+    _props:
+    - _id: map_object:editor_tree
+      _prefab: {fileID: 8459909375932550041, guid: 828f77669c66e354dacf3e1d28c2d97f, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 0}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 6338930816732752697, guid: 9b70187e73baa844b99f2775284902cd, type: 3}
+    - _id: map_object:editor_tent
+      _prefab: {fileID: 56420879170553290, guid: 7bf1380cab0a69f46a54b60d7c2bab91, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 0}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
+    - _id: map_object:editor_rock
+      _prefab: {fileID: 4245702073681946892, guid: 59eb42651d403594eaa4b8490948f881, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 0}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
+    - _id: map_object:editor_crafting
+      _prefab: {fileID: 5953490602794154831, guid: 7aefbed2b27308e48bde57a93ba48135, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+      _sidePrefab: {fileID: 0}
+      _logicalParts: 0
+      _alternate: {fileID: 0}
+    - _id: map_object:editor_long_barrier
+      _prefab: {fileID: 7383191024547994211, guid: cc897766f8d56fd48bfc97ba14699c2f, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 0}
+      _sidePrefab: {fileID: 3454036628976506662, guid: 59f5b81ae5cb82b4da30ef679c08fc11, type: 3}
+      _logicalParts: 1
+      _alternate: {fileID: 0}
+    - _id: map_object:portal
+      _prefab: {fileID: 2654004995823684646, guid: 99ea4cd56a57118428cf764bb72f1ce8, type: 3}
+      _offset: {x: 0, y: 0}
+      _light: {fileID: 4491149476452610419, guid: 155bc3d0b56d8304883d2927b3f834d8, type: 3}
+      _sidePrefab: {fileID: 8749439977576802849, guid: 52e42776ddaabbe4785446ed44864a0c, type: 3}
+      _logicalParts: 0
+      _alternate: {fileID: 0}

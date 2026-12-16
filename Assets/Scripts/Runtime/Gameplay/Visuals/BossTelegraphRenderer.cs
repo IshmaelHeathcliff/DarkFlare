@@ -36,7 +36,14 @@ namespace DarkFlare
             { Clear(); return; }
             if (runtime.Action == BossActionPhase.SwipeWarning) { DrawSwipe(runtime, config); }
             else if (runtime.Action == BossActionPhase.ChargeWarning) { DrawCharge(runtime, config); }
-            else { Clear(); }
+            else { Clear(); return; }
+
+            IsometricProjection projection = GetArchitecture().GetUtility<WorldSortingSystem>().Projection;
+            if (projection == null) { return; }
+            for (int i = 0; i < _line.positionCount; i++)
+            {
+                _line.SetPosition(i, projection.Project(_line.GetPosition(i)));
+            }
         }
 
         void DrawSwipe(BossBehaviorRuntime runtime, BossBehaviorDefinition config)

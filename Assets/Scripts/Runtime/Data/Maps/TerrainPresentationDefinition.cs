@@ -14,7 +14,7 @@ namespace DarkFlare
 
         public StoneStreetPresentation StreetFor(string mapId)
         {
-            return _street != null && _street.MapId == mapId ? _street : null;
+            return _street != null && (_street.MapId == mapId || mapId == "map:wilderness" || mapId == "map:world_sorting") ? _street : null;
         }
 
         public TerrainSetDefinition TerrainSet => _terrainSet;

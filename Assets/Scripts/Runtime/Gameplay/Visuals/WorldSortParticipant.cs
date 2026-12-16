@@ -154,7 +154,7 @@ namespace DarkFlare
 
         internal void EnableOcclusionFade()
         {
-            _occluders = GetComponentsInChildren<SpriteRenderer>();
+            _occluders = GetComponentsInChildren<SpriteRenderer>(true);
         }
 
         internal void FadeOverPlayer(WorldSortParticipant player)
@@ -187,7 +187,7 @@ namespace DarkFlare
             if (_display == null)
             {
                 _projectile = _category == WorldSortCategory.Effect && TryGetComponent<ProjectileController>(out _);
-                if (!_projectile && _category != WorldSortCategory.Player && _category != WorldSortCategory.Loot)
+                if (!_projectile && _category != WorldSortCategory.Player && _category != WorldSortCategory.Monster && _category != WorldSortCategory.Loot)
                 {
                     return Vector3.zero;
                 }
@@ -200,7 +200,12 @@ namespace DarkFlare
                     Transform shadow = transform.Find("Shadow");
                     if (shadow != null) { shadow.SetParent(_display, false); }
                 }
-                // 玩家动画直接写在刚体根的 SpriteRenderer 上，显示层跟随当前帧。
+                if (_category == WorldSortCategory.Monster)
+                {
+                    transform.Find("HealthBar")?.SetParent(_display, false);
+                    transform.Find("AffixLabel")?.SetParent(_display, false);
+                }
+                // 角色动画直接写在刚体根的 SpriteRenderer 上，显示层跟随当前帧。
                 if (TryGetComponent(out _source))
                 {
                     _projected = _display.gameObject.AddComponent<SpriteRenderer>();

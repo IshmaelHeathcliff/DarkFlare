@@ -391,12 +391,15 @@ namespace DarkFlare.Tests
             }
         }
 
+        static readonly string[] FormalMaps = { "town", "wilderness" };
+
         [UnityTest]
-        public IEnumerator TownStage_ProjectsDisplayTilesAndBrushToTheSameLogicalMap()
+        public IEnumerator FormalStages_ProjectDisplayTilesAndBrushToTheSameLogicalMap(
+            [ValueSource(nameof(FormalMaps))] string mapName)
         {
             var definitions = MapEditorDefinitionIndex.Capture();
             var source = AssetDatabase.LoadAssetAtPath<TerrainTextureSources>(MapFormalSamples.SourcePath);
-            var map = MapDocumentCompiler.Compile(MapDocumentImporter.ReadSource("Assets/Data/Maps/World/town.dfmap"), definitions);
+            var map = MapDocumentCompiler.Compile(MapDocumentImporter.ReadSource($"Assets/Data/Maps/World/{mapName}.dfmap"), definitions);
             var street = source.Presentation.StreetFor(map.MapId);
             var rules = TerrainRuleSnapshot.Compile(source.TerrainSet, definitions);
             var stage = MapEditingStage.Enter();

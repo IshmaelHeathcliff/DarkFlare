@@ -1,0 +1,1134 @@
+fileFormatVersion: 2
+guid: 9fedd30fb77600848bd7decc5231b387
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7458364669588581028
+    second: votive_oak_0
+  - first:
+      213: 246458601300927222
+    second: votive_oak_1
+  - first:
+      213: 2087206285576433867
+    second: votive_oak_2
+  - first:
+      213: -4441610034012149696
+    second: votive_oak_3
+  - first:
+      213: 2968049532406342198
+    second: votive_oak_4
+  - first:
+      213: 4935422611400140854
+    second: votive_oak_5
+  - first:
+      213: 707855270389817308
+    second: votive_oak_6
+  - first:
+      213: -2676949249716423079
+    second: votive_oak_7
+  - first:
+      213: 1246900834359677730
+    second: votive_oak_8
+  - first:
+      213: 6846795172288472168
+    second: votive_oak_9
+  - first:
+      213: 1444788605173109406
+    second: votive_oak_10
+  - first:
+      213: -2838586618873354109
+    second: votive_oak_11
+  - first:
+      213: -406013384972920540
+    second: votive_oak_12
+  - first:
+      213: -6151772493081716358
+    second: votive_oak_13
+  - first:
+      213: -2019799718414365766
+    second: votive_oak_14
+  - first:
+      213: 779148979449149953
+    second: votive_oak_15
+  - first:
+      213: -8591791835756957873
+    second: votive_oak_16
+  - first:
+      213: -5257323573191589316
+    second: votive_oak_17
+  - first:
+      213: -8606694443689491280
+    second: votive_oak_18
+  - first:
+      213: -690481618257659703
+    second: votive_oak_19
+  - first:
+      213: 1022062926212517652
+    second: votive_oak_20
+  - first:
+      213: -5090100206602260768
+    second: votive_oak_21
+  - first:
+      213: 3995195315665705356
+    second: votive_oak_22
+  - first:
+      213: 4871875174555805251
+    second: votive_oak_23
+  - first:
+      213: -5554805752487455005
+    second: votive_oak_24
+  - first:
+      213: -3714983448359227950
+    second: votive_oak_25
+  - first:
+      213: -3426024935484407324
+    second: votive_oak_26
+  - first:
+      213: 1309482604954003373
+    second: votive_oak_27
+  - first:
+      213: -3153107242479825659
+    second: votive_oak_28
+  - first:
+      213: 7199482274078892055
+    second: votive_oak_29
+  - first:
+      213: 5489378316719880856
+    second: votive_oak_30
+  - first:
+      213: -6676087142674496189
+    second: votive_oak_31
+  - first:
+      213: 6093872403149755226
+    second: votive_oak_32
+  - first:
+      213: 5573209529716717102
+    second: votive_oak_33
+  - first:
+      213: -6156419541728895363
+    second: votive_oak_34
+  - first:
+      213: 4523388248496910299
+    second: votive_oak_35
+  - first:
+      213: -1312138893136494690
+    second: votive_oak_36
+  - first:
+      213: -3508916441057658634
+    second: votive_oak_37
+  - first:
+      213: 6116336236425319947
+    second: votive_oak_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.16}
+  spritePixelsToUnits: 320
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: votive_oak_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1231
+        height: 1250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5559df59d09e7890800000000000000
+      internalID: -7458364669588581028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_1
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1241
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f2a166cac89b6300800000000000000
+      internalID: 246458601300927222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_2
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 1243
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0feb8ee0f37fc10800000000000000
+      internalID: 2087206285576433867
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_3
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 1245
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04825ebe43b3c52c0800000000000000
+      internalID: -4441610034012149696
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_4
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1172
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63228d60351a03920800000000000000
+      internalID: 2968049532406342198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_5
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1213
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638afe057b42e7440800000000000000
+      internalID: 4935422611400140854
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_6
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1195
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf19f73e9ec2d900800000000000000
+      internalID: 707855270389817308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_7
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1174
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95677e827d099dad0800000000000000
+      internalID: -2676949249716423079
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_8
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 1164
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2239526d3b1ed4110800000000000000
+      internalID: 1246900834359677730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_9
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 1172
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8642d1eeee3b40f50800000000000000
+      internalID: 6846795172288472168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_10
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 1188
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9210e2e49bec0410800000000000000
+      internalID: 1444788605173109406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_11
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1046
+        width: 68
+        height: 186
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38860e572805b98d0800000000000000
+      internalID: -2838586618873354109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_12
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1209
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42992ae3afc8d5af0800000000000000
+      internalID: -406013384972920540
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_13
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 1213
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7958d2d28380aaa0800000000000000
+      internalID: -6151772493081716358
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_14
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1020
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb4a728bda38f3e0800000000000000
+      internalID: -2019799718414365766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 891
+        width: 39
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10abc236ed710da00800000000000000
+      internalID: 779148979449149953
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_16
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 938
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fea9db8d2d3c880800000000000000
+      internalID: -8591791835756957873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_17
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 931
+        width: 138
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32c0ae801c3a07b0800000000000000
+      internalID: -5257323573191589316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_18
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 919
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b44f81f001ee8880800000000000000
+      internalID: -8606694443689491280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_19
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 943
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8b0d360aaea66f0800000000000000
+      internalID: -690481618257659703
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_20
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 775
+        width: 41
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f4ef6f0d81f2e00800000000000000
+      internalID: 1022062926212517652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_21
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 680
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee6452a4d45c59b0800000000000000
+      internalID: -5090100206602260768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_22
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 554
+        width: 96
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c891f8ed8f8c17730800000000000000
+      internalID: 3995195315665705356
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_23
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 680
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3466171b8a06c9340800000000000000
+      internalID: 4871875174555805251
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_24
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 610
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e650b6499d59e2b0800000000000000
+      internalID: -5554805752487455005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_25
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 609
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dda71e8c3ab17cc0800000000000000
+      internalID: -3714983448359227950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_26
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 544
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e142d819705470d0800000000000000
+      internalID: -3426024935484407324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_27
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 568
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da726d3cd773c2210800000000000000
+      internalID: 1309482604954003373
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_28
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 562
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d47493ba9ed34d0800000000000000
+      internalID: -3153107242479825659
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_29
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 560
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710a139dbf2b9e360800000000000000
+      internalID: 7199482274078892055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_30
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 536
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89af1ddbe703e2c40800000000000000
+      internalID: 5489378316719880856
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_31
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 532
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345855b7d16c953a0800000000000000
+      internalID: -6676087142674496189
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_32
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 513
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a531c48f9a8c19450800000000000000
+      internalID: 6093872403149755226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_33
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 515
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2636950a84085d40800000000000000
+      internalID: 5573209529716717102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_34
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 519
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ed9fe7b01009aa0800000000000000
+      internalID: -6156419541728895363
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_35
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 499
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfa5d465ad46ce30800000000000000
+      internalID: 4523388248496910299
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_36
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 483
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fff92f0a85acde0800000000000000
+      internalID: -1312138893136494690
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_37
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 47
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f8fa308613dd4fc0800000000000000
+      internalID: -3508916441057658634
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: votive_oak_38
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 45
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b061bfab66791e450800000000000000
+      internalID: 6116336236425319947
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      votive_oak_0: -7458364669588581028
+      votive_oak_1: 246458601300927222
+      votive_oak_10: 1444788605173109406
+      votive_oak_11: -2838586618873354109
+      votive_oak_12: -406013384972920540
+      votive_oak_13: -6151772493081716358
+      votive_oak_14: -2019799718414365766
+      votive_oak_15: 779148979449149953
+      votive_oak_16: -8591791835756957873
+      votive_oak_17: -5257323573191589316
+      votive_oak_18: -8606694443689491280
+      votive_oak_19: -690481618257659703
+      votive_oak_2: 2087206285576433867
+      votive_oak_20: 1022062926212517652
+      votive_oak_21: -5090100206602260768
+      votive_oak_22: 3995195315665705356
+      votive_oak_23: 4871875174555805251
+      votive_oak_24: -5554805752487455005
+      votive_oak_25: -3714983448359227950
+      votive_oak_26: -3426024935484407324
+      votive_oak_27: 1309482604954003373
+      votive_oak_28: -3153107242479825659
+      votive_oak_29: 7199482274078892055
+      votive_oak_3: -4441610034012149696
+      votive_oak_30: 5489378316719880856
+      votive_oak_31: -6676087142674496189
+      votive_oak_32: 6093872403149755226
+      votive_oak_33: 5573209529716717102
+      votive_oak_34: -6156419541728895363
+      votive_oak_35: 4523388248496910299
+      votive_oak_36: -1312138893136494690
+      votive_oak_37: -3508916441057658634
+      votive_oak_38: 6116336236425319947
+      votive_oak_4: 2968049532406342198
+      votive_oak_5: 4935422611400140854
+      votive_oak_6: 707855270389817308
+      votive_oak_7: -2676949249716423079
+      votive_oak_8: 1246900834359677730
+      votive_oak_9: 6846795172288472168
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
