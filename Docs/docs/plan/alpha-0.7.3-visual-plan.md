@@ -2,7 +2,7 @@
 
 2026-12-16 已提交 [0.7.3-alpha.1 城镇投影、操作与街角验收](archive/0.7.3/README.md)，提交号为 `b79765c`。采用[投影对照](alpha-0.7.3/projection/README.md)中的 2:1 菱形方案。已完成 [0.7.3-alpha.2 四类地表与等距地图工作台](archive/0.7.3/acceptance/terrain/README.md)，提交号为 `b1ebd7e`。
 
-已完成 [0.7.3-alpha.3 双地图等距建筑与陈设](archive/0.7.3/acceptance/buildings/README.md)。提交号为 `5c5820f`。已完成 [0.7.3-alpha.4 角色与战斗表现](archive/0.7.3/acceptance/actors/README.md)。下一阶段重制 HUD 和界面。见[里程碑](alpha-0.7-plan.md)和[版本规则](../version-management.md)。
+已完成 [0.7.3-alpha.3 双地图等距建筑与陈设](archive/0.7.3/acceptance/buildings/README.md)。提交号为 `5c5820f`。已完成 [0.7.3-alpha.4 角色与战斗表现](archive/0.7.3/acceptance/actors/README.md)。提交号为 `2a58e63`。下一步执行 [0.7.3-alpha.5 战斗 HUD 与界面美术重制计划](alpha-0.7.3/phase-5-ui.md)。见[里程碑](alpha-0.7-plan.md)和[版本规则](../version-management.md)。
 
 ## 第一项交付
 
