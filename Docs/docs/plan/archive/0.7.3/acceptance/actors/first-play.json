@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "duration": 458.02,
+  "summary": {
+    "total": 121,
+    "passed": 120,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DarkFlare.Tests.WorldMapPlayModeTests.MapSwitch_RollsBackEveryCommitBoundaryAndKeepsSessionPlayer",
+      "status": "Failed",
+      "duration": 8.5404337,
+      "message": "  Expected: less than 0.0199999996f\r\n  But was:  0.0298696067f\r\n",
+      "stackTrace": "at DarkFlare.Tests.WorldMapPlayModeTests+<MapSwitch_RollsBackEveryCommitBoundaryAndKeepsSessionPlayer>d__3.MoveNext () [0x007e0] in C:\\Users\\darkf\\Home\\Projects\\DarkFlare\\Assets\\Scripts\\Tests\\PlayMode\\WorldMapPlayModeTests.cs:135\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@952f6b43970a\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:52\r\n"
+    }
+  ],
+  "id": "741c18f8dd3245448380932c0642b86d"
+}

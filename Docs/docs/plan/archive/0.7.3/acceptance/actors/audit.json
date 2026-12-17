@@ -1,0 +1,121 @@
+[
+  {
+    "family": "actor-monster-basic",
+    "assets": 96,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "actor-monster-heavy",
+    "assets": 96,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "actor-monster-swift",
+    "assets": 96,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "actor-npc-merchant",
+    "assets": 4,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "actor-player",
+    "assets": 96,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "combat-effects",
+    "assets": 23,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "equipment-icons",
+    "assets": 7,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ground-texture",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "loot-rarity-effects",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "prototype-fallback",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ui-fixed-icons",
+    "assets": 12,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ui-frame-panel-base",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ui-frame-slot-default",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ui-frame-slot-disabled",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "ui-frame-slot-focused",
+    "assets": 1,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "world-health-bars",
+    "assets": 2,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  {
+    "family": "world-props",
+    "assets": 12,
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  }
+]

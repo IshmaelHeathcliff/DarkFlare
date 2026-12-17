@@ -7,7 +7,8 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
 $manifestRoot = Join-Path $projectRoot "Docs/docs/assets/visual-assets/alpha-0.1/manifests"
-$reportRoot = Join-Path $projectRoot "Temp/VisualAssetAudits/alpha-0.1/reports"
+$currentRoot = Join-Path $projectRoot "Docs/docs/assets/visual-assets/alpha-0.7.3/manifests"
+$reportRoot = Join-Path $projectRoot "Temp/VisualAssetAudits/current/reports"
 $auditorPath = Join-Path $projectRoot ".agents/skills/unity-2d-sprite-workflow/scripts/audit_sprite_assets.py"
 
 if (-not (Test-Path -LiteralPath $auditorPath -PathType Leaf))
@@ -22,7 +23,16 @@ if (-not (Test-Path -LiteralPath $manifestRoot -PathType Container))
 
 New-Item -ItemType Directory -Path $reportRoot -Force | Out-Null
 
-$manifests = Get-ChildItem -LiteralPath $manifestRoot -Filter "*.json" -File | Sort-Object Name
+# 同一资源家族采用最新合同，未重制的图标与地表仍执行原检查。
+$byName = @{}
+foreach ($root in $manifestRoot, $currentRoot)
+{
+    foreach ($file in Get-ChildItem -LiteralPath $root -Filter "*.json" -File)
+    {
+        $byName[$file.Name] = $file
+    }
+}
+$manifests = $byName.Values | Sort-Object Name
 if ($manifests.Count -eq 0)
 {
     throw "审计合同目录中没有 JSON：$manifestRoot"

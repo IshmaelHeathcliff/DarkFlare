@@ -35,6 +35,14 @@ namespace DarkFlare
         public bool BehaviorDrivenAttack => _behaviorDrivenAttack;
         internal void SetBehaviorDriven(bool enabled) { _behaviorDrivenAttack = enabled; }
 
+        [SerializeField, Tooltip("等距地图使用的八向动画")] ActorDirectionSet _directions;
+        MonsterController _monster;
+        int _facing = 1;
+
+        [Sirenix.OdinInspector.ShowInInspector, Sirenix.OdinInspector.LabelText("显示朝向（下为 0，右为 2）")]
+        public int DisplayDirection => _facing;
+
+        Vector2 _attackDirection;
         Rigidbody2D _rigidbody;
         CombatActor _actor;
 
@@ -46,11 +54,14 @@ namespace DarkFlare
         void Awake()
         {
             EnsureComponents();
+            _monster = GetComponent<MonsterController>();
             ApplyDefaultFacing();
         }
 
         void OnEnable()
         {
+            _facing = 1;
+            _attackDirection = Vector2.zero;
             _binding ??= new SceneSessionBinding(this, Bind, Unbind);
             _binding.Enable();
         }
@@ -97,6 +108,28 @@ namespace DarkFlare
             }
         }
 
+        internal Sprite ProjectFrame(Sprite source, IsometricProjection projection)
+        {
+            if (_directions == null || projection == null) { return null; }
+            if (_actor != null && _actor.IsAlive)
+            {
+                Vector2 direction = _rigidbody.linearVelocity;
+                if (_monster != null)
+                {
+                    direction = _monster.BossRuntime?.Facing ?? _monster.BehaviorRuntime?.Facing ?? direction;
+                }
+                else if (_animator.GetCurrentAnimatorStateInfo(0).shortNameHash == AttackHash && _attackDirection != Vector2.zero)
+                {
+                    direction = _attackDirection;
+                }
+                if (direction.sqrMagnitude > _movementThreshold * _movementThreshold)
+                {
+                    _facing = ActorDirectionSet.Facing(projection.Project(direction.normalized), _facing);
+                }
+            }
+            return _directions.Resolve(source, _facing);
+        }
+
         void OnValidate()
         {
             EnsureComponents();
@@ -139,6 +172,7 @@ namespace DarkFlare
                 return;
             }
 
+            _attackDirection = e.Direction;
             _animator.ResetTrigger(HitHash);
             _animator.SetTrigger(AttackHash);
         }

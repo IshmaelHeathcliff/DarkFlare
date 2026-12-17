@@ -1,5 +1,9 @@
 # 视觉资产清单
 
+## 0.7.3-alpha.4 角色与战斗表现
+
+[实景与逐方向预览](plan/archive/0.7.3/acceptance/actors/README.md)覆盖 388 张角色帧及 26 张战斗素材。原 52 个角色源图路径和 GUID 保持，原有 21 个片段继续控制动作时间。玩家及三类怪物各有 12 个姿势，每个姿势 8 个朝向。守卫与铁壳尸傀共用帧表，商人使用 4 帧待机。商摊人物及描边共用 Merchant 控制器。
+
 ## 0.7.3-alpha.2 地表
 
 [四类地表](maps/terrain-materials.md)各有两张 1254×1254 独立源图。原位替换后重新编译 256 个基础地块和 8 个变体。资源发布沿用 `maps/terrain/basic`。见[首件、拼缝与实景](plan/archive/0.7.3/acceptance/terrain/README.md)。
@@ -58,11 +62,12 @@
 
 | 家族 | 数量 | 画布 / PPU | 路径 | 运行时用途 |
 | --- | ---: | --- | --- | --- |
-| 玩家动画帧 | 12 | 128×128 / 64 | `Assets/Art/Sprites/Characters/Player/` | Player Idle / Move / Attack / Hit / Death |
-| 荒原游魂动画帧 | 12 | 128×128 / 64 | `Assets/Art/Sprites/Monsters/Basic/` | Monster Basic Animator |
-| 裂爪猎犬动画帧 | 12 | 128×128 / 64 | `Assets/Art/Sprites/Monsters/Swift/` | Monster Swift Animator |
-| 铁壳尸傀动画帧 | 12 | 128×128 / 64 | `Assets/Art/Sprites/Monsters/Heavy/` | Monster Heavy Animator |
-| 商人动画帧 | 4 | 128×128 / 64 | `Assets/Art/Sprites/NPCs/Merchant/` | Merchant Idle Animator |
+| 玩家动画帧 | 12 | 192×192 / 64 | `Assets/Art/Sprites/Characters/Player/` | Player Idle / Move / Attack / Hit / Death |
+| 荒原游魂动画帧 | 12 | 192×192 / 64 | `Assets/Art/Sprites/Monsters/Basic/` | Monster Basic Animator |
+| 裂爪猎犬动画帧 | 12 | 192×192 / 64 | `Assets/Art/Sprites/Monsters/Swift/` | Monster Swift Animator |
+| 铁壳尸傀动画帧 | 12 | 192×192 / 64 | `Assets/Art/Sprites/Monsters/Heavy/` | Monster Heavy Animator |
+| 八向补充帧 | 336 | 192×192 / 64 | `Assets/Art/Sprites/IsometricActors/` | 玩家与三类怪物的其余七向 |
+| 商人动画帧 | 4 | 192×192 / 64 | `Assets/Art/Sprites/NPCs/Merchant/` | Merchant Idle Animator |
 | 投射物与受击特效 | 23 | 96×96 / 64 | `Assets/Art/Sprites/Effects/Projectile/Arcane/`、`Assets/Art/Sprites/Effects/Hit/` | 飞行循环、独立命中、普通受击与暴击受击 |
 | 掉落稀有度环 | 1 | 96×96 / 100 | `Assets/Art/Sprites/Effects/effect_loot_rarity_ring.png` | 世界掉落旋转圆环，由运行时按稀有度着色 |
 | 装备图标 | 7 | 96×96 / 64 | `Assets/Art/Sprites/Items/Equipment/` | Addressables、世界掉落和全部物品 UI |
@@ -80,16 +85,16 @@
 
 ### 角色与 NPC
 
-- 52 帧共用 128×128、64 PPU、Pivot `(0.5, 12/128)`。
-- 迁移使用每个旧家族唯一的完整画布等比因子，并把旧对齐信息烘焙进像素；不得逐帧 fit-to-canvas。
-- 128×128 是为容纳玩家、荒原游魂和裂爪猎犬约 103–106 px 宽的 Attack Release 帧，避免 96×96 裁切。
+- 388 帧共用 192×192、64 PPU、Pivot `(0.5, 59/192)`。脚底投影中心位于距底 51 像素处，对应角色根下方 0.125 单位的原排序点。
+- 同一姿势按固定俯角从模型渲染不同方向，光源不随朝向翻转。
+- 画布为抬手、出手与倒地留出空间。遮挡判断使用玩家身体范围，避免扩大画布后误触发淡出。
 - Player、Basic、Swift、Heavy、Merchant 根 Scale 继续保留 `0.80 / 0.75 / 0.90 / 0.75 / 0.80`，因为根节点同时承载 Collider 和子节点。该例外不能用于新资产。
-- 文件名中的 `_se_` 统一表示运行时默认朝右。当前荒原游魂的既有 12 帧源像素实际朝左，因此 `Monster_Basic.prefab` 显式配置 `ActorAnimatorController._sourceFacesRight = false` 并在默认预览中水平翻转；移动时按该家族合同反向解析 `flipX`。该例外只属于整个 Basic 家族，禁止逐帧修改 Pivot、Transform 或单独翻转。未来若重制为原生朝右，必须一次性更新全族与 Prefab 合同。
+- 历史文件名中的 `_se_` 表示动画源帧。荒原游魂源图仍朝左下，其他源图朝右下。等距显示按帧表选方向，平面预览保留原翻转规则。
 
 ### 投射物、图标与 UI
 
-- 投射物交付画布固定 96×96；保留原 56×22 主体像素尺寸并居中补边，不做非整数放大。Projectile Prefab 根 Scale 0.25 保持不变。
-- 掉落稀有度环交付画布固定 96×96、100 PPU、Center Pivot；可见圆环为 80×80 px，四边透明留白 8 px。运行时保持 Transform Scale 1，以 55°/s 匀速顺时针旋转，不再复用 UI 槽位框或缩放脉冲。
+- 投射物交付画布固定 96×96；飞行主体 60×26，保持原显示尺寸。Projectile Prefab 根 Scale 0.25 保持不变。
+- 掉落稀有度环交付画布固定 96×96、100 PPU、Center Pivot；可见圆环为 86×86 px，四边透明留白 5 px。运行时保持 Transform Scale 1，以 55°/s 匀速顺时针旋转，不再复用 UI 槽位框或缩放脉冲。
 - 稀有度环使用同一张中性灰白 Sprite 着色：普通 `rgb(153,158,168)`、魔法 `rgb(92,138,220)`、稀有 `rgb(220,176,63)`、独特 `rgb(211,105,48)`，与 UI 稀有度语义一致。
 - 12 个固定 UI 图标交付画布固定 96×96；全家族统一使用 0.30 导出因子，再按 Alpha 加权中心放置，不按单图缩放。
 - 七件装备保持 96×96；只对战斧做整数平移以修正视觉中心，原路径、GUID 和 Addressables 所有权不变。
@@ -103,7 +108,11 @@
 - 三张基础地表 Tile 保持 512×512 Full-bleed，并通过共享边缘和对边一致性保证任意变体相邻；三张细节 Tile 使用同画布透明叠加。两层均不包含 Collider。
 - 世界血条背景与 Fill 统一为 64×8。
 
-## 自动化与审计
+## 当前审计
+
+运行 `tools/visual_slice/run_asset_audits.ps1`。同名家族优先使用 [0.7.3 合同](assets/visual-assets/alpha-0.7.3/manifests/)，其余沿用原合同。报告写入 `Temp/VisualAssetAudits/current/reports/`。下列早期迁移结果只对应当时的素材，旧生成脚本不能用于覆盖本版角色帧。
+
+## 早期迁移记录
 
 - 确定性生成脚本：`tools/visual_slice/prepare_assets.py`
 - 旧 GUID / fileID 与目标路径清单：`tools/visual_slice/asset_pipeline_manifest.json`
@@ -111,7 +120,7 @@
 - 静态合同：`Docs/docs/assets/visual-assets/alpha-0.1/manifests/`
 - 机器报告：运行审计时生成到 `Temp/VisualAssetAudits/alpha-0.1/reports/`，不纳入版本控制。
 
-当前 20 份正式静态 family 合同覆盖 115/115 个非地表 Tile PNG，无重复、无遗漏；六张地表 Tile 使用独立 Pilot / Family 合同和边缘审计。alpha 0.1.7 另保留四份已确认 Pilot 合同作为逐帧生成依据，不重复计入正式覆盖；所有审计均未通过放宽阈值或逐图缩放资产。
+当时 20 份正式静态 family 合同覆盖 115/115 个非地表 Tile PNG，无重复、无遗漏；六张地表 Tile 使用独立 Pilot / Family 合同和边缘审计。alpha 0.1.7 另保留四份已确认 Pilot 合同作为逐帧生成依据，不重复计入正式覆盖；所有审计均未通过放宽阈值或逐图缩放资产。
 
 关键量化结果：
 

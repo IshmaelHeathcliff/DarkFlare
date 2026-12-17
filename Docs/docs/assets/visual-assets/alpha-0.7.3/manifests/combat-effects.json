@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "family": "combat-effects",
+  "alpha_threshold": 8,
+  "canvas": {
+    "width": 96,
+    "height": 96
+  },
+  "alpha_required": true,
+  "assets": [
+    {"name":"effect_hit_critical_00","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_00.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_critical_01","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_01.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_critical_02","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_02.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_critical_03","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_03.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_critical_04","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_04.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_critical_05","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_critical_05.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_default_00","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_default_00.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_default_01","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_default_01.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_default_02","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_default_02.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_default_03","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_default_03.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_hit_default_04","image":"../../../../../../Assets/Art/Sprites/Effects/Hit/effect_hit_default_04.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_flight_e_00","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_00.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_flight_e_01","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_01.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_flight_e_02","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_02.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_flight_e_03","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_03.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_flight_e_04","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_04.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_flight_e_05","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Flight/effect_projectile_arcane_flight_e_05.png","visible_width":[60,60],"visible_height":[26,26],"edge_clearance":16},
+    {"name":"effect_projectile_arcane_impact_00","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_00.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_impact_01","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_01.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_impact_02","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_02.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_impact_03","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_03.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_impact_04","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_04.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4},
+    {"name":"effect_projectile_arcane_impact_05","image":"../../../../../../Assets/Art/Sprites/Effects/Projectile/Arcane/Impact/effect_projectile_arcane_impact_05.png","visible_width":[15,88],"visible_height":[15,88],"edge_clearance":4}
+  ],
+  "groups": []
+}

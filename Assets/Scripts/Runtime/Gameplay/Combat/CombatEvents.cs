@@ -92,6 +92,7 @@ namespace DarkFlare
     public struct ActorAttackedEvent
     {
         public CombatActor Actor;
+        public UnityEngine.Vector2 Direction { get; set; }
     }
 
     public struct ActorDamagedEvent

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "family": "actor-npc-merchant",
+  "alpha_threshold": 8,
+  "canvas": {
+    "width": 192,
+    "height": 192
+  },
+  "alpha_required": true,
+  "assets": [
+    {"name":"npc_merchant_idle_se_00","image":"../../../../../../Assets/Art/Sprites/NPCs/Merchant/npc_merchant_idle_se_00.png","visible_width":[40,130],"visible_height":[78,108],"visual_center_x":[65,127],"visual_center_y":[75,157],"alpha_coverage":[0.025,0.22],"edge_clearance":10,"group":"base"},
+    {"name":"npc_merchant_idle_se_01","image":"../../../../../../Assets/Art/Sprites/NPCs/Merchant/npc_merchant_idle_se_01.png","visible_width":[40,130],"visible_height":[78,108],"visual_center_x":[65,127],"visual_center_y":[75,157],"alpha_coverage":[0.025,0.22],"edge_clearance":10,"group":"base"},
+    {"name":"npc_merchant_idle_se_02","image":"../../../../../../Assets/Art/Sprites/NPCs/Merchant/npc_merchant_idle_se_02.png","visible_width":[40,130],"visible_height":[78,108],"visual_center_x":[65,127],"visual_center_y":[75,157],"alpha_coverage":[0.025,0.22],"edge_clearance":10,"group":"base"},
+    {"name":"npc_merchant_idle_se_03","image":"../../../../../../Assets/Art/Sprites/NPCs/Merchant/npc_merchant_idle_se_03.png","visible_width":[40,130],"visible_height":[78,108],"visual_center_x":[65,127],"visual_center_y":[75,157],"alpha_coverage":[0.025,0.22],"edge_clearance":10,"group":"base"}
+  ],
+  "groups": [{"name":"base","max_width_delta":3,"max_height_delta":4,"max_visual_center_x_delta":1,"max_visual_center_y_delta":3,"max_bottom_margin_delta":2}]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "family": "loot-rarity-effects",
+  "alpha_threshold": 8,
+  "canvas": {
+    "width": 96,
+    "height": 96
+  },
+  "alpha_required": true,
+  "assets": [
+    {"name":"effect_loot_rarity_ring","image":"../../../../../../Assets/Art/Sprites/Effects/effect_loot_rarity_ring.png","visible_width":[86,86],"visible_height":[86,86],"visual_center_x":[47,49],"visual_center_y":[47,49],"edge_clearance":5}
+  ],
+  "groups": []
+}

@@ -126,20 +126,28 @@ namespace DarkFlare.Tests
             Assert.IsNull(Street(), "野外不应带入城镇铺装");
             Assert.IsNotNull(sorting.Projection);
             Assert.AreSame(maps.Active.Street.Projection, sorting.Projection);
-            yield return null;
-            foreach (MonsterController monster in UnityEngine.Object.FindObjectsByType<MonsterController>())
-            {
-                Transform display = monster.transform.Find("Projected visual");
-                Assert.IsNotNull(display);
-                Assert.IsNotNull(display.Find("HealthBar"));
-                Assert.Less(Vector2.Distance(display.position, sorting.Projection.Project(monster.transform.position)), .02f);
-            }
+            yield return CheckProjectedMonsters(sorting).ToCoroutine();
             yield return Change(host, "map:town", "return");
             Assert.IsNotNull(Street());
             Assert.AreSame(maps.Active.Street.Projection, sorting.Projection);
             Assert.AreEqual(townSize, Camera.main.orthographicSize);
             Assert.AreSame(session, host.CurrentSession);
             Assert.AreSame(player, UnityEngine.Object.FindAnyObjectByType<PlayerController>());
+        }
+
+        static async UniTask CheckProjectedMonsters(WorldSortingSystem sorting)
+        {
+            // 物理移动后，等 WorldSortingRunner 在 LastPreLateUpdate 完成同帧显示同步。
+            await UniTask.Yield(PlayerLoopTiming.PostLateUpdate, Application.exitCancellationToken);
+            MonsterController[] monsters = UnityEngine.Object.FindObjectsByType<MonsterController>();
+            Assert.IsNotEmpty(monsters);
+            foreach (MonsterController monster in monsters)
+            {
+                Transform display = monster.transform.Find("Projected visual");
+                Assert.IsNotNull(display);
+                Assert.IsNotNull(display.Find("HealthBar"));
+                Assert.Less(Vector2.Distance(display.position, sorting.Projection.Project(monster.transform.position)), .02f, monster.name);
+            }
         }
 
         [UnityTest]

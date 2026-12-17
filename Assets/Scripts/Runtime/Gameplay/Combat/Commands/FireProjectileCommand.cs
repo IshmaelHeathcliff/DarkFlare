@@ -149,7 +149,7 @@ namespace DarkFlare
                 try { this.GetSystem<CombatSystem>().PublishResourceChanges(_owner, before, ActorResourceChangeReason.SkillCost); }
                 finally
                 {
-                    try { this.SendEvent(new ActorAttackedEvent { Actor = _owner }); }
+                    try { this.SendEvent(new ActorAttackedEvent { Actor = _owner, Direction = _direction }); }
                     finally
                     {
                         if (_commitCooldown != null)

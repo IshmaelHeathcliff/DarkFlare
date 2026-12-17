@@ -50,6 +50,38 @@ namespace DarkFlare.Tests
         }
 
         [Test]
+        public void DirectionalFrames_PreservePhaseAcrossTurnsAndKeepIdleFacing()
+        {
+            var projection = new IsometricProjection(2f, 1f);
+            for (int i = 0; i < 8; i++)
+            {
+                float angle = i * Mathf.PI / 4f;
+                var input = new Vector2(Mathf.Sin(angle), -Mathf.Cos(angle));
+                Assert.AreEqual(i, ActorDirectionSet.Facing(projection.Project(projection.LogicalDirection(input)), (i + 1) % 8));
+                Assert.AreEqual(i, ActorDirectionSet.Facing(Vector2.zero, i));
+            }
+
+            foreach (string name in new[] { "Player", "Monster_Basic", "Monster_Swift", "Monster_Heavy", "Boss_Guardian" })
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Prefabs/Combat/{name}.prefab");
+                var actor = new SerializedObject(prefab.GetComponent<ActorAnimatorController>());
+                var set = (ActorDirectionSet)actor.FindProperty("_directions").objectReferenceValue;
+                Assert.IsNotNull(set, name);
+                foreach (AnimationClip clip in prefab.GetComponent<Animator>().runtimeAnimatorController.animationClips)
+                {
+                    var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single(b => b.propertyName == "m_Sprite");
+                    foreach (ObjectReferenceKeyframe key in AnimationUtility.GetObjectReferenceCurve(clip, binding))
+                    {
+                        var source = (Sprite)key.value;
+                        Sprite[] frames = Enumerable.Range(0, 8).Select(d => set.Resolve(source, d)).ToArray();
+                        Assert.AreEqual(8, frames.Distinct().Count(), clip.name);
+                        Assert.IsTrue(frames.All(f => f != null && f.pivot == source.pivot && f.pixelsPerUnit == source.pixelsPerUnit), clip.name);
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void ActorPrefabs_KeepDeathVisibleUntilAnimationFinishes()
         {
             GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);

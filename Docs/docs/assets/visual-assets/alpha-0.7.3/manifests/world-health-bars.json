@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "family": "world-health-bars",
+  "alpha_threshold": 8,
+  "canvas": {
+    "width": 64,
+    "height": 8
+  },
+  "alpha_required": true,
+  "assets": [
+    {"name":"world_health_bar_background","image":"../../../../../../Assets/Art/Sprites/UI/Phase5/world_health_bar_background.png","visible_width":[64,64],"visible_height":[8,8],"visual_center_x":[32,32],"visual_center_y":[4,4],"edge_clearance":0},
+    {"name":"world_health_bar_fill","image":"../../../../../../Assets/Art/Sprites/UI/Phase5/world_health_bar_fill.png","visible_width":[60,60],"visible_height":[4,4],"visual_center_x":[32,32],"visual_center_y":[4,4],"edge_clearance":2}
+  ],
+  "groups": []
+}

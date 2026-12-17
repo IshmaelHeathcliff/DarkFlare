@@ -39,7 +39,8 @@ namespace DarkFlare
             scale.x *= normalized;
             _fillRenderer.transform.localScale = scale;
             Vector3 position = _baseFillPosition;
-            position.x -= _baseFillScale.x * (1f - normalized) * 0.48f;
+            // 64 像素画布两侧各留 2 像素金属边框，缩放时固定填充左端。
+            position.x -= _baseFillScale.x * (1f - normalized) * (30f / 64f);
             _fillRenderer.transform.localPosition = position;
         }
 

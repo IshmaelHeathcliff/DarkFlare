@@ -25,6 +25,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 124088870868226219}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -107,7 +108,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: 
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 24db15881baef0448b5f8d170676bf1d, type: 2}
   m_sharedMaterial: {fileID: 8719198604984635941, guid: 24db15881baef0448b5f8d170676bf1d, type: 2}
   m_fontSharedMaterials: []
@@ -161,6 +162,7 @@ MonoBehaviour:
   checkPaddingRequired: 0
   m_isRichText: 1
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -207,7 +209,7 @@ Transform:
   m_GameObject: {fileID: 1248983194059147815}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.464, z: 0}
+  m_LocalPosition: {x: 0, y: 1.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -667,6 +669,7 @@ MonoBehaviour:
   _sourceFacesRight: 0
   _movementThreshold: 0.05
   _behaviorDrivenAttack: 1
+  _directions: {fileID: 11400000, guid: bdd3d87cc7e497046ac4a22cf235dba3, type: 2}
 --- !u!114 &3012531206755517350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -713,7 +716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DarkFlare.Runtime::DarkFlare.MonsterAffixVisual
   _actor: {fileID: 8846293484581082715}
   _label: {fileID: 6512159066133864935}
-  _labelLocalPosition: {x: 0, y: 1.1, z: 0}
+  _labelLocalPosition: {x: 0, y: 1.98, z: 0}
   _fontSize: 1.65
 --- !u!210 &1847211532596361756
 SortingGroup:

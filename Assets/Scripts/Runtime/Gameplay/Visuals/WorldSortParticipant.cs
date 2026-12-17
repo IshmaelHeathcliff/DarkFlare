@@ -33,6 +33,7 @@ namespace DarkFlare
         Transform _display;
         SpriteRenderer _source;
         SpriteRenderer _projected;
+        ActorAnimatorController _actorAnimation;
         bool _projectile;
         SpriteRenderer[] _occluders;
         float _opacity = 1f;
@@ -160,8 +161,9 @@ namespace DarkFlare
         internal void FadeOverPlayer(WorldSortParticipant player)
         {
             if (_occluders == null || player._projected == null) { return; }
-            Bounds bounds = player._projected.bounds;
-            bounds.Expand(new Vector3(0.25f, 0.25f, 1f));
+            // 用脚底以上的身体范围判定，出手帧的透明留白不应触发整面墙淡出。
+            var bounds = new Bounds(player._display.TransformPoint(0f, .54f, 0f),
+                Vector3.Scale(player._display.lossyScale, new Vector3(.92f, 1.46f, 1f)));
             float target = 1f;
             if (_sortKey.CompareTo(player.SortKey) > 0)
             {
@@ -208,6 +210,7 @@ namespace DarkFlare
                 // 角色动画直接写在刚体根的 SpriteRenderer 上，显示层跟随当前帧。
                 if (TryGetComponent(out _source))
                 {
+                    _actorAnimation = GetComponent<ActorAnimatorController>();
                     _projected = _display.gameObject.AddComponent<SpriteRenderer>();
                     _projected.sharedMaterial = _source.sharedMaterial;
                     _projected.sortingLayerID = _source.sortingLayerID;
@@ -225,9 +228,10 @@ namespace DarkFlare
             {
                 _source.forceRenderingOff = projection != null;
                 _projected.enabled = projection != null && _source.enabled;
-                _projected.sprite = _source.sprite;
+                Sprite frame = _actorAnimation != null ? _actorAnimation.ProjectFrame(_source.sprite, projection) : null;
+                _projected.sprite = frame != null ? frame : _source.sprite;
                 _projected.color = _source.color;
-                _projected.flipX = _source.flipX;
+                _projected.flipX = frame == null && _source.flipX;
                 _projected.flipY = _source.flipY;
             }
             return target - origin;

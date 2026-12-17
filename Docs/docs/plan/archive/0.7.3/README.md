@@ -7,3 +7,4 @@
 | 0.7.3-alpha.1 | [城镇投影、操作与街角](plans/phase-1-town.md) | [实景、输入、录像与回归](acceptance/town/README.md) |
 | 0.7.3-alpha.2 | [四类地表与等距地图工作台](plans/phase-2-terrain.md) | [地表实景、工作台、沿岸录像及回归](acceptance/terrain/README.md) |
 | 0.7.3-alpha.3 | [双地图等距建筑与陈设](plans/phase-3-buildings.md) | [回城门、石墙、树群、工作台与录像](acceptance/buildings/README.md) |
+| 0.7.3-alpha.4 | [角色与战斗表现](plans/phase-4-actors.md) | [八向预览、双地图实录、资产检查与回归](acceptance/actors/README.md) |

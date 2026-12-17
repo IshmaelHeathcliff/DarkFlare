@@ -59,9 +59,13 @@ namespace DarkFlare.Tests
             Assert.IsNotNull(collider);
             AssertState(animator, "Idle");
 
-            architecture.SendEvent(new ActorAttackedEvent { Actor = actor });
+            architecture.SendEvent(new ActorAttackedEvent { Actor = actor, Direction = Vector2.one.normalized });
             yield return new WaitForSeconds(0.08f);
             AssertState(animator, "Attack");
+            var projected = player.transform.Find("Projected visual").GetComponent<SpriteRenderer>();
+            Assert.IsFalse(projected.flipX);
+            Assert.AreEqual(4, player.GetComponent<ActorAnimatorController>().DisplayDirection, "逻辑对角线出手应朝屏幕正上方");
+            Assert.AreNotSame(renderer.sprite, projected.sprite);
 
             DamageResult hit = CreateDamageResult(5f);
             architecture.SendEvent(new ActorDamagedEvent { Actor = actor, Result = hit });

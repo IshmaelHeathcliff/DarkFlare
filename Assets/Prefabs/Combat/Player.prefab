@@ -247,6 +247,8 @@ MonoBehaviour:
   _renderer: {fileID: 387292515771217056}
   _sourceFacesRight: 1
   _movementThreshold: 0.05
+  _behaviorDrivenAttack: 0
+  _directions: {fileID: 11400000, guid: bf976681bed2e3744b4aa30e6320ea4c, type: 2}
 --- !u!114 &5237537631975751928
 MonoBehaviour:
   m_ObjectHideFlags: 0

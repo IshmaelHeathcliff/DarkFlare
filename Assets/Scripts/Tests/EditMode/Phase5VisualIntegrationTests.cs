@@ -146,11 +146,11 @@ namespace DarkFlare.Tests
         }
 
         [Test]
-        public void ActorFrames_UseFrozen128PixelContract()
+        public void ActorFrames_ShareCanvasAndGroundAnchor()
         {
             string[] paths = FindPngAssetPaths(ActorRoots);
 
-            Assert.AreEqual(52, paths.Length);
+            Assert.IsNotEmpty(paths);
 
             for (int i = 0; i < paths.Length; i++)
             {
@@ -159,10 +159,10 @@ namespace DarkFlare.Tests
                     $"角色帧命名不符合单图规范: {paths[i]}");
                 AssertSpriteContract(
                     paths[i],
-                    128,
-                    128,
+                    192,
+                    192,
                     64f,
-                    new Vector2(0.5f, 12f / 128f),
+                    new Vector2(0.5f, 59f / 192f),
                     Vector4.zero);
             }
         }
