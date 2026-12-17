@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "duration": 451.22,
+  "summary": {
+    "total": 121,
+    "passed": 120,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "id": "c13fb557d8b14434bf69d5fb8a01ba18",
+  "failures": {
+    "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.ShopPurchase_UsesGridAndRestoresNeighborFocusFeedbackAndTooltip",
+    "message": "  qps-ploc 1920×1080 Label '[Ñö Šûƒƒîẋéšî②①ƒǫļĴÝŵƒý]': 换行文本被纵向裁切；元素 (x:1573.00, y:766.00, width:312.00, height:25.00)，容器 (x:1571.00, y:762.00, width:318.00, height:31.00)\r\n  Expected: less than or equal to 19.0f\r\n  But was:  21.0f\r\n"
+  }
+}

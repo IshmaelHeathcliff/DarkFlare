@@ -4,9 +4,11 @@
 
 ## 当前落地范围
 
+0.7.3-alpha.5 的[实机样例](plan/archive/0.7.3/acceptance/ui/README.md)覆盖战斗栏、物品窗口、棋盘与应用菜单。黑石底、旧铁边、暗金角钉共用原有九宫格。主操作与激活页签用暗红底，焦点用亮金边，禁用保留灰字。槽位左边标品质，悬停只提亮内框，确认选中才使用整圈金边。
+
 独立物品窗口、HUD、详情和应用 Shell 共享炭黑内底、旧铁轮廓、少量金铜强调。0.3.3 补齐正式按钮与槽位底板，复用原窗口 / HUD 底板统一其余面板；内容、状态与布局继续由 UI Toolkit 管理。
 
-`Theme.uss` 保留基础主题，`Components.uss` 集中公共材质、颜色与交互状态，由 Main / Shell 在模块样式之后显式加载。窗口、详情、HUD 和表单布局保留模块所有权。运行时下拉菜单挂在 Panel 根部，其规则位于共享 `UnityDefaultRuntimeTheme.tss`，避免依赖 Shell 内容节点。背景不增加 VisualElement，没有新增命中或导航节点；物品选择和投放目标使用独立语义。
+`Theme.uss` 保留基础主题，`Components.uss` 集中公共材质、颜色与交互状态，由 Main / Shell 在模块样式之后显式加载。窗口、详情、HUD 和表单布局保留模块所有权。运行时下拉菜单挂在 Panel 根部，其规则位于共享 `UnityDefaultRuntimeTheme.tss`，避免依赖 Shell 内容节点。战斗栏翼饰使用忽略命中的装饰节点，背景不参与导航；物品选择和投放目标使用独立语义。
 
 ## 已验证基础规格
 
@@ -20,13 +22,13 @@
 | 底板 | `ui_item_window_base.png`，1254×1254 原图直接导入，无裁切或重采样 |
 | 导入 | Sprite Single、Full Rect、Point、PPU 100、中心 Pivot、无压缩、无 Mipmap、sRGB、Clamp |
 | 九宫格 | 四边 Border 96 源像素，Slice Scale 0.125；保护区约 12 屏幕像素 |
-| 装饰保护 | 角部独特元素在 88×88 内，切线留出至少 8 源像素；中部暗色近均匀，长边无独特纹理 |
+| 装饰保护 | 角部独特元素在 91×91 内，切线留出至少 5 源像素；中部暗色近均匀，长边无独特纹理 |
 | 字体层级 | 窗口标题 20；来源物品与正文通常 16；操作反馈 14；物品详情沿用可完整显示六词缀的布局 |
 | 关闭入口 | 36×32 的固定按钮，22×22 既有图标；本地化 tooltip，保留输入和焦点行为 |
 | 当前属性摘要 | 背包三主属性紧凑排列；标题栏图标打开独立详情，穿脱行与摘要完整可见 |
 | 独立属性 | 440 px 窗口复用正式底板；五组折叠、行内解释换行、深色滚动条，标题 / 关闭与其他窗口对齐 |
 
-精确生成约束与量化结果见[资产合同](plan/archive/0.3.0/acceptance/visual-pilot/asset-contract.md)及[单图 manifest](plan/archive/0.3.0/acceptance/visual-pilot/panel-manifest.json)。源图较大不代表边框使用同样粗的屏幕尺寸；UI Slice Scale 与 PPU 分别记录，不能互相替代。
+初版生成约束与量化结果见[资产合同](plan/archive/0.3.0/acceptance/visual-pilot/asset-contract.md)及[单图 manifest](plan/archive/0.3.0/acceptance/visual-pilot/panel-manifest.json)。源图较大不代表边框使用同样粗的屏幕尺寸；UI Slice Scale 与 PPU 分别记录，不能互相替代。
 
 ## 状态语义
 

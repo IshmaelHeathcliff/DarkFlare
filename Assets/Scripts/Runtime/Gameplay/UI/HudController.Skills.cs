@@ -65,6 +65,7 @@ namespace DarkFlare
         {
             bool interactive = _input.IsGameplayEnabled;
             _uiPanel.Root.Q("hud-flames").EnableInClassList("hud-flames--hidden", !interactive);
+            _uiPanel.Root.Q("hud-combat-row").EnableInClassList("hud-combat-row--paused", !interactive);
             if (!interactive) { CloseDetails(); }
             IReadOnlyList<PlayerSkillState> slots = this.SendQuery(new GetPlayerSkillsQuery());
             ApplySkill(_skills[0], this.SendQuery(new GetPlayerNormalSkillQuery()), RuntimeSnapshot);

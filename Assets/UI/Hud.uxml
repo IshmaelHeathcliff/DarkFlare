@@ -9,6 +9,7 @@
 <ui:Label name="hud-health-state" class="hud-resource-state" picking-mode="Ignore" />
 </ui:VisualElement>
 <ui:VisualElement name="hud-center" class="hud-center" picking-mode="Ignore">
+<ui:VisualElement class="hud-crown" picking-mode="Ignore" />
 <ui:VisualElement class="hud-actions" picking-mode="Ignore"><ui:VisualElement name="hud-normal" class="hud-skill-slot hud-pointer-interaction" focusable="false">
 <ui:Label name="hud-attack-binding" class="hud-binding input-binding-token" picking-mode="Ignore" />
 <ui:VisualElement class="hud-icon-frame" picking-mode="Ignore">

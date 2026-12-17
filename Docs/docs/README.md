@@ -80,7 +80,7 @@
 - [0.7.3-alpha 等距世界与整体美术重制（阶段四完成）](./plan/alpha-0.7.3-visual-plan.md)
 - [0.7.3-alpha.3 双地图等距建筑与陈设（已完成）](plan/archive/0.7.3/acceptance/buildings/README.md)
 - [0.7.3-alpha.4 角色与战斗表现（已完成）](plan/archive/0.7.3/acceptance/actors/README.md)
-- [0.7.3-alpha.5 战斗 HUD 与界面美术重制（计划）](plan/alpha-0.7.3/phase-5-ui.md)
+- [0.7.3-alpha.5 战斗 HUD 与界面美术重制（已完成）](plan/archive/0.7.3/acceptance/ui/README.md)
 - [0.7.3-alpha.2 四类地表与等距地图工作台（已完成）](plan/archive/0.7.3/acceptance/terrain/README.md)
 - [0.7.3-alpha.1 城镇投影、操作与街角验收](plan/archive/0.7.3/README.md)
 
@@ -163,5 +163,5 @@
 
 ## 说明
 
-当前项目已完成首版最小循环、初步体验优化及 Alpha 0.1–0.4 已归档计划，Alpha 0.5 的地图基础、编辑器、世界层级、双地图、批量导航与综合交付，以及 Alpha 0.6 的行为、Boss、有限刷怪、手动重置与 Editor 综合交付均已完成。Alpha 0.7 已完成 SemVer、棋盘几何、道具 / 能量瓶、成长与六键技能阶段，当前运行 `0.7.3-alpha.4`，core 15。双地图采用等距建筑及八向角色动画，0.7 里程碑继续推进。已完成的执行计划统一保存在 `Docs/docs/plan/archive/`。
+当前项目已完成首版最小循环、初步体验优化及 Alpha 0.1–0.4 已归档计划，Alpha 0.5 的地图基础、编辑器、世界层级、双地图、批量导航与综合交付，以及 Alpha 0.6 的行为、Boss、有限刷怪、手动重置与 Editor 综合交付均已完成。Alpha 0.7 已完成 SemVer、棋盘几何、道具 / 能量瓶、成长与六键技能阶段，当前运行 `0.7.3-alpha.5`，core 15。双地图采用等距建筑及八向角色动画，0.7 里程碑继续推进。已完成的执行计划统一保存在 `Docs/docs/plan/archive/`。
 后续新增系统、配置或流程时，应优先更新对应文档，避免 `Docs/docs/` 与实现脱节。游戏设计文档位于 `Docs/design/`，不属于 Agent 的常规维护范围。

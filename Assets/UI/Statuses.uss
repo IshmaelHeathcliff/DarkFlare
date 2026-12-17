@@ -1,9 +1,9 @@
 .status-hud { position: absolute; top: 16px; right: 16px; width: 512px; max-width: 40%; align-items: flex-end; }
 .status-icons { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
-.status-icon { width: 58px; height: 64px; padding: 2px; margin: 3px; background-color: rgb(23, 28, 32); border-width: 1px; border-color: rgb(105, 84, 56); font-size: 11px; white-space: normal; }
-.status-icon:hover, .status-icon:focus { border-color: rgb(98, 216, 255); background-color: rgb(43, 51, 57); }
+.status-icon { width: 58px; height: 64px; padding: 2px; margin: 3px; background-color: rgb(11, 10, 14); border-width: 1px; border-color: rgb(105, 84, 56); font-size: 11px; white-space: normal; }
+.status-icon:hover, .status-icon:focus { border-color: rgb(255, 199, 111); background-color: rgb(63, 23, 22); }
 .status-icon-picture { width: 40px; height: 40px; align-self: center; -unity-background-scale-mode: scale-to-fit; }
-.status-icon-count { position: absolute; right: 3px; top: 1px; color: rgb(255, 239, 200); font-size: 14px; -unity-font-style: bold; }
+.status-icon-count { position: absolute; right: 3px; top: 1px; -unity-text-outline-width: 2px; -unity-text-outline-color: black; color: rgb(255, 239, 200); font-size: 14px; -unity-font-style: bold; }
 .status-icon-time { position: absolute; bottom: 2px; left: 2px; right: 2px; -unity-text-align: middle-center; font-size: 13px; }
 .status-window { display: none; width: 940px; height: 540px; padding: 16px; align-self: center; }
 .status-body { flex-direction: row; flex-grow: 1; margin-top: 12px; }
@@ -25,5 +25,5 @@
 
 #status-hud-icons { width: 100%; justify-content: flex-end; }
 .status-visibility-toggle { min-height: 36px; max-width: 320px; padding: 4px 10px; margin-right: 8px; white-space: normal; font-size: 14px; flex-shrink: 0; }
-#status-hud-visibility-toggle { margin-right: 3px; margin-bottom: 4px; }
+#status-hud-visibility-toggle { background-color: rgb(19,16,18); color: rgb(236,211,169); border-color: rgb(119,94,65); margin-right: 3px; margin-bottom: 4px; }
 .status-window > .item-window-header { height: auto; min-height: 44px; flex-shrink: 0; }

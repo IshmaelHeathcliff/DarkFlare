@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "duration": 3.12,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "id": "f24a56894dd94c9fa28d57bd93bab419",
+  "failures": {
+    "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.ShopPurchase_UsesGridAndRestoresNeighborFocusFeedbackAndTooltip",
+    "message": "  六词缀末项换行后被裁切\r\n  Expected: less than or equal to 2.0f\r\n  But was:  1593.0f\r\n"
+  }
+}

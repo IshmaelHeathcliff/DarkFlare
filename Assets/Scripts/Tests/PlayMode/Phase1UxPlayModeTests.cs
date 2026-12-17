@@ -1454,15 +1454,25 @@ namespace DarkFlare.Tests
                 yield return null;
                 yield return null;
                 VisualElement tooltip = root.Q<VisualElement>("item-tooltip");
-                VisualElement tooltipDetail = root.Q<VisualElement>("item-tooltip-detail");
+                VisualElement tooltipDetail = tooltip.Q<VisualElement>("item-tooltip-detail");
                 ItemDetailView denseDetailView = new ItemDetailView(tooltipDetail, host.Localization);
                 denseDetailView.Show(CreateDenseDetail(purchasedItem), null);
                 tooltip.style.display = DisplayStyle.Flex;
                 tooltip.style.visibility = Visibility.Visible;
                 yield return null;
                 yield return null;
-                VisualElement suffixList = root.Q<VisualElement>("item-detail-suffix-list");
+                VisualElement suffixList = tooltipDetail.Q<VisualElement>("item-detail-suffix-list");
                 VisualElement lastAffix = suffixList[suffixList.childCount - 1];
+                Label longModifier = lastAffix.Q<Label>(className: "item-detail-affix-content");
+                longModifier.text = "[!! Damage increased by 125% when attacking an enemy affected by burning or bleeding with a projectile at close range !!]";
+                yield return null;
+                yield return null;
+                Assert.IsTrue(HasVisibleHierarchy(longModifier), "六词缀样例必须在可见详情中检查");
+                Assert.Greater(longModifier.contentRect.width, 0f);
+                Vector2 wrapped = longModifier.MeasureTextSize(longModifier.text, longModifier.contentRect.width,
+                    VisualElement.MeasureMode.AtMost, 0f, VisualElement.MeasureMode.Undefined);
+                Assert.Greater(wrapped.y, longModifier.resolvedStyle.fontSize * 2, "固定长词缀必须触发多行排版");
+                Assert.LessOrEqual(wrapped.y, longModifier.contentRect.height + 2f, "六词缀末项换行后被裁切");
                 Assert.IsTrue(tooltipDetail.ClassListContains("item-detail--dense"), "六词缀详情未进入紧凑排版");
                 Assert.LessOrEqual(
                     lastAffix.worldBound.yMax,

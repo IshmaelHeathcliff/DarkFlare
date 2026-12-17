@@ -1,5 +1,7 @@
 # 物品 UI 工作台
 
+0.7.3-alpha.5 的[背包与交易实景](plan/archive/0.7.3/acceptance/ui/README.md)使用新槽框与九宫格。物品图标继续按配置加载，焦点、已选物、跨格投放的边框规则由 Components.uss 管理。详情中每条词缀的正文与说明单独按内容换行，禁用纵向压缩。商店回归在固定六词缀详情的最后一条写入多行长描述，同时检查文字高度和详情底边。
+
 [玩家棋盘](skill-board/player-board.md)与背包并排，进入时保存已有窗口组合，退出时恢复有效组合。棋盘来源 / 投放目标扩展原 ItemInteractionSession 与 ItemActionRouter；候选连接、中心瓶确认和单件拆卸继续走正式预检事务。
 
 ## 模块职责

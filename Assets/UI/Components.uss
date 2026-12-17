@@ -1,10 +1,10 @@
 /* Shared material and interaction states; layout remains in module styles. */
 .game-ui-root, .application-shell {
-  --ui-text: rgb(230,214,184);
-  --ui-muted: rgb(164,158,146);
-  --ui-edge: rgb(100,88,67);
-  --ui-focus: rgb(231,186,103);
-  --ui-danger: rgb(217,116,101);
+  --ui-text: rgb(244,231,210);
+  --ui-muted: rgb(191,189,188);
+  --ui-edge: rgb(84,80,76);
+  --ui-focus: rgb(255,204,103);
+  --ui-danger: rgb(248,131,112);
   --ui-valid: rgb(116,194,142);
   --ui-surface: rgb(22,25,29);
   --ui-control: url("project://database/Assets/Art/Sprites/UI/Frames/ui_control_base.png?fileID=21300000&guid=228abfc658c026947a8a34cdcfdc7ef1&type=3");
@@ -12,7 +12,7 @@
 .game-ui-root Button, .application-shell Button {
   background-image: var(--ui-control);
   -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-slice-scale: 0.125px;
-  -unity-background-image-tint-color: rgb(170,164,151);
+  -unity-background-image-tint-color: rgb(162,168,183);
   background-color: var(--ui-surface);
   color: var(--ui-text);
   border-width: 1px; border-color: var(--ui-edge);
@@ -24,10 +24,10 @@
 }
 .game-ui-root Button:focus, .application-shell Button:focus {
   border-color: var(--ui-focus);
-  -unity-background-image-tint-color: rgb(220,194,145);
+  -unity-background-image-tint-color: rgb(255,216,151);
 }
 .game-ui-root Button:active, .application-shell Button:active {
-  -unity-background-image-tint-color: rgb(115,106,87);
+  -unity-background-image-tint-color: rgb(154,84,61);
   border-color: var(--ui-focus);
   scale: 1 1;
 }
@@ -40,7 +40,7 @@
 .game-ui-root .game-menu-tab--active,
 .application-shell .front-end-action--primary,
 .application-shell .application-dialog-action--primary {
-  -unity-background-image-tint-color: rgb(242,191,107);
+  -unity-background-image-tint-color: rgb(255,78,70);
   border-color: var(--ui-focus); color: rgb(249,228,191);
 }
 .game-ui-root #item-discard-zone, .game-ui-root #game-menu-return-front-end,
@@ -52,7 +52,7 @@
 .game-ui-root .inventory-equipment-slot, .game-ui-root .item-source-row,
 .game-ui-root .crafting-input-slot {
   border-width: 1px; border-color: rgb(78,72,61);
-  -unity-background-image-tint-color: rgb(132,135,137);
+  -unity-background-image-tint-color: rgb(164,172,188);
 }
 .game-ui-root .inventory-item:focus, .game-ui-root .shop-item:focus,
 .game-ui-root .inventory-equipment-slot:focus, .game-ui-root .item-source-row:focus,
@@ -60,7 +60,7 @@
 .game-ui-root .inventory-item:hover, .game-ui-root .shop-item:hover,
 .game-ui-root .inventory-equipment-slot:hover, .game-ui-root .item-source-row:hover {
   border-color: rgb(78,72,61);
-  -unity-background-image-tint-color: rgb(132,135,137);
+  -unity-background-image-tint-color: rgb(198,191,164);
 }
 .game-ui-root .inventory-item--selected, .game-ui-root .shop-item--selected,
 .game-ui-root .inventory-equipment-slot--selected, .game-ui-root .item-source-row--selected,
@@ -68,7 +68,7 @@
 .game-ui-root .inventory-equipment-slot--selected:focus, .game-ui-root .item-source-row--selected:focus,
 .game-ui-root .inventory-item--selected:hover, .game-ui-root .shop-item--selected:hover,
 .game-ui-root .inventory-equipment-slot--selected:hover, .game-ui-root .item-source-row--selected:hover {
-  border-color: var(--ui-focus); -unity-background-image-tint-color: rgb(216,177,113);
+  border-color: var(--ui-focus); -unity-background-image-tint-color: rgb(255,199,95);
 }
 
 /* Recessed item surfaces share one Sprite, independent of item content. */
@@ -79,7 +79,7 @@
   -unity-slice-left: 32; -unity-slice-right: 32; -unity-slice-top: 32; -unity-slice-bottom: 32; -unity-slice-scale: 0.125px;
   border-radius: 0;
 }
-.game-ui-root .inventory-cell { background-color: rgb(17,21,25); border-color: rgb(53,54,51); }
+.game-ui-root .inventory-cell { background-color: rgb(9,11,16); border-color: rgb(58,59,62); }
 .game-ui-root .inventory-item--magic { border-left-color: rgb(92,138,220); }
 .game-ui-root .inventory-item--rare { border-left-color: rgb(220,176,63); }
 .game-ui-root .inventory-item--unique { border-left-color: rgb(211,105,48); }
@@ -123,7 +123,7 @@
 .game-ui-root .item-source-section, .game-ui-root .crafting-selection-card,
 .game-ui-root .item-operation-bar, .game-ui-root .hud-center,
 .application-shell .application-settings-section {
-  border-radius: 0; background-color: rgb(15,19,23); border-color: rgb(78,70,57);
+  border-radius: 0; background-color: rgb(12,13,17); border-color: rgb(78,70,57);
 }
 .game-ui-root .item-workbench-section-header,
 .application-shell .application-settings-header {
@@ -131,9 +131,9 @@
 }
 .game-ui-root .item-detail-group-title,
 .application-shell .application-settings-section-title {
-  color: rgb(217,181,119);
+  color: rgb(241,199,126);
 }
-.application-shell .application-settings-binding-row { background-color: rgb(25,28,31); }
+.application-shell .application-settings-binding-row { background-color: rgb(20,19,22); }
 .application-shell .application-settings-binding-name,
 .application-shell .application-dialog-message, .application-shell .application-busy-label,
 .application-shell .application-settings-slider, .application-shell .application-settings-toggle,
@@ -143,13 +143,13 @@
 /* Shared form controls: keep Unity's navigation, value and popup behavior. */
 .application-shell .unity-base-popup-field__input,
 .application-shell .unity-text-field__input {
-  background-color: rgb(17,21,25); border-width: 1px; border-color: var(--ui-edge);
+  background-color: rgb(9,10,14); border-width: 1px; border-color: var(--ui-edge);
   border-radius: 0; color: var(--ui-text);
 }
 .application-shell .unity-base-popup-field:focus .unity-base-popup-field__input,
 .application-shell .unity-text-field:focus .unity-text-field__input { border-color: var(--ui-focus); }
 .application-shell .unity-toggle__input > .unity-toggle__checkmark {
-  background-color: rgb(17,21,25); border-width: 1px; border-color: var(--ui-edge);
+  background-color: rgb(9,10,14); border-width: 1px; border-color: var(--ui-edge);
   border-radius: 0; -unity-background-image-tint-color: var(--ui-focus);
 }
 .application-shell Toggle:focus .unity-toggle__checkmark,
@@ -158,7 +158,7 @@
 .game-ui-root .unity-base-slider__tracker { background-color: rgb(39,37,32); border-radius: 0; }
 .application-shell .unity-base-slider__dragger,
 .game-ui-root .unity-base-slider__dragger {
-  background-color: rgb(126,102,64); border-width: 1px; border-color: rgb(194,157,91); border-radius: 0;
+  background-color: rgb(133,63,43); border-width: 1px; border-color: rgb(216,173,104); border-radius: 0;
 }
 .application-shell .unity-base-slider:focus .unity-base-slider__dragger,
 .game-ui-root .unity-base-slider:focus .unity-base-slider__dragger { border-color: var(--ui-focus); }

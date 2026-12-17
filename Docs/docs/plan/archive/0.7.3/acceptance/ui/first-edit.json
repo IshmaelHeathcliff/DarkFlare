@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "duration": 305.95,
+  "summary": {
+    "total": 1001,
+    "passed": 1000,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "id": "5282d42c73ad4583aad150de94a8abf0",
+  "failures": {
+    "fullName": "DarkFlare.Tests.Phase5VisualIntegrationTests.ProductionArt_UsesOneSingleSpritePerPng",
+    "message": "  Assets/Art/Sprites/UI/ui_crown.png\r\n  Expected: Point\r\n  But was:  Bilinear\r\n"
+  }
+}

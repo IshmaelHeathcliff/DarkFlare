@@ -21,6 +21,8 @@
   padding-left: 9%;
   padding-top: 11%;
   background-color: rgb(12, 14, 18);
+  background-image: url("project://database/Assets/Art/Sprites/UI/ui_street.png");
+  background-size: cover;
 }
 
 .front-end-vignette {
@@ -29,7 +31,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  background-color: rgba(25, 19, 15, 0.38);
+  background-color: rgba(5, 6, 10, 0.16);
 }
 
 .front-end-panel {

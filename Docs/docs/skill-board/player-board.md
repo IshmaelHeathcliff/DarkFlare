@@ -1,5 +1,7 @@
 # 玩家天赋棋盘
 
+0.7.3-alpha.5 使用[深色棋盘与金属节点](../plan/archive/0.7.3/acceptance/ui/board.png)。六个根点用浅钢色描边，柴薪内部连接用黄铜色，已镶嵌的火焰与余烬增加暗圈与金边。道具档位见[图标规则](item-icons.md)。
+
 玩家通过 HUD「天赋棋盘」或菜单同名按钮进入，复用原 GameMenu、UI 输入上下文与暂停所有权。棋盘与背包并排；进入前的有效窗口组合在退出时恢复。规则仍由[安装事务](items-installation.md)、[成长](growth.md)、[效果](effects.md)和[六槽技能](manual-skills.md)负责。
 
 ## 浏览与操作

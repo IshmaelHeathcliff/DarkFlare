@@ -240,7 +240,7 @@ namespace DarkFlare
             {
                 for (int r = -rReach; r <= rReach; r++)
                 {
-                    try { Hex(painter, origin.Add(new HexCoordinate(q, r)), new Color(0.06f, 0.07f, 0.09f), new Color(0.14f, 0.15f, 0.17f)); }
+                    try { Hex(painter, origin.Add(new HexCoordinate(q, r)), new Color(0.034f, 0.036f, 0.05f), new Color(0.16f, 0.15f, 0.16f)); }
                     catch (OverflowException) { }
                 }
             }
@@ -257,7 +257,7 @@ namespace DarkFlare
                     painter.strokeColor = new Color(0.65f, 0.5f, 0.27f); painter.lineWidth = 1; painter.Stroke();
                 }
             }
-            foreach (HexCoordinate cell in SkillBoardGeometry.Roots) { Hex(painter, cell, new Color(0.09f, 0.17f, 0.25f), new Color(0.38f, 0.57f, 0.7f)); }
+            foreach (HexCoordinate cell in SkillBoardGeometry.Roots) { Hex(painter, cell, new Color(0.12f, 0.16f, 0.23f), new Color(0.7f, 0.81f, 0.91f)); }
             PaintBoard(painter, _board, false);
             if (_candidate != null && _moving != null) { PaintBoard(painter, _candidate, true); }
             Hex(painter, Cursor, new Color(0.6f, 0.48f, 0.24f, 0.25f), new Color(0.95f, 0.78f, 0.42f));
@@ -269,19 +269,19 @@ namespace DarkFlare
             {
                 if (preview && wood.Item != _moving || !preview && wood.Item == _moving && _candidate != null) { continue; }
                 Color fill = preview ? _valid ? new Color(0.12f, 0.38f, 0.25f, 0.8f) : new Color(0.45f, 0.12f, 0.12f, 0.8f)
-                    : _growth.IsActive(wood.Item.InstanceId) ? new Color(0.22f, 0.19f, 0.13f) : new Color(0.13f, 0.14f, 0.16f);
+                    : _growth.IsActive(wood.Item.InstanceId) ? new Color(0.24f, 0.13f, 0.08f) : new Color(0.13f, 0.14f, 0.16f);
                 foreach (HexCoordinate cell in wood.Placement.Layout.Body) { Hex(painter, wood.Placement.ToWorld(cell), fill, new Color(0.4f, 0.35f, 0.25f)); }
                 foreach (FirewoodEdge edge in wood.Placement.Layout.Edges)
                 {
                     HexCoordinate first = Position(wood, edge.First), second = Position(wood, edge.Second);
-                    Line(painter, first, second, new Color(0.59f, 0.51f, 0.32f), 2);
+                    Line(painter, first, second, new Color(0.82f, 0.64f, 0.34f), 2);
                 }
                 foreach (FirewoodNode node in wood.Placement.Layout.Nodes)
                 {
                     HexCoordinate cell = wood.Placement.ToWorld(node.Position);
                     bool lit = _growth.IsActive(wood.Item.InstanceId, node.Id);
                     Color color = node.Kind == FirewoodNodeKind.Crack ? new Color(0.52f, 0.3f, 0.65f)
-                        : lit ? new Color(0.95f, 0.72f, 0.27f) : new Color(0.48f, 0.47f, 0.43f);
+                        : lit ? new Color(1f, 0.81f, 0.42f) : new Color(0.48f, 0.47f, 0.43f);
                     Dot(painter, cell, color, 0.24f);
                     if (node.Outward.HasValue && !HasConnection(board, new FirewoodPortReference(wood.Item.InstanceId, node.Id)))
                     {
@@ -302,7 +302,11 @@ namespace DarkFlare
                 InstalledFirewood wood = Find(board, embed.Slot.PlacementId);
                 if (wood == null) { continue; }
                 Color color = embed.Item.BaseDefinition.ItemType == ItemType.Flame ? new Color(1, 0.36f, 0.08f) : new Color(0.9f, 0.48f, 0.8f);
-                Dot(painter, Position(wood, embed.Slot.NodeId), color, _targets.Contains(embed.Item.InstanceId) ? 0.65f : 0.42f);
+                HexCoordinate position = Position(wood, embed.Slot.NodeId);
+                float size = _targets.Contains(embed.Item.InstanceId) ? 0.65f : 0.42f;
+                Dot(painter, position, new Color(0.96f, 0.76f, 0.44f), size + 0.1f);
+                Dot(painter, position, Color.black, size);
+                Dot(painter, position, color, size * 0.8f);
             }
         }
 

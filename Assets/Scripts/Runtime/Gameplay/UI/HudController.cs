@@ -66,19 +66,53 @@ namespace DarkFlare
                 pen.Arc(point, size, Angle.Degrees(0), Angle.Degrees(360));
                 pen.Fill();
             }
-            Disc(center, radius + 4f, new Color32(128, 107, 76, 255));
-            Disc(center, radius + 3f, new Color32(40, 38, 40, 255));
+            Disc(center, radius + 5f, new Color32(7, 6, 8, 255));
+            Disc(center, radius + 4f, new Color32(149, 139, 121, 255));
+            Disc(center, radius + 3f, new Color32(48, 46, 47, 255));
+            Disc(center, radius + 1f, new Color32(173, 126, 69, 255));
             Disc(center, radius, new Color32(9, 8, 12, 255));
-            if (bar.value > 0f)
+            for (int i = 0; i < 8; i++)
             {
-                float angle = Mathf.Asin(1f - 2f * bar.value) * Mathf.Rad2Deg;
+                float angle = i * Mathf.PI / 4f;
+                Vector2 stud = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (radius + 3f);
+                Disc(stud, 2.5f, new Color32(34, 28, 25, 255));
+                Disc(stud + Vector2.down * 0.6f, 1.4f, new Color32(211, 179, 125, 255));
+            }
+
+            // 所有明暗层共用一条水平水线，空球只保留玻璃反光。
+            float inner = radius - 1f;
+            float level = inner * (1f - 2f * bar.value);
+            bool health = bar.name == "health-bar";
+            Color edge = health ? new Color32(71, 3, 13, 255) : new Color32(3, 16, 63, 255);
+            Color light = health ? new Color32(243, 34, 43, 255) : new Color32(23, 126, 255, 255);
+            for (int i = 0; i < 10; i++)
+            {
+                float t = i / 10f;
+                float size = inner * (1f - t * 0.88f);
+                if (level >= size) { break; }
+                float angle = Mathf.Asin(Mathf.Max(-1f, level / size)) * Mathf.Rad2Deg;
                 pen.BeginPath();
-                pen.fillColor = bar.name == "health-bar" ? new Color32(157, 18, 27, 255) : new Color32(16, 72, 169, 255);
-                pen.Arc(center, radius - 1f, Angle.Degrees(angle), Angle.Degrees(180f - angle));
+                pen.fillColor = Color.Lerp(edge, light, Mathf.Sqrt(t));
+                pen.Arc(center + Vector2.left * (t * inner * 0.22f), size,
+                    Angle.Degrees(angle), Angle.Degrees(180f - angle));
                 pen.ClosePath();
                 pen.Fill();
             }
-            Disc(center + new Vector2(-0.34f, -0.57f) * radius, radius * 0.14f, new Color(1, 1, 1, 0.48f));
+            if (bar.value > 0f && bar.value < 1f)
+            {
+                float width = Mathf.Sqrt(inner * inner - level * level);
+                pen.BeginPath();
+                pen.MoveTo(center + new Vector2(-width, level));
+                pen.LineTo(center + new Vector2(width, level));
+                pen.strokeColor = Color.Lerp(light, Color.white, 0.48f);
+                pen.lineWidth = 1.5f;
+                pen.Stroke();
+            }
+            Vector2 shine = center + new Vector2(-0.34f, -0.54f) * radius;
+            Disc(shine, radius * 0.29f, new Color(1, 1, 1, 0.09f));
+            Disc(shine, radius * 0.15f, new Color(1, 1, 1, 0.35f));
+            Disc(shine + Vector2.up * 2f, radius * 0.07f, new Color(1, 1, 1, 0.85f));
+            Disc(center + new Vector2(-0.62f, -0.32f) * radius, 1.7f, Color.white);
         }
 
         void RefreshDynamic()
