@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "duration": 20.82,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.ReplayWorldReadability",
+      "status": "Passed",
+      "duration": 20.6790168,
+      "message": null,
+      "stackTrace": null
+    }
+  ],
+  "id": "7ab591f4e017422aa003409f8113f174"
+}

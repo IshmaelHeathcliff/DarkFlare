@@ -1,6 +1,6 @@
 # 0.7.3-alpha.5 战斗 HUD 与界面美术重制
 
-2026-12-17，已执行，见[实景与验收](../acceptance/ui/README.md)。基线为 `main` / `2a58e63`。验收前保持运行版本 `0.7.3-alpha.4`。沿用[主体参考图](../../../../assets/visual-style/alpha-0.7.3-reference.png)、[城镇街角](../../../alpha-0.7.3/street/concept.png)和[阶段四战斗实景](../acceptance/actors/README.md)。范围见[总计划](../../../alpha-0.7.3-visual-plan.md)。
+2026-12-17，已执行，见[实景与验收](../acceptance/ui/README.md)。基线为 `main` / `2a58e63`。验收前保持运行版本 `0.7.3-alpha.4`。沿用[主体参考图](../../../../assets/visual-style/alpha-0.7.3-reference.png)、[城镇街角](../../../alpha-0.7.3/street/concept.png)和[阶段四战斗实景](../acceptance/actors/README.md)。范围见[总计划](alpha-0.7.3-visual-plan.md)。
 
 ## 首件交付
 

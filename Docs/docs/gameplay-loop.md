@@ -2,6 +2,8 @@
 
 ## 当前状态
 
+0.7.3-alpha.6 的[战斗文字避让](visual-style.md#等距战斗文字)由已有世界排序流程更新。跳字在显示时登记，停用时退出。排序对象解除登记或地图释放时恢复词缀可见性并清理临时记录。[旧档联验](plan/archive/0.7.3/acceptance/integration/README.md)覆盖历史城镇和野外起点、交易、拾取、返回及保存重进。
+
 `Main.unity` 已串联首版玩法循环，并由常驻 `Bootstrap.unity` 的 FrontEnd 进入：
 
 ```text

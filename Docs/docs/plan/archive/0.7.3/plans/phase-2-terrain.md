@@ -1,6 +1,6 @@
 # 0.7.3-alpha.2 四类地表与等距地图工作台
 
-2026-12-16，已执行，见[实景与验收](../acceptance/terrain/README.md)。基线为 `main` / `b79765c`，执行前版本为 `0.7.3-alpha.1`。见[总计划](../../../alpha-0.7.3-visual-plan.md)、[街角美术样板](../../../alpha-0.7.3/street/concept.png)与[上阶段实景](../acceptance/town/README.md)。
+2026-12-16，已执行，见[实景与验收](../acceptance/terrain/README.md)。基线为 `main` / `b79765c`，执行前版本为 `0.7.3-alpha.1`。见[总计划](alpha-0.7.3-visual-plan.md)、[街角美术样板](../../../alpha-0.7.3/street/concept.png)与[上阶段实景](../acceptance/town/README.md)。
 
 ## 第一项交付
 

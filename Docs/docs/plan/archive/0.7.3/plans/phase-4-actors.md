@@ -1,6 +1,6 @@
 # 0.7.3-alpha.4 角色与战斗表现
 
-2026-12-16 制定，2026-12-17 验收。见[实景与验收](../acceptance/actors/README.md)。基线为 `main` / `5c5820f`。实施前运行版本为 `0.7.3-alpha.3`，验收后再递增。沿用[主参考图](../../../../assets/visual-style/alpha-0.7.3-reference.png)、[街角样板](../../../alpha-0.7.3/street/concept.png)和[双地图实景](../acceptance/buildings/README.md)。范围见[总计划](../../../alpha-0.7.3-visual-plan.md)。
+2026-12-16 制定，2026-12-17 验收。见[实景与验收](../acceptance/actors/README.md)。基线为 `main` / `5c5820f`。实施前运行版本为 `0.7.3-alpha.3`，验收后再递增。沿用[主参考图](../../../../assets/visual-style/alpha-0.7.3-reference.png)、[街角样板](../../../alpha-0.7.3/street/concept.png)和[双地图实景](../acceptance/buildings/README.md)。范围见[总计划](alpha-0.7.3-visual-plan.md)。
 
 ## 第一项交付：玩家在游戏里的样板
 

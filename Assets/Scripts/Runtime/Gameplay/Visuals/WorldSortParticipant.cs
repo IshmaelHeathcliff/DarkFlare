@@ -31,6 +31,7 @@ namespace DarkFlare
         int _appliedOrder = int.MinValue;
         int _appliedLayer = int.MinValue;
         Transform _display;
+        Renderer _affixLabel;
         SpriteRenderer _source;
         SpriteRenderer _projected;
         ActorAnimatorController _actorAnimation;
@@ -38,6 +39,15 @@ namespace DarkFlare
         SpriteRenderer[] _occluders;
         float _opacity = 1f;
         internal Transform DisplayRoot => _display != null ? _display : transform;
+        internal Renderer AffixLabel => _affixLabel;
+
+        internal void SetAffixObstructed(bool obstructed)
+        {
+            if (_affixLabel != null && _affixLabel.forceRenderingOff != obstructed)
+            {
+                _affixLabel.forceRenderingOff = obstructed;
+            }
+        }
 
         public WorldSortCategory Category => _category;
 
@@ -112,6 +122,7 @@ namespace DarkFlare
 
         void OnDisable()
         {
+            SetAffixObstructed(false);
             if (_host != null)
             {
                 _host.SessionRunning -= OnSessionRunning;
@@ -205,7 +216,12 @@ namespace DarkFlare
                 if (_category == WorldSortCategory.Monster)
                 {
                     transform.Find("HealthBar")?.SetParent(_display, false);
-                    transform.Find("AffixLabel")?.SetParent(_display, false);
+                    Transform label = transform.Find("AffixLabel");
+                    if (label != null)
+                    {
+                        label.SetParent(_display, false);
+                        _affixLabel = label.GetComponent<Renderer>();
+                    }
                 }
                 // 角色动画直接写在刚体根的 SpriteRenderer 上，显示层跟随当前帧。
                 if (TryGetComponent(out _source))

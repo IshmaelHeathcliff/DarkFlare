@@ -41,6 +41,8 @@
 
 ## 当前状态与版本来源
 
+2026-12-20，**0.7.3-alpha.6 双地图、旧档与界面联合验收**。补充围攻文字避让，0.7.3 六阶段收尾。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 保持。见[实景与回归](plan/archive/0.7.3/acceptance/integration/README.md)。
+
 2026-12-17，**0.7.3-alpha.5 战斗 HUD 与界面美术**。更新资源球、窗口、棋盘、状态和启动画面。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 保持。见[实景与回归](plan/archive/0.7.3/acceptance/ui/README.md)。
 
 2026-12-17，**0.7.3-alpha.4 角色与战斗表现**。八向帧沿用原动作时长和命中规则。core 15、存档 12、设置 1、地图 V4、城镇 r3、野外 r11 保持不变。见[实景与验收](plan/archive/0.7.3/acceptance/actors/README.md)。
@@ -94,7 +96,7 @@ bool currentParsed = GameVersion.Current.TryGetSemanticVersion(out SemanticVersi
 
 | 版本域 | 当前基线 | 更新条件 |
 | --- | --- | --- |
-| GameVersion | `0.7.3-alpha.5` | 已验证的应用基线、小版本或阶段交付 |
+| GameVersion | `0.7.3-alpha.6` | 已验证的应用基线、小版本或阶段交付 |
 | ContentVersion | core v15 | 正式内容目录的语义变化；评估内容迁移 |
 | SaveSchemaVersion | 12 | 存档 DTO 结构与迁移合同变化 |
 | SettingsSchemaVersion | 1 | 用户设置结构与迁移合同变化 |

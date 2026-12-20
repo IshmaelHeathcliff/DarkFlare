@@ -361,6 +361,38 @@ namespace DarkFlare.Tests
             Assert.AreEqual(1, system.ParticipantCount);
         }
 
+        [Test]
+        public void ProjectedAffix_YieldsToPlayerAndNumbersWithoutMovingItsOwner()
+        {
+            WorldSortingSystem system = _architecture.GetUtility<WorldSortingSystem>();
+            system.Projection = new IsometricProjection(2f, 1f);
+            WorldSortParticipant player = CreateParticipant("player", WorldSortCategory.Player, 0f);
+            WorldSortParticipant monster = CreateParticipant("monster", WorldSortCategory.Monster, 0f);
+            var label = new GameObject("AffixLabel");
+            label.transform.SetParent(monster.transform, false);
+            label.transform.localPosition = Vector3.up * 0.6f;
+            var renderer = label.AddComponent<MeshRenderer>();
+            renderer.localBounds = new Bounds(Vector3.zero, new Vector3(0.6f, 0.3f, 0.1f));
+            monster.gameObject.SetActive(true);
+            system.Tick();
+            Assert.IsTrue(renderer.forceRenderingOff);
+            player.transform.position = Vector3.right * 5f;
+            system.Tick();
+            Assert.IsFalse(renderer.forceRenderingOff);
+
+            var number = new GameObject("number");
+            _objects.Add(number);
+            number.transform.position = renderer.bounds.center;
+            system.RegisterNumber(number.transform);
+            system.Tick();
+            Assert.IsTrue(renderer.forceRenderingOff);
+            system.UnregisterNumber(number.transform);
+            system.Tick();
+            Assert.IsFalse(renderer.forceRenderingOff);
+            Assert.AreEqual(Vector3.zero, monster.transform.position);
+            Assert.AreEqual(Vector3.up * 0.6f, label.transform.localPosition);
+        }
+
         WorldSortParticipant CreateParticipant(
             string stableSortId,
             WorldSortCategory category,

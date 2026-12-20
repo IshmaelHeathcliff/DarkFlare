@@ -1,0 +1,35 @@
+[AUDIT] actor-monster-basic.json
+Summary: assets=96 errors=0 warnings=0 passed=True
+[AUDIT] actor-monster-heavy.json
+Summary: assets=96 errors=0 warnings=0 passed=True
+[AUDIT] actor-monster-swift.json
+Summary: assets=96 errors=0 warnings=0 passed=True
+[AUDIT] actor-npc-merchant.json
+Summary: assets=4 errors=0 warnings=0 passed=True
+[AUDIT] actor-player.json
+Summary: assets=96 errors=0 warnings=0 passed=True
+[AUDIT] combat-effects.json
+Summary: assets=23 errors=0 warnings=0 passed=True
+[AUDIT] equipment-icons.json
+Summary: assets=7 errors=0 warnings=0 passed=True
+[AUDIT] ground-texture.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] loot-rarity-effects.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] prototype-fallback.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] ui-fixed-icons.json
+Summary: assets=12 errors=0 warnings=0 passed=True
+[AUDIT] ui-frame-panel-base.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] ui-frame-slot-default.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] ui-frame-slot-disabled.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] ui-frame-slot-focused.json
+Summary: assets=1 errors=0 warnings=0 passed=True
+[AUDIT] world-health-bars.json
+Summary: assets=2 errors=0 warnings=0 passed=True
+[AUDIT] world-props.json
+Summary: assets=12 errors=0 warnings=0 passed=True
+[AUDIT] 全部 17 个合同通过；报告：.\Temp\VisualAssetAudits\current\reports

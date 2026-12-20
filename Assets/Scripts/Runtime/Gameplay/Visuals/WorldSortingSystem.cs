@@ -71,6 +71,8 @@ namespace DarkFlare
         static readonly Comparison<WorldSortParticipant> Comparison = CompareParticipants;
 
         readonly List<WorldSortParticipant> _participants = new List<WorldSortParticipant>();
+        readonly List<Rect> _occupied = new List<Rect>();
+        readonly List<Transform> _numbers = new List<Transform>();
         readonly HashSet<string> _stableIds = new HashSet<string>(StringComparer.Ordinal);
         readonly Dictionary<WorldSortParticipant, WorldSortRegistration> _registrations = new Dictionary<WorldSortParticipant, WorldSortRegistration>();
         readonly int _capacity;
@@ -160,6 +162,7 @@ namespace DarkFlare
         internal void Release(WorldSortRegistration registration)
         {
             if (!registration.IsActive) { return; }
+            if (registration.Participant != null) { registration.Participant.SetAffixObstructed(false); }
             registration.IsActive = false;
             if (_registrations.TryGetValue(registration.Participant, out WorldSortRegistration current) && ReferenceEquals(current, registration))
             {
@@ -219,16 +222,13 @@ namespace DarkFlare
                 RebuildStableIds();
             }
 
-            if (Projection != null && player != null)
-            {
-                foreach (WorldSortParticipant participant in _participants) { participant.FadeOverPlayer(player); }
-            }
+            if (_orderDirty) { _participants.Sort(Comparison); }
+            RefreshLabels(player);
             if (!_orderDirty)
             {
                 return;
             }
 
-            _participants.Sort(Comparison);
             SortCount++;
             int layer = SortingLayer.NameToID("WorldObject");
 
@@ -238,6 +238,61 @@ namespace DarkFlare
             }
 
             _orderDirty = false;
+        }
+
+        internal void RegisterNumber(Transform number)
+        {
+            _numbers.Add(number);
+        }
+
+        internal void UnregisterNumber(Transform number)
+        {
+            _numbers.Remove(number);
+        }
+
+        // 使用投影后的同一平面。词缀保持在所属怪物头顶，冲突时优先保留前排信息。
+        void RefreshLabels(WorldSortParticipant player)
+        {
+            _occupied.Clear();
+            if (Projection == null || player == null)
+            {
+                foreach (WorldSortParticipant item in _participants) { item.SetAffixObstructed(false); }
+                return;
+            }
+
+            Vector2 feet = player.DisplayRoot.position;
+            _occupied.Add(new Rect(feet.x - 0.52f, feet.y - 0.25f, 1.04f, 1.65f));
+            foreach (Transform number in _numbers)
+            {
+                Vector2 point = number.position;
+                _occupied.Add(new Rect(point.x - 0.55f, point.y - 0.22f, 1.1f, 0.44f));
+            }
+            foreach (WorldSortParticipant item in _participants)
+            {
+                item.FadeOverPlayer(player);
+                if (item.Category == WorldSortCategory.Loot)
+                {
+                    Vector2 point = item.DisplayRoot.position;
+                    _occupied.Add(new Rect(point.x - 1f, point.y - 0.7f, 2f, 1.2f));
+                }
+            }
+
+            for (int i = _participants.Count - 1; i >= 0; i--)
+            {
+                WorldSortParticipant item = _participants[i];
+                Renderer label = item.AffixLabel;
+                if (label == null || !label.gameObject.activeInHierarchy) { continue; }
+                Bounds bounds = label.bounds;
+                bounds.Expand(0.08f);
+                var area = new Rect(bounds.min, bounds.size);
+                bool blocked = false;
+                foreach (Rect other in _occupied)
+                {
+                    if (area.Overlaps(other)) { blocked = true; break; }
+                }
+                item.SetAffixObstructed(blocked);
+                if (!blocked) { _occupied.Add(area); }
+            }
         }
 
         void RebuildStableIds()
@@ -258,6 +313,8 @@ namespace DarkFlare
         public void ReleaseAll()
         {
             Projection = null;
+            RefreshLabels(null);
+            _numbers.Clear();
             foreach (WorldSortRegistration registration in _registrations.Values) { registration.IsActive = false; }
             _registrations.Clear();
             _participants.Clear();

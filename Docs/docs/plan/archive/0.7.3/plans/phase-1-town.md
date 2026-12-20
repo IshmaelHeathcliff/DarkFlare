@@ -1,6 +1,6 @@
 # 0.7.3-alpha.1 城镇投影、操作与街角验收计划
 
-2026-12-15，已执行，见[实景验收](../acceptance/town/README.md)。基线为 `main` / `ebb1304`。沿用[已确认的街角美术](../../../alpha-0.7.3/street/concept.png)和 2:1 菱形方案。对照[当前出生点](../../../alpha-0.7.3/live/town.png)与[城门近景](../../../alpha-0.7.3/live/gate.png)。本轮仍属[阶段一](../../../alpha-0.7.3-visual-plan.md)，不提前升版。
+2026-12-15，已执行，见[实景验收](../acceptance/town/README.md)。基线为 `main` / `ebb1304`。沿用[已确认的街角美术](../../../alpha-0.7.3/street/concept.png)和 2:1 菱形方案。对照[当前出生点](../../../alpha-0.7.3/live/town.png)与[城门近景](../../../alpha-0.7.3/live/gate.png)。本轮仍属[阶段一](alpha-0.7.3-visual-plan.md)，不提前升版。
 
 ## 首个可验收结果
 

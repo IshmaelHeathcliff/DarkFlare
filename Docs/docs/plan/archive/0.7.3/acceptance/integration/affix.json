@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "duration": 0.27,
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DarkFlare.Tests.Alpha017WorldSortingTests.ProjectedAffix_YieldsToPlayerAndNumbersWithoutMovingItsOwner",
+      "status": "Passed",
+      "duration": 0.1805628,
+      "message": null,
+      "stackTrace": null
+    }
+  ],
+  "id": "e17b6e6b406f478f87d3178c33f0a158"
+}

@@ -23,6 +23,7 @@ namespace DarkFlare
         Tween _fadeTween;
         TextMeshPro _label;
         SessionObjectRegistry _sessionObjects;
+        WorldSortingSystem _sorting;
         AccessibilityService _accessibilityService;
 
         public static DamageNumberVisual Spawn(
@@ -48,8 +49,13 @@ namespace DarkFlare
 
             if (GameArchitectureProvider.TryGetCurrent(out IArchitecture architecture))
             {
-                IsometricProjection projection = architecture.GetUtility<WorldSortingSystem>()?.Projection;
-                if (projection != null) { instance.transform.position = (Vector3)projection.Project(worldPosition) + Vector3.up * 0.5f; }
+                WorldSortingSystem sorting = architecture.GetUtility<WorldSortingSystem>();
+                if (sorting?.Projection != null)
+                {
+                    instance.transform.position = (Vector3)sorting.Projection.Project(worldPosition) + Vector3.up * 1.6f;
+                    visual._sorting = sorting;
+                    sorting.RegisterNumber(instance.transform);
+                }
                 visual._sessionObjects = architecture.GetUtility<SessionObjectRegistry>();
                 visual._sessionObjects.Register(instance);
             }
@@ -143,6 +149,8 @@ namespace DarkFlare
 
         void OnDisable()
         {
+            _sorting?.UnregisterNumber(transform);
+            _sorting = null;
             if (_accessibilityService != null)
             {
                 _accessibilityService.ProfileChanged -= OnMotionProfileChanged;

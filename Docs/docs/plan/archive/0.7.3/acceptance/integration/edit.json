@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "duration": 283.34,
+  "summary": {
+    "total": 1002,
+    "passed": 1002,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "id": "b9607e2f1e4b4ed29e1174c0ad3c20f1",
+  "failures": null
+}

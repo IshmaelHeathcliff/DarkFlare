@@ -1,5 +1,9 @@
 # 视觉资产清单
 
+## 0.7.3-alpha.6 引用核对
+
+[资产引用表](plan/archive/0.7.3/acceptance/integration/art.csv)列出 Assets/Art 下的 PNG、GUID、直接引用文件数与样例路径。零直接引用需结合动态路径、编辑器源图与测试确认，详见[联合验收](plan/archive/0.7.3/acceptance/integration/README.md)。
+
 ## 0.7.3-alpha.5 战斗栏与窗口
 
 [界面实景与检查](plan/archive/0.7.3/acceptance/ui/README.md)记录 8 张框体、8 张棋盘道具和 9 张状态图标的原位更新。图标沿用物品与状态配置中的 GUID。界面通过样式加载两张独立装饰，`ui_crown.png` 为透明翼饰，`ui_street.png` 复用已确认的街角原画。后者只用于启动背景。

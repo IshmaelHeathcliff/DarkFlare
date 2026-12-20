@@ -1,6 +1,6 @@
 # 0.7.3-alpha.3 双地图等距建筑与陈设
 
-2026-12-16，已实施。见[验收记录](../acceptance/buildings/README.md)。基线为 `main` / `b1ebd7e`，实施前版本为 `0.7.3-alpha.2`。沿用[街角样板](../../../alpha-0.7.3/street/concept.png)、[建筑模块](../../../alpha-0.7.3/modules/README.md)和[上阶段地表实景](../acceptance/terrain/README.md)。见[总计划](../../../alpha-0.7.3-visual-plan.md)。
+2026-12-16，已实施。见[验收记录](../acceptance/buildings/README.md)。基线为 `main` / `b1ebd7e`，实施前版本为 `0.7.3-alpha.2`。沿用[街角样板](../../../alpha-0.7.3/street/concept.png)、[建筑模块](../../../alpha-0.7.3/modules/README.md)和[上阶段地表实景](../acceptance/terrain/README.md)。见[总计划](alpha-0.7.3-visual-plan.md)。
 
 ## 第一项交付
 

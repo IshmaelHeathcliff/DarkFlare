@@ -1,0 +1,2 @@
+core14-town -> town -> purchase -> wilderness -> discard/pickup -> town -> save -> continue: gold=1055, weapon=69f0d56400e94e16b8f38d46d05fc6b6, count=1
+core14-wilderness -> town -> purchase -> wilderness -> discard/pickup -> town -> save -> continue: gold=1055, weapon=5bb4b0988176406a9636cde8597d9b85, count=1

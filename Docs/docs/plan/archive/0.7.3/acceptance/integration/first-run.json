@@ -1,0 +1,25 @@
+{
+  "id": "125e296cb1424a2da22465d2e7ac1ec7",
+  "duration": 42.47,
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.MeasureWorldReadability",
+      "status": "Passed",
+      "duration": 42.0564262,
+      "message": null
+    },
+    {
+      "fullName": "DarkFlare.Tests.Phase1UxPlayModeTests.ReplayWorldReadability",
+      "status": "Failed",
+      "duration": 0.3097432,
+      "message": "  Busy Success\r\n  Expected: True\r\n  But was:  False\r\n"
+    }
+  ]
+}
