@@ -81,6 +81,7 @@
 - [0.7.3-alpha.3 双地图等距建筑与陈设（已完成）](plan/archive/0.7.3/acceptance/buildings/README.md)
 - [0.7.3-alpha.4 角色与战斗表现（已完成）](plan/archive/0.7.3/acceptance/actors/README.md)
 - [0.7.3-alpha.5 战斗 HUD 与界面美术重制（已完成）](plan/archive/0.7.3/acceptance/ui/README.md)
+- [0.7.3-alpha.6 双地图、旧档与界面联合验收（计划）](plan/alpha-0.7.3/phase-6-integration.md)
 - [0.7.3-alpha.2 四类地表与等距地图工作台（已完成）](plan/archive/0.7.3/acceptance/terrain/README.md)
 - [0.7.3-alpha.1 城镇投影、操作与街角验收](plan/archive/0.7.3/README.md)
 
